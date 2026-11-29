@@ -380,3 +380,309 @@ Rendu similar ga anipistayi, kaani focus veru:
 2. **Rule-2:** Incomplete (half info, missing info, missing goal) ❌ → Complete (all needed information is given) ✅
 3. Vague prompt → AI anni konchem cheptundi. Incomplete prompt → AI fake / sample details tho fill chestundi.
 4. Good prompt = **Specific + Complete**.
+
+---
+
+## 5. Prompt Formula — RTC CO
+
+![Prompt Formula: RTC CO — Role + Task + Context + Constraints + Output](images/prompt-formula-rtcco.png)
+
+> **RTC CO = Role + Task + Context + Constraints + Output**
+>
+> Manchi prompt raayadaniki ee 5 parts gurthupettukunte chalu. Short form **"RTC CO"** ga gurthupettukondi.
+
+### 5 Parts — okkokkati simple ga
+
+| Letter | Part | Question | Meaning (simple ga) | Example |
+|---|---|---|---|---|
+| **R** | **Role** | AI evaru la act cheyyali? | AI ki oka character / expert role ivvadam | "You are a senior Java trainer" |
+| **T** | **Task** | Em pani cheyyali? | AI cheyyalsina main pani | "Explain OOPs concepts" |
+| **C** | **Context** | Background enti? Evari kosam? | Situation, audience, extra info | "for a fresher preparing for first interview" |
+| **C** | **Constraints** | Em limits / rules follow avvali? | Length, language, do's & don'ts | "Use simple English, max 10 lines, no jargon" |
+| **O** | **Output** | Answer ye format lo kavali? | Table aa, points aa, email aa, code aa | "Give answer as bullet points with one example each" |
+
+### Okkokka part endhuku important? 🤔
+
+1. **Role** — Role isthe AI aa expert laaga think chestundi. "Doctor" ante medical language, "teacher" ante simple explanation, "HR" ante professional tone.
+2. **Task** — Prompt ki heart idhe. Task lekapothe AI ki em cheyyalo ne teliyadu.
+3. **Context** — Background isthe AI answer ni mana situation ki match chestundi (fresher aa, expert aa, ye purpose kosam).
+4. **Constraints** — Limits pettakapothe AI chala long ga, complex ga raastundi. Constraints answer ni control chestayi.
+5. **Output** — Format cheppakapothe AI tanaki nachina format lo istundi. Format cheppithe direct ga use cheyyochhu.
+
+### Analogy — Tailor ki order ivvadam 👔
+
+| RTC CO | Tailor example |
+|---|---|
+| **Role** | "Meeru expert tailor" |
+| **Task** | "Naaku oka shirt kuttali" |
+| **Context** | "Friend wedding ki, nenu 5'8" height" |
+| **Constraints** | "Cotton cloth, budget ₹1000 lopu, 3 days lo kavali" |
+| **Output** | "Full sleeves, slim fit, white colour" |
+
+👉 "Shirt kuttu" ani matrame cheppithe tailor guess chestadu. Anni cheppithe exact ga meeku kavalsindi vastundi — AI kuda same!
+
+---
+
+### Example 1 — Interview preparation
+
+**❌ Without formula:**
+```
+Explain OOPs
+```
+
+**✅ With RTC CO formula:**
+```
+You are a senior Java trainer.                                   ← Role
+Explain the 4 OOPs concepts.                                     ← Task
+I am a fresher preparing for my first Java developer interview.  ← Context
+Use simple English, no difficult words, max 2 lines per concept. ← Constraints
+Give the answer as a table with columns: Concept, Meaning, Real-life Example.  ← Output
+```
+
+**AI Output (sample):**
+
+| Concept | Meaning | Real-life Example |
+|---|---|---|
+| Encapsulation | Data and methods ni okka class lo kalipi, data ni hide cheyyadam | ATM — lopala logic kanipinchadu, buttons matrame use chestam |
+| Inheritance | Okka class, inko class properties ni teesukovadam | Child gets features from parents |
+| Polymorphism | Okka method, different situations lo different ga pani cheyyadam | Same person — office lo employee, intlo son |
+| Abstraction | Important details matrame chupinchi, complex part hide cheyyadam | Car drive cheyyadaniki engine ela pani chestundo teliyakkarledu |
+
+---
+
+### Example 2 — Leave email
+
+```
+Role        : You are a professional HR communication expert.
+Task        : Write a leave request email.
+Context     : I am a software tester. My sister's wedding is on 10th December,
+              I need leave from 9th to 11th December.
+Constraints : Polite and formal tone, maximum 80 words.
+Output      : Give Subject line first, then email body.
+```
+
+👉 AI ki anni details unnayi — **direct ga copy-paste chesi pampagalige email** vastundi.
+
+---
+
+### Example 3 — Diet plan
+
+```
+Role        : You are a certified nutritionist.
+Task        : Create a 1-day diet plan.
+Context     : I am a 25-year-old vegetarian software employee who wants to lose weight.
+              I sit for 8–9 hours daily.
+Constraints : Only Indian food, easy to cook, under 1500 calories.
+Output      : Table with columns — Time, Meal, Calories.
+```
+
+---
+
+### All 5 parts kachitanga kavala? 
+
+- **Avasaram ledu** — chinna simple questions ki (e.g., "What is the capital of India?") formula avasaram ledu.
+- Kaani **important / detailed tasks** ki (resume, email, code, study plan, interview prep) RTC CO use chesthe answer quality chala perugutundi.
+- Minimum **Task** kachitanga undali. Migatha parts add chese koddhi answer better avtundi.
+
+### Quick Template (Copy chesukondi) 📋
+
+```
+You are a [ROLE].
+[TASK — em cheyyalo].
+Context: [Background / evari kosam / endhuku].
+Constraints: [Length, language, tone, rules].
+Output: [Format — table / bullet points / email / code].
+```
+
+### Key Points 📝
+
+1. **RTC CO = Role + Task + Context + Constraints + Output.**
+2. **Role** → AI evaru la act cheyyali. **Task** → em cheyyali.
+3. **Context** → background / audience. **Constraints** → limits & rules.
+4. **Output** → answer ye format lo kavali.
+5. Ee formula follow aithe prompt automatic ga **Specific + Complete** avtundi (Rule-1 + Rule-2 cover avtayi).
+
+---
+
+## 6. RTC CO — Each Part in Detail
+
+> Section 5 lo formula overview chusam. Ippudu **okkokka part ni deep ga** chuddam — definition, examples, and with/without comparison.
+
+---
+
+### 6.1 Role — What role should AI play? 🎭
+
+![Role — Act as a Teacher, HR, interviewer, manager, mentor. Role gives direction to the AI. Without role, AI gives general answer.](images/prompt-rtcco-1-role.png)
+
+> **Role = AI ni evari laaga act cheyyamani cheppadam.**
+> **Role gives direction to the AI. Without role, AI gives general answer.**
+
+#### Role examples & AI behaviour ela maarutundi
+
+| Role | AI ela behave chestundi |
+|---|---|
+| **Act as a Teacher** | Simple ga, step-by-step, examples tho explain chestundi |
+| **Act as a HR** | Professional tone, company policies, candidate perspective lo matladutundi |
+| **Act as an Interviewer** | Questions adugutundi, mee answers ni evaluate chestundi |
+| **Act as a Manager** | Planning, team, deadlines, decision-making angle lo cheptundi |
+| **Act as a Mentor** | Guidance, career advice, motivation istundi |
+
+#### Example — Same question, different roles
+
+**Question:** "How to get a job in IT?"
+
+| Role ivvakapothe ❌ | Role isthe ✅ |
+|---|---|
+| `How to get a job in IT?` | `Act as an IT career mentor. How can I get a job in IT?` |
+| General list — "learn skills, apply jobs, attend interviews" | Mentor laaga personal guidance — ye skill first nerchukovali, roadmap, portfolio tips, motivation |
+
+👉 Role ante **AI ki direction** ivvadam — ye angle lo, ye tone lo matladalo telustundi.
+
+---
+
+### 6.2 Task — What work you want AI to do? 🛠️
+
+![Task — Explain Python, Write email, Create resume, Ask interview question. Task gives job to AI.](images/prompt-rtcco-2-task.png)
+
+> **Task = AI cheyyalsina main pani.**
+> **Task gives job to AI.**
+
+#### Task examples
+
+| Task | Action word (verb) |
+|---|---|
+| Explain Python | **Explain** |
+| Write email | **Write** |
+| Create resume | **Create** |
+| Ask interview question | **Ask** |
+
+💡 **Tip:** Task eppudu oka **action word (verb)** tho start avvali — Explain, Write, Create, List, Summarize, Translate, Compare, Fix...
+
+#### Example
+
+| ❌ Task clear ga ledu | ✅ Clear task |
+|---|---|
+| `Python` | `Explain Python` |
+| AI ki em cheyyalo teliyadu — history aa? install aa? code aa? | AI ki pani clear — Python ni explain cheyyali |
+
+👉 **Task lekapothe prompt ye ledu** — RTC CO lo idhe most important part.
+
+---
+
+### 6.3 Context — For whom / Background 👥
+
+![Context — Background information. For school student, fresher, working professional, business owner. Context tells AI level and situation.](images/prompt-rtcco-3-context.png)
+
+> **Context = Background information — evari kosam, ye situation lo.**
+> **Context tells AI level and situation.**
+
+#### Same topic, different context → different answer
+
+Task: **"Explain Python"**
+
+| Context | AI answer ela untundi |
+|---|---|
+| **For school student** | Very simple — "Python is a language to talk to computers", games / fun examples |
+| **For fresher** | Basics + job angle — syntax, uses, ye jobs ki use avtundi, interview topics |
+| **For working professional** | Practical — automation, scripts, frameworks, productivity |
+| **For business owner** | Business angle — Python tho em save avtundi, cost, automation benefits, no code details |
+
+#### Example
+
+```
+Explain Python for a business owner who has no technical background.
+```
+
+👉 Context valla AI ki **level** (beginner / expert) and **situation** (student / job / business) telustundi — answer ni daaniki match chestundi.
+
+---
+
+### 6.4 Constraints — Rules and Limits 🚧
+
+![Constraints — restrictions or conditions. Use simple english, do not use technical words, answer in 5 points, keep it short. Constraints control AI behaviour.](images/prompt-rtcco-4-constraints.png)
+
+> **Constraints = Restrictions or conditions — AI follow avvalsina rules & limits.**
+> **Constraints control AI behaviour.**
+
+#### Constraint examples
+
+| Constraint | Em control chestundi |
+|---|---|
+| Use simple English | **Language** |
+| Do not use technical words | **Vocabulary / difficulty** |
+| Answer in 5 points | **Count / structure** |
+| Keep it short | **Length** |
+
+Inka konni common constraints:
+- `Maximum 100 words` — length limit
+- `Use a friendly tone` / `Formal tone` — tone
+- `Do not include code` — content restriction
+- `Only use Indian examples` — content focus
+
+#### Example — Constraints tho vs lekunda
+
+| ❌ Without constraints | ✅ With constraints |
+|---|---|
+| `Explain cloud computing.` | `Explain cloud computing. Use simple English, no technical words, answer in 5 points, keep it short.` |
+| Long paragraphs, IaaS/PaaS/SaaS lanti jargon, 2 pages | 5 short simple points — easy ga artham avtundi |
+
+👉 Constraints lekapothe AI **tanaki nachinattu** raastundi. Constraints = AI meeda **control**.
+
+---
+
+### 6.5 Output Format — How answer should look like 📐
+
+![Output Format — How do you want the answer? Bullet points, Table, steps, short paragraph. Format gives shape to the output.](images/prompt-rtcco-5-output-format.png)
+
+> **Output Format = Answer ye shape / format lo kavalo cheppadam.**
+> **Format gives shape to the output.**
+
+#### Format examples — eppudu ye format use cheyyali?
+
+| Format | Best for | Example prompt ending |
+|---|---|---|
+| **Bullet points** | Quick revision, list of items | `...give the answer in bullet points.` |
+| **Table** | Comparison (A vs B), structured data | `...show as a table with columns X, Y, Z.` |
+| **Steps** | Process / how-to (install, setup) | `...explain in numbered steps.` |
+| **Short paragraph** | Simple explanation, summary | `...in one short paragraph.` |
+
+Inka konni: Email format, Code block, JSON, Q&A format, Flashcards.
+
+#### Example
+
+```
+Compare Java and Python. Show the answer as a table with columns: Feature, Java, Python.
+```
+
+**AI Output (sample):**
+
+| Feature | Java | Python |
+|---|---|---|
+| Syntax | Lengthy | Short & simple |
+| Speed | Faster | Slower |
+| Typing | Static | Dynamic |
+| Best for | Enterprise apps, Android | AI/ML, Data, Automation |
+
+👉 Format cheppakapothe long paragraph vastundi. Format cheppithe **ready-to-use shape** lo vastundi.
+
+---
+
+### 6.6 All 5 Together — Final Example 🎯
+
+```
+Act as a friendly teacher.                                  ← Role        (direction)
+Explain what Python is.                                     ← Task        (job)
+For a 10th class school student with no coding knowledge.   ← Context     (level & situation)
+Use simple English, no technical words, keep it short.      ← Constraints (control)
+Give the answer in 5 bullet points.                         ← Output      (shape)
+```
+
+### Summary Table 📝
+
+| Part | Question | One-line rule |
+|---|---|---|
+| **Role** | AI evaru la act cheyyali? | Role gives **direction** to the AI |
+| **Task** | AI em pani cheyyali? | Task gives **job** to AI |
+| **Context** | Evari kosam / background? | Context tells AI **level and situation** |
+| **Constraints** | Em rules / limits? | Constraints **control** AI behaviour |
+| **Output** | Answer ela kanipinchali? | Format gives **shape** to the output |
