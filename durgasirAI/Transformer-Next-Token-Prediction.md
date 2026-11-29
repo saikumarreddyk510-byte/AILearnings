@@ -1398,7 +1398,7 @@ Ante **embedding = prathi word ni chala questions (features) tho describe chese 
                                           └──────────────────────────────→ Is it food / grow
 ```
 
-**Apple → Orange search chesthe** — Apple vector ki daggara unna vector Orange → *"Apple laantidi = Orange"*. Ide **semantic search** (kinda section) and model lopala **next token scoring** (Section 1.10) lo jarige pani.
+**Apple → Orange search chesthe** — Apple vector ki daggara unna vector Orange → *"Apple laantidi = Orange"*. Ide **semantic search** (kinda section) and model lopala **next token scoring** (Section 4.3) lo jarige pani.
 
 > ⚠️ **Important difference — class example vs nijam model:**
 >
@@ -1619,6 +1619,162 @@ Doc 2  "Refund policy for cancelled orders"     → 0.08  ❌
 
 **Step 6 — Top-k results:** Highest scores unna **k** chunks (ex: top 3) return. Vector DB lu crores of vectors lo kuda **fast** ga vetukutayi (approximate nearest neighbour search — ANN).
 
+##### Semantic search enduku kavali? (Need)
+
+Users **document lo unna exact words** tho adagaru — **vaalla words** tho adugutaru. Keyword search ki **words** matrame telusu, **meaning** teliyadu.
+
+| Real situation | User query | Document lo unnadi | Keyword search | Semantic search |
+|---|---|---|---|---|
+| Synonyms | `"car repair cost"` | `"vehicle servicing charges"` | ❌ okka word kuda match kaadu | ✅ same meaning |
+| Veru phrasing | `"how do I get my money back"` | `"Refund policy for cancelled orders"` | ❌ `"money"`, `"back"` levu | ✅ refund = money back |
+| Typo | `"pasword reset"` | `"reset your password"` | ⚠️ `"pasword"` miss | ✅ vector daggara ne untundi |
+| Tenglish / veru language | `"naa password marchipoya"` | `"How to reset your password"` | ⚠️ `"password"` okkate match | ✅ multilingual model aithe meaning match |
+| Question vs answer | `"Why is my laptop slow?"` | `"Too many background apps reduce performance"` | ❌ common words levu | ✅ answer meaning daggara |
+
+So semantic search avasaram endukante:
+
+1. **Meaning tho vetakadam** — words kaadu, *intent* (user em adugutunnaru) match avvali.
+2. **RAG ki base** — LLM ki correct chunks ivvali ante, user question ki **meaning lo daggara** unna chunks kavali (kinda section).
+3. **Better user experience** — user exact keyword guess cheyyakkarledu (support bots, e-commerce search, docs search, job ↔ resume matching).
+
+**Doubt: Semantic search nijanga "ardham" chesukuntunda? Relevant info ela istundi?**
+
+Short answer: **Manishi laaga ardham chesukodu.** Text ni **meaning ni capture chese numbers** (vector) ga marchi, query vector ki **daggara** unna document vectors ni vetukutundi. "Understanding" antha — **data nundi nerchukunna patterns, geometry (location) ga store ayyayi**.
+
+*1. Meaning = map lo oka location*
+
+```text
+"How do I reset my password?"   → [0.12, -0.45, 0.88, ...]
+"Forgot my login credentials"   → [0.10, -0.41, 0.85, ...]   ← chala daggara (common word okkati kuda ledu!)
+"Best biryani in Hyderabad"     → [-0.67, 0.22, -0.10, ...]  ← chala dooram
+```
+
+Prathi vector ni oka **peddha map lo point** laaga anukondi — same meaning unna texts **pakka pakkana** padatayi.
+
+*2. Model ki ee location ela telusu? — training lo nerchukuntundi*
+
+| Stage | Em jarugutundi | Result |
+|---|---|---|
+| **Pre-training** (next / masked token prediction — Section 1.9) | Crores of sentences chadivi predict chestundi. `"car"`, `"vehicle"`, `"automobile"` same contexts lo vastayi | Similar context words ki **similar vectors** |
+| **Contrastive fine-tuning** (embedding models ki special) | Pairs tho train: ✅ (question, correct answer) → vectors ni **daggaraki laagu**; ❌ (question, random text) → **dooram ga nettu** | Question vector, daani **answer** vector daggara padatayi — anduke "Why is my laptop slow?" ki answer doc match avutundi |
+| **Self-attention** (Section 4) | Chuttu unna words chusi meaning decide | `"Apple stock price"` vs `"apple pie recipe"` — "apple" ki **veru vectors** (company vs fruit) |
+
+```text
+Contrastive training — pull / push:
+
+  "reset password" ●──── laagu (pull) ────● "forgot login PIN"        ✅ correct pair
+          │
+          └──────── nettu (push) ──────────────────────● "biryani recipe"   ❌ random pair
+
+Lakhs of pairs tarvata → space ela organize avutundi ante: question + daani answer = daggara
+```
+
+*3. Example — keyword vs semantic, ranking lo difference*
+
+Query: **`"My laptop won't turn on"`**
+
+| Stored chunk | Keyword search | Semantic (cosine) |
+|---|---|---|
+| `"Troubleshooting: device not powering up — check battery and charger"` | ❌ common word ledu | **0.86** ✅ |
+| `"How to fix a computer that fails to boot"` | ❌ | **0.81** ✅ |
+| `"Laptop buying guide 2026"` | ✅ **TOP** (`"laptop"` match) — kaani intent veru! | 0.52 |
+| `"Chicken curry recipe"` | ❌ | 0.04 |
+
+Keyword search **word** chusi buying guide ni paina pettindi; semantic search **intent** (*device on avvatledu → troubleshooting*) chusi correct docs paina pettindi.
+
+*4. Inka accuracy kavali ante — Re-ranker (optional)*
+
+```text
+Query → [Bi-encoder: vector search, fast] → top 20 → [Cross-encoder re-ranker: query + chunk KALIPI chadivi score, slow but accurate] → top 3
+```
+
+Vector search lo query, document **separate** ga encode avutayi (fast). Re-ranker rendu **kalipi** okka model lo chadivi score istundi — anduke ekkuva accurate, kaani top candidates ki matrame run chestaru.
+
+> **Oka line lo:** Transformer chala text nundi meaning nerchukoni daanni **vector** lo pedutundi → **similar meaning = daggara vectors**. Query ni kuda same model tho vector chesi,
+> **daggara unna** stored vectors ni vetiki, vaati text return chestundi. Ide semantic search lo "understanding" — nijamaina ardham kaadu, **learned geometry**.
+
+> Kaani "**daggara**" ani ela decide chestam? Query vector, document vector — rendu **numbers lists**. Vaati madhya closeness ki oka **score** kavali → ade **Cosine Similarity**.
+
+##### Cosine Similarity — enduku idhe vaadutaru?
+
+**Formula** (rendu vectors **A**, **B**):
+
+```text
+                    A · B                (dot product: same position numbers multiply chesi add)
+cos(θ)  =  ─────────────────────
+              |A|  ×  |B|                (prathi vector length: √(squares sum))
+```
+
+- **θ** = rendu vectors madhya **angle** (konam).
+- Cosine **direction** matrame chustundi — vector **length (size)** ni pattinchukodu (divide by |A|×|B| valla length cancel avutundi).
+- Range: **1** (same direction — same meaning) → **0** (sambandham ledu) → **−1** (opposite).
+
+**Enduku direction matrame?** Embedding lo **direction = meaning**, **length = meaning kaadu** (text entha peddadi, words entha repeat ayyayi laantivi length ni maarustayi).
+Same topic gurinchi **chinna paragraph**, **peddha paragraph** — rendu **same direction** lo untayi, kaani lengths veru. Manaki kavalsindi *topic same aa?* — so direction compare cheyyali.
+
+##### Example — step by step calculation (toy 3-dim vectors)
+
+Ardham kosam **3 features** matrame anukundam: `[login/account, money/payment, security/password]`
+
+```text
+Query  q  "I forgot my login PIN"               = [0.9, 0.1, 0.8]
+Doc 1  d1 "How to reset your password"          = [0.8, 0.0, 0.9]
+Doc 2  d2 "Refund policy for cancelled orders"  = [0.1, 0.9, 0.0]
+```
+
+**Query vs Doc 1:**
+
+```text
+Dot product  q·d1 = (0.9×0.8) + (0.1×0.0) + (0.8×0.9) = 0.72 + 0 + 0.72 = 1.44
+|q|  = √(0.81 + 0.01 + 0.64) = √1.46 ≈ 1.208
+|d1| = √(0.64 + 0.00 + 0.81) = √1.45 ≈ 1.204
+
+cos(q, d1) = 1.44 / (1.208 × 1.204) = 1.44 / 1.455 ≈ 0.99   ✅ chala similar
+```
+
+**Query vs Doc 2:**
+
+```text
+Dot product  q·d2 = (0.9×0.1) + (0.1×0.9) + (0.8×0.0) = 0.09 + 0.09 + 0 = 0.18
+|d2| = √(0.01 + 0.81 + 0.00) = √0.82 ≈ 0.906
+
+cos(q, d2) = 0.18 / (1.208 × 0.906) = 0.18 / 1.094 ≈ 0.16   ❌ sambandham ledu
+```
+
+Result: **Doc 1 (0.99) > Doc 2 (0.16)** → password reset doc first vastundi — *"PIN"* ane word Doc 1 lo lekapoyina. ✅
+
+##### Inka simple measures enduku vaadaru? — Euclidean distance / plain dot product problem
+
+Ippudu **Doc 1 ni 2 times peddaga** rasaru anukondi (same content, ekkuva detail) → vector direction same, length double:
+
+```text
+d1_long = [1.6, 0.0, 1.8]        (d1 × 2 — meaning SAME)
+d2_big  = [1.0, 9.0, 0.0]        (d2 × 10 — refund doc, chala peddadi — meaning SAME as d2)
+```
+
+| Measure | q vs d1 | q vs d1_long | q vs d2 | q vs d2_big | Problem |
+|---|---|---|---|---|---|
+| **Euclidean distance** (takkuva = daggara) | 0.17 | **1.22** | 1.39 | — | Same meaning unna peddha doc ni **dooram** ga chustundi (1.22 ≈ irrelevant doc 1.39 ki daggara) ❌ |
+| **Plain dot product** (ekkuva = daggara) | 1.44 | 2.88 | 0.18 | **1.80** | Peddha irrelevant doc (refund, 1.80) correct doc (1.44) ni **beat** chestundi ❌ |
+| **Cosine similarity** (ekkuva = daggara) | **0.99** | **0.99** | 0.16 | **0.16** | Length maarina score maaradu — meaning matrame ✅ |
+
+```text
+           security/password ↑
+                             │      • d1_long  (peddadi, kaani SAME direction)
+                             │    ↗
+                             │  • d1
+                             │↗  • q      ← q, d1, d1_long — chinna angle (θ ≈ 8°) → cos ≈ 0.99
+                             │↗
+                             └───────────────────→ login/account
+   (d2 "money" direction lo — q tho peddha angle → cos ≈ 0.16)
+```
+
+**Oka line lo:** Euclidean / dot product **length** ki mosapotayi; cosine **angle** matrame chustundi — angle = meaning.
+
+> **Practical tip:** Chala embedding models (`all-MiniLM-L6-v2` tho `normalize_embeddings=True`, OpenAI embeddings) vectors ni **length = 1** ga normalize chestayi.
+> Appudu **dot product = cosine similarity** — same result, kaani fast ga calculate avutundi. Anduke vector DBs lo "cosine" / "dot" / "inner product" options chustaru.
+> Attention lo Q·K (Section 4.1.1) kuda dot product — same family idea.
+
 ##### Semantic search + LLM = RAG
 
 ```text
@@ -1691,7 +1847,7 @@ Run cheyyadaniki: `pip install sentence-transformers` (modati saari model downlo
 | **Ekkada** | **LLM lopala** (GPT, Llama, Claude) | LLM **bayata** — separate **embedding model** |
 | **Pani** | Model **text generate** cheyyadaniki (next token prediction) | Text ni vector ga marchi **search / compare** cheyyadaniki (semantic search, RAG) |
 | **Okka vector deeniki** | **Prathi token** ki okka vector | **Motham sentence / chunk / document** ki okka vector |
-| **Evaru create** | LLM training lo — embedding table (Section 1.9, 1.10) | Embedding model (`all-MiniLM-L6-v2`, `text-embedding-3-small`…) |
+| **Evaru create** | LLM training lo — embedding table (Section 1.9) | Embedding model (`all-MiniLM-L6-v2`, `text-embedding-3-small`…) |
 | **Manaki kanipistaya?** | ❌ Ledu — model lopale (API lo ivvaru) | ✅ Avunu — manam generate chesi **vector DB lo save** chestam |
 | **Store ekkada** | Model weights lo | **Vector database** (Chroma, FAISS, Pinecone) |
 | **Example size** | Llama 3.1 8B — **4,096** numbers per token | all-MiniLM-L6-v2 — **384** numbers per chunk |
@@ -1705,7 +1861,7 @@ Run cheyyadaniki: `pip install sentence-transformers` (modati saari model downlo
                                               attention, feed forward ...  →  next token
 ```
 
-- Section 1.9, 1.10 lo chusinavi **anni internal embeddings** — Token ID → row lookup → vector → transformer → softmax.
+- Section 1.9 lo chusinavi **anni internal embeddings** — Token ID → row lookup → vector → transformer → softmax.
 - **Prathi token** ki vector — `I`, `drink`, `tea` — moodu veru vectors.
 - Ivi **model lopale** vaadataru — manam chudamu, save cheyyamu. Model ki **"thinking material"**.
 
@@ -1766,7 +1922,7 @@ Llama vector    (4,096 numbers) — Llama training lo nerchukunna "meaning langu
 | Edi generate chestundi? | LLM answer text | Search kosam vector |
 | Okka vector deeniki? | Token | Sentence / chunk |
 | Manam save chestama? | ❌ | ✅ Vector DB |
-| Context tho maarutunda? | Starting vector fixed, attention tarvata maarutundi (Section 1.10 Q6) | Okka sentence ki okka fixed vector |
+| Context tho maarutunda? | Starting vector fixed, attention tarvata maarutundi (Section 4.1) | Okka sentence ki okka fixed vector |
 | Mee project lo | Llama 3.1 8B (Groq) | all-MiniLM-L6-v2 → ChromaDB |
 
 > **Oka line lo:** **Internal embeddings** = LLM **lopala**, prathi **token** ki, text **generate** cheyyadaniki (manaki kanipinchavu).
@@ -1815,278 +1971,6 @@ Anni lowercase chesthe — ee info **pothundi**, model **correct code** kaani, *
 
 > **Oka line lo:** Avunu, **case-sensitive** — `Hello`, `hello` veru tokens; **uppercase ki ekkuva tokens** avvochu;
 > kaani model **embeddings tho** avi same meaning ani nerchukuntundi. Case lo meaning undi (`Apple` vs `apple`) — andhuke unchutaru.
-
-### 1.10 Full Picture — Token ID → Embedding → Semantic → Softmax (step by step, simple ga)
-
-Ee section lo **4 words** clear ga ardham chesukundam:
-
-| Word | Oka line lo |
-|---|---|
-| **Token ID** | Token ki ichina **number label** (roll number laaga) — **meaning ledu** |
-| **Embedding** | Token **meaning** ni chupinche **numbers list** (profile laaga) |
-| **Semantic** | **"Meaning"** ani ardham — *semantic closeness* = **meaning lo daggara** |
-| **Softmax** | **Scores ni percentages** ga marche step — next token choose cheyyadaniki |
-
----
-
-#### Part A — Mundu oka real life story (school) 🏫
-
-Teacher ki oka pani kavali: *"Taage vasthuvu gurinchi cheppe student kavali."* Ela select chestaru?
-
-| School lo | Model lo | Pani |
-|---|---|---|
-| **Roll number** (ex: 2) | **Token ID** | Just label — roll number chusi student gurinchi emi teliyadu |
-| Roll number tho register lo **student profile** theeyadam | **Embedding lookup** | Profile lo student skills untayi — **meaning** |
-| Class discussion lo profile **update** (context) | **Transformer layers** | Chuttu unna vaalla batti ardham maarutundi |
-| Teacher *"naaku kavalsindi"* ane idea | **Final vector h** | Model ippudu em alochistundo |
-| Prathi student profile ni teacher idea tho **compare chesi marks** | **Linear layer (scores / logits)** | Evaru entha match? |
-| Marks ni **percentages** ga marchadam | **Softmax** | Prathi student ki chance % |
-| Highest % student **select** → roll number → **peru** | **Pick → ID → decode** | Final answer text |
-
-Ee story gurthu pettukondi — kinda prathi step ide.
-
----
-
-#### Part B — Setup (chinna model)
-
-**Vocabulary** = tokenizer daggara unna **text ↔ ID** list. Meaning **ledu**.
-
-| Token ID | Token text |
-|---|---|
-| 0 | I |
-| 1 | drink |
-| 2 | tea |
-| 3 | coffee |
-| 4 | car |
-
-**Embedding table** = model lopala, **row number = Token ID**. Prathi row lo **meaning numbers**.
-Ardham kosam ikkada **2 numbers** matrame, and vaatiki labels istham — **[taage-vasthuvu-feel, vehicle-feel]**:
-
-| Token ID | Token | Embedding `[taage, vehicle]` | Ardham |
-|---|---|---|---|
-| 0 | I | `[0.1, 0.1]` | rendu takkuva |
-| 1 | drink | `[0.3, 0.2]` | konchem taage feel |
-| 2 | **tea** | `[0.9, 0.0]` | **taage chala ekkuva** |
-| 3 | **coffee** | `[0.8, 0.1]` | **taage chala ekkuva** — tea ki daggara |
-| 4 | car | `[0.0, 0.9]` | **vehicle** chala ekkuva |
-
-> ⚠️ Nijam models lo **768 – 12,000+ numbers** untayi, and **labels undavu** (Section 1.9 doubt). Ikkada labels **ardham kosam matrame**.
-
-**Semantic closeness** ikkade kanipistundi: `tea [0.9, 0.0]` and `coffee [0.8, 0.1]` — numbers **daggara daggara** → **meaning daggara**.
-`car [0.0, 0.9]` — poorthiga veru → meaning dooram.
-
----
-
-#### Part C — Step by step: `"I drink"` → next word enti?
-
----
-
-**STEP 1 — Text → Token IDs** (tokenizer)
-
-| | |
-|---|---|
-| 📥 **Input** | Text: `"I drink"` |
-| ⚙️ **Em jarugutundi** | Tokenizer **vocabulary table** lo prathi token ki ID vetukutundi |
-| 📤 **Output** | `[0, 1]` |
-| 💡 **Gurthu pettuko** | `0`, `1` — **roll numbers** matrame. Ee numbers lo **meaning ledu**. Model ee numbers meeda maths **cheyyadu**. |
-
----
-
-**STEP 2 — Token IDs → Embeddings** (embedding table lookup)
-
-| | |
-|---|---|
-| 📥 **Input** | IDs: `[0, 1]` |
-| ⚙️ **Em jarugutundi** | ID ni **row number** ga vaadi, embedding table lo aa row theeskuntundi. *ID = index* ante ide. |
-| 📤 **Output** | `I → [0.1, 0.1]`, `drink → [0.3, 0.2]` |
-| 💡 **Gurthu pettuko** | **Ikkada nundi meaning start.** ID pani ayipoyindi — ippudu model **vectors** tho matrame pani chestundi. |
-
-```text
-ID 0  ──(row 0 theesko)──→  [0.1, 0.1]   ("I" meaning)
-ID 1  ──(row 1 theesko)──→  [0.3, 0.2]   ("drink" meaning)
-```
-
----
-
-**STEP 3 — Transformer layers** (attention + feed forward)
-
-| | |
-|---|---|
-| 📥 **Input** | Vectors: `[0.1, 0.1]`, `[0.3, 0.2]` |
-| ⚙️ **Em jarugutundi** | Attention lo words okadaanini okati chustayi (Section 4.1). `drink` → `I` chusi *"evaro edo taagutunnaru"* ani context. Chala layers lo idi repeat. |
-| 📤 **Output** | **Chivari token** (`drink`) daggara final vector: **`h = [3.0, 0.2]`** |
-| 💡 **Gurthu pettuko** | `h` = model **ippudu alochistunnadi** — *"next word taage vasthuvu avvali"*. Choodandi: **taage number (3.0) peddadi**, vehicle number (0.2) chinnadi. |
-
----
-
-**STEP 4 — Linear layer: prathi token ki score** (ikkade semantic closeness pani chestundi)
-
-| | |
-|---|---|
-| 📥 **Input** | `h = [3.0, 0.2]` + vocabulary lo **anni 5 tokens** vectors |
-| ⚙️ **Em jarugutundi** | `h` ni **prathi token vector** tho compare — **dot product** tho. *"h ki ee token meaning entha match?"* |
-| 📤 **Output** | 5 scores (logits) — prathi token ki okkati |
-| 💡 **Gurthu pettuko** | Ikkada kuda **ID vaadaledu** — **vectors compare** chesam. |
-
-**Dot product ante enti? (simple ga)** — rendu lists lo **same position numbers multiply** chesi, **add** cheyyadam:
-
-```text
-h     = [3.0, 0.2]
-tea   = [0.9, 0.0]
-
-dot   = (3.0 × 0.9) + (0.2 × 0.0)
-      =    2.70     +    0.00
-      =    2.70
-```
-
-**Rendu vectors same positions lo peddaga unte → score peddadi** (match ekkuva). Ade "meaning daggara" ki number.
-
-Anni 5 tokens ki:
-
-| Token | Calculation `h · token` | Score (logit) | Ardham |
-|---|---|---|---|
-| I | (3.0 × 0.1) + (0.2 × 0.1) = 0.30 + 0.02 | **0.32** | match ledu |
-| drink | (3.0 × 0.3) + (0.2 × 0.2) = 0.90 + 0.04 | **0.94** | konchem |
-| **tea** | (3.0 × 0.9) + (0.2 × 0.0) = 2.70 + 0.00 | **2.70** | ✅ **best match** |
-| **coffee** | (3.0 × 0.8) + (0.2 × 0.1) = 2.40 + 0.02 | **2.42** | ✅ chala daggara |
-| car | (3.0 × 0.0) + (0.2 × 0.9) = 0.00 + 0.18 | **0.18** | ❌ match ledu |
-
-`h` **taage direction** lo undi → taage tokens (tea, coffee) ki **peddha scores**, car ki **chinna score**.
-**Model lopala semantic closeness** = ide.
-
----
-
-**STEP 5 — Softmax: scores → percentages**
-
-| | |
-|---|---|
-| 📥 **Input** | Scores: `[0.32, 0.94, 2.70, 2.42, 0.18]` |
-| ⚙️ **Em jarugutundi** | Prathi score ni positive chesi (e^score), anni kalipi divide — motham **1.0 (100%)** ayyela |
-| 📤 **Output** | Probabilities (kinda table) |
-| 💡 **Gurthu pettuko** | Softmax **order maarchadu** — peddha score ki peddha %. Just **percentages** ga marchutundi. |
-
-| Token | Score | Probability |
-|---|---|---|
-| I | 0.32 | 0.04 (4%) |
-| drink | 0.94 | 0.08 (8%) |
-| **tea** | 2.70 | **0.48 (48%)** ✅ |
-| coffee | 2.42 | 0.36 (36%) |
-| car | 0.18 | 0.04 (4%) |
-| | **Motham** | **1.00 (100%)** |
-
----
-
-**STEP 6 — Pick → ID → decode → text**
-
-| | |
-|---|---|
-| 📥 **Input** | Probabilities |
-| ⚙️ **Em jarugutundi** | Highest pick (greedy) → **tea**. Daani ID = **2**. `decode(2)` → vocabulary lo row 2 text. |
-| 📤 **Output** | `"tea"` |
-| 💡 **Gurthu pettuko** | **ID malli ikkade** vastundi — **chivarlo text theeskovadaniki matrame**. (Sampling aithe 36% chance tho `coffee` kuda ravochu — Section 7.4) |
-
----
-
-**STEP 7 — Red loop**
-
-`"I drink tea"` → malli **STEP 1** nundi → next word kosam (`[END]` vachevaraku).
-
----
-
-#### Part D — Motham journey okka picture lo
-
-```text
-  "I drink"                                                         "tea"
-     │ STEP 1: tokenizer                                               ↑ STEP 6: decode
-     ↓                                                                 │
-  [0, 1]  ← Token IDs (roll numbers, meaning LEDU)                  ID 2
-     │ STEP 2: embedding table lo row lookup                           ↑ pick highest
-     ↓                                                                 │
-  [0.1,0.1] [0.3,0.2]  ← Embeddings (meaning ✅)          48%  36%  8%  4%  4%  ← Probabilities
-     │ STEP 3: transformer (context)                                   ↑ STEP 5: softmax
-     ↓                                                                 │
-  h = [3.0, 0.2]  ──── STEP 4: h · prathi token vector ────→  2.70 2.42 0.94 0.32 0.18  ← Scores (logits)
-  ("taage vasthuvu kavali")    (semantic closeness)
-```
-
-**Token ID** — modatlo (Step 1) and chivarlo (Step 6) **matrame**. **Madhyalo pani antha embeddings / vectors tho.**
-
----
-
-#### Part E — Common confusions — clear answers
-
-**Q1. Token ID ki embedding ki difference enti?**
-ID = **okka number, meaning ledu** (`2`). Embedding = **numbers list, meaning undi** (`[0.9, 0.0]`). ID tho embedding table lo **row vetukutham** — antey ID pani.
-
-**Q2. Softmax token IDs ni vaadutunda?**
-**Ledu.** Softmax ki vachedi **scores** (Step 4 nundi). Scores **vectors compare** chesi vachayi. ID **chivarlo** text kosam matrame.
-
-**Q3. "Semantic" ekkada vastundi?**
-Rendu chotla:
-- **Embedding table lo** — similar meaning tokens ki **daggara vectors** (tea ≈ coffee).
-- **Step 4 lo** — `h` ki **daggara unna tokens ki peddha score**. Ante prediction ante **meaning-match test**.
-
-**Q4. Semantic search lo softmax untunda?**
-**Ledu.** Semantic search lo query vector ni **documents vectors** tho compare chesi (cosine similarity), **sort** chesi top results istharu.
-Same **"daggara = similar meaning"** idea — kaani token predict cheyyadu, softmax ledu.
-
-| | GPT next-token prediction | Semantic search |
-|---|---|---|
-| Compare | `h` vs **vocabulary tokens** | Query vs **documents** |
-| Tarvata | Scores → **softmax** → okka token | Scores → **sort** → top documents |
-
-**Q5. Embedding numbers evaru pettaru?**
-Evaru kaadu — **random ga start**, training lo **similar contexts** valla daggaraki vachayi (Section 1.9 doubt — embedding closeness).
-
-**Q6. Vocabulary lo unna prathi word ki embedding training time lone create ayyindaa?**
-
-**Avunu.** Vocabulary lo prathi token ki embedding table lo **sontha row** undi — aa numbers **training lo nerchukunnavi**.
-Training ayyaka **freeze** — usage lo **just lookup**. Chat chestunnappudu **kotha embeddings create avvavu**.
-
-```text
-① Tokenizer training (BPE)          → vocabulary fixed: ~1,00,000 tokens, prathi daaniki ID
-② Model training start              → embedding table create: exactly 1,00,000 rows
-                                       ANNI rows RANDOM numbers tho (inka meaning ledu)
-③ Training (billions of sentences)  → token vachina prathi saari daani row konchem nudge
-                                       → similar context tokens daggaraki (tea ≈ coffee)
-④ Training end                      → table FREEZE — model weights lo save
-⑤ Usage (meeru chat chesetappudu)   → ID → aa row chadavadam. Emi create avvadu, emi maaradu.
-```
-
-**4 details:**
-
-1. **Starting embedding matrame store** — table lo prathi token ki **okka fixed vector**. Attention tarvata vache **context vector**
-   ("river bank" vs "money bank") **prathi saari kotha ga calculate** avutundi — save avvadu.
-   Ante: *starting meaning = stored, context meaning = calculated*.
-2. **Usage lo kotha word ki kotha embedding raadu** — `ChatGPTPro` vocabulary lo ledu → already unna tokens (`Chat`, `G`, `PT`, `Pro`) ga split →
-   vaatiki already trained rows unnayi. Subword tokens pani chesedi ee reason valle.
-3. **Rare tokens ki weak embeddings** — training text lo dadapu raani token ki row **random daggare** migiluthundi.
-   Famous real case: GPT-2/GPT-3 lo **`" SolidGoldMagikarp"`** — tokenizer konni websites lo chala saarlu chusi vocabulary lo pettindi,
-   kaani model training text lo dadapu raaledu → embedding dadapu random → daani gurinchi adigithe **vinthaina answers**. Veetini **"glitch tokens"** antaru.
-4. **Maaravachu — kaani training tho matrame:**
-   - **Fine-tuning** (kotha data tho extra training) embedding rows ni adjust cheyyochu.
-   - Vocabulary ki **kotha tokens add** chesthe — kotha rows (malli random) add chesi train cheyyali.
-   - Normal chat **emi maarchadu** (Section 7.6 — weights maaravu).
-
-> **Oka line lo:** Avunu — vocabulary mundu fix, tarvata training **random rows ni meaning unna embeddings** ga marchindi — usage lo **lookup matrame**.
-> Context version **prathi saari calculate**, store avvadu.
-
----
-
-#### Part F — Final summary table
-
-| Step | Peru | Input | Output | Meaning undaa? |
-|---|---|---|---|---|
-| 1 | Tokenizer | Text `"I drink"` | IDs `[0, 1]` | ❌ |
-| 2 | Embedding lookup | IDs | Vectors `[0.1,0.1]`, `[0.3,0.2]` | ✅ |
-| 3 | Transformer | Vectors | Final vector `h = [3.0, 0.2]` | ✅ + context |
-| 4 | Linear (dot product) | `h` + anni token vectors | Scores `2.70, 2.42, …` | Match entha |
-| 5 | Softmax | Scores | Probabilities `48%, 36%, …` | Chance % |
-| 6 | Pick + decode | Probabilities | ID `2` → `"tea"` | ❌ (just label) |
-
-> **Oka line lo:** **ID** = roll number (meaning ledu) → **embedding** = profile (meaning) → **transformer** = context tho `h` →
-> **Linear** = `h` ni prathi token profile tho compare (**semantic match → scores**) → **softmax** = scores ni % ga → **highest pick** → ID → text.
-> **ID modatlo, chivarlo matrame — madhyalo antha meaning vectors.**
 
 ---
 
@@ -3899,6 +3783,8 @@ x2 → next encoder layer ki (Nx times repeat)
 Simple ga — attention tarvata, **prathi word ni vidiga (okko word, okko saari)** theesukoni,
 daani meaning ni **inka clear ga, strong ga** chestundi. Ikkada words okadaanitho okati **matladukovu** —
 prathi word tana daggara unna info ni (attention lo collect chesina context tho saha) **polish** chesukuntundi.
+
+--------------------------------------TAKE A BREAK ------------------------
 
 ##### Class example — "Durga drinks cold mansion house at night"
 
@@ -5899,6 +5785,8 @@ Model eppudu chese pane chestundi — context lo unna anni tokens ni **attention
 
 Question: *"What is today's gold rate in Hyderabad?"*
 
+--------------------------------------TAKE A BREAK ------------------------
+
 ```text
 ① User question → tokens → context window
    [What] [ is] [ today]['s] [ gold] [ rate] [ in] [ Hyderabad] [?]
@@ -6083,7 +5971,7 @@ Tarvata **prathi saari cheppakunda** mee style lo answer chestundi.
 
 #### Model lopala em maarutundi?
 
-- **Weights** — attention, feed forward, embedding rows kuda konchem maaravachu (Section 1.10 Q6 — *"embeddings training / fine-tuning tho matrame maarutayi"*).
+- **Weights** — attention, feed forward, embedding rows kuda konchem maaravachu.
 - **Vocabulary maaradu** — tokenizer same.
 - **Chinna adjustments matrame** — already manchi model nundi start kabatti, pre-training kanna **chala takkuva data, compute** chalu.
 
@@ -6465,7 +6353,7 @@ Full prompt TEXT
    ↓ ④ N layers × decoder block:
    │     MASKED Multi-Head Self-Attention (Section 4.1.2) — past tokens matrame
    │     Add & Norm → Feed Forward → Add & Norm
-   ↓ ⑤ Linear → Softmax → next token (Section 1.10)
+   ↓ ⑤ Linear → Softmax → next token (Section 4.3)
    ↓ ⑥ 🔴 RED LOOP — token add chesi malli (KV cache tho fast) → [END] varaku
 "You are missing Docker, AWS and ML deployment experience. Spark and Airflow are nice-to-have..."
 ```
