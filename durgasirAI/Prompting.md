@@ -686,3 +686,298 @@ Give the answer in 5 bullet points.                         ← Output      (sha
 | **Context** | Evari kosam / background? | Context tells AI **level and situation** |
 | **Constraints** | Em rules / limits? | Constraints **control** AI behaviour |
 | **Output** | Answer ela kanipinchali? | Format gives **shape** to the output |
+
+---
+
+## 7. Zero-shot, One-shot and Few-shot Prompts
+
+Ee 3 names lo **"shot" ante = example**.
+Prompt lo AI ki **enni examples** isthunnam anedi base chesukoni ee names vachayi.
+
+| Type | Examples enni? | Simple ga |
+|---|---|---|
+| **Zero-shot** | 0 examples | Direct ga adagadam |
+| **One-shot** | 1 example | Okka example chupinchi, same la cheyyamani adagadam |
+| **Few-shot** | 2 or more examples | Konni examples chupinchi, pattern nerpinchi adagadam |
+
+---
+
+### 7.1 Zero-shot Prompting 🎯
+
+**Direct asking. No examples.**
+
+AI ki em example ivvakunda, direct ga question adugutham. Idi **most basic** and **most used** prompting style — manam daily ChatGPT lo adigedi almost antha zero-shot ey.
+
+#### Example
+
+```
+Explain Python
+```
+
+Inka konni:
+```
+Explain Java
+What is OOPS?
+Write a poem on rain
+```
+
+👉 Ikkada AI ki "ilaa answer ivvu" ani em sample ivvaledu. Just question matrame.
+
+#### Zero-shot use chesinappudu AI em chestundi? 🤔
+
+1. **AI looks at your words** — mee prompt lo unna words ni chadutundi
+2. **AI uses past training data** — training time lo nerchukunna knowledge ni use chestundi
+3. **AI predicts best possible answer** — tanaki "best" anipinche answer ni predict chesi istundi
+
+Ante — answer **ela undali** anedi purthiga AI decide chestundi. Manam em control cheyyam.
+
+#### Analogy — Hotel lo "edaina tiffin pettandi" ani cheppadam 🍽️
+
+Waiter ki "edaina tiffin pettandi" ani cheppithe — atanu tanaki thochindi (idli / dosa / upma) testadu.
+Food vastundi, kani **meeru anukunnade** vastundani guarantee ledu. Ade zero-shot.
+
+#### Zero-shot eppudu saripothundi? ✅
+
+1. **You want quick help** — fast ga oka answer kavali
+2. **You are exploring a topic** — kotha topic nerchukuntunnaru, basic idea kavali
+3. **Format does not matter** — answer ye shape lo vachina parledu
+
+> **zero-shot = speed** ⚡
+
+#### Limitations of Zero-shot ❌
+
+| Limitation | Meaning | Example |
+|---|---|---|
+| **1. Output variation** | Same prompt ni 2 sarlu adigithe, 2 different answers vasthayi | "Explain Python" → okasari 3 lines, inkosari 3 paragraphs |
+| **2. No style control** | Tone, length, format manam decide cheyyaledu — AI ishtam | Formal ga kavali, kani casual ga vachindi |
+| **3. Not reusable** | Answer shape fixed kaadu, so app / code lo repeat ga use cheyyalem | Daily 100 product descriptions kavali → prathi okkati different shape lo vastundi |
+
+> **Note:** Zero-shot is **good for learning**, **not good for production**.
+
+👉 Production ante — real app lo, customers kosam, prathi sari **same format** lo answer raavali. Zero-shot lo adi guarantee ledu.
+
+---
+
+### 7.2 One-shot Prompting ☝️
+
+**You give one example → then ask AI to do the same task → AI follows the same pattern and style.**
+
+Okka example chupisthe chalu — AI daanni chusi "oh, ilaa kavala" ani artham chesukoni, same pattern lo answer istundi.
+
+> **One example = direction to AI** 🧭
+
+#### Example
+
+```
+Explain a programming language in this format:
+
+Language: Python
+Type: High-level, interpreted
+Used for: AI/ML, Data Science, Automation
+One line: Easy to read, beginner-friendly language.
+
+Now do the same for Java.
+```
+
+**AI Output (sample):**
+
+```
+Language: Java
+Type: High-level, compiled (runs on JVM)
+Used for: Enterprise apps, Android, Backend
+One line: Write once, run anywhere — strong and stable language.
+```
+
+👉 Gamaninchandi — manam "4 lines lo ivvu, ee labels use cheyyi" ani separate ga cheppaledu. **Example chusi AI ye artham chesukundi.**
+
+#### Example nundi AI em nerchukuntundi? 🤔
+
+> **Note:** From the provided example, AI understands the expected **format**, **tone** and **structure**.
+
+| AI nerchukunedi | Meaning | Paina example lo |
+|---|---|---|
+| **Format** | Answer ye shape lo undali | "Label: value" lines |
+| **Tone** | Ela matladali (formal / casual / funny) | Short, simple, neutral |
+| **Structure** | Order, length, enni parts | 4 lines, same order lo |
+
+#### Analogy — Tailor ki old shirt chupinchadam 👕
+
+Tailor ki 10 measurements cheppe badulu, **"ee shirt laage kuttandi"** ani oka old shirt isthe — atanu daanni chusi same size, same style lo kudtadu.
+Old shirt = one example. Ade one-shot.
+
+#### One-shot eppudu use cheyyali? ✅
+
+**You want the same pattern again and again.**
+
+Prathi sari answer **same pattern** lo raavali anukunnappudu one-shot use cheyyandi. Examples:
+
+| Use case | Endhuku one-shot? |
+|---|---|
+| **Notes** | Prathi topic notes same headings tho (Definition → Example → Key points) raavali |
+| **Quizzes** | Prathi question same shape lo — Question, 4 options, Answer |
+| **Emails** | Prathi email same structure — Greeting, body, closing |
+| **Captions** | Instagram captions anni same style lo — short line + emoji + hashtags |
+
+> **Wherever consistency is required, one-shot is best.** ✅
+
+Inka konni situations:
+- Oka **specific format** kavali kani daanni words lo explain cheyyadam kashtam
+- Answer ki oka **fixed shape** kavali (e.g., labels, short lines)
+- Zero-shot lo output prathi sari maaripothundi — konchem control kavali
+
+#### Interview Q&A 🎤
+
+**Q. What is one-shot prompting?**
+
+**A.** One-shot prompting means giving **one example** so AI follows the **same style and structure**.
+
+(Simple ga: okka sample chupinchi, "ilaage cheyyi" ani cheppadam.)
+
+#### One-shot limitation ⚠️
+
+Okka example matrame unte — AI aa example ni **too much copy** cheyyochu (same words, same length).
+Or pattern lo edi important, edi coincidence ani AI ki clear ga teliyakapovachu. Deeniki solution → **Few-shot**.
+
+---
+
+### 7.3 Few-shot Prompting ✌️
+
+**You give 2 or more examples → AI finds the common pattern → then does the new task in the same pattern.**
+
+Konni examples (usually **2 to 5**) isthe, AI anni examples lo unna **common pattern** ni pattukuntundi. Okka example kanna ekkuva clarity vastundi.
+
+> **More examples = clear pattern = consistent output** 🎯
+
+#### Example 1 — Sentiment classification (review positive aa negative aa)
+
+```
+Classify the sentiment of each review.
+
+Review: "Food was tasty and service was fast."
+Sentiment: Positive
+
+Review: "Very late delivery, food was cold."
+Sentiment: Negative
+
+Review: "Price is okay, taste is average."
+Sentiment: Neutral
+
+Review: "Worst experience, never ordering again."
+Sentiment:
+```
+
+**AI Output:**
+
+```
+Negative
+```
+
+👉 AI ki "Positive / Negative / Neutral — ee 3 lo okkate word ivvu" ani manam cheppaledu. **3 examples chusi** AI ye artham chesukundi — okka word matrame ivvali, ee 3 labels lone ivvali.
+
+#### Example 2 — Product description (same style lo)
+
+```
+Write a short product line like these:
+
+Product: Water bottle
+Line: Stay cool, stay hydrated — anywhere you go. 💧
+
+Product: Backpack
+Line: Carry your world, light on your shoulders. 🎒
+
+Product: Headphones
+Line:
+```
+
+**AI Output:**
+
+```
+Your music, your world — no noise allowed. 🎧
+```
+
+👉 Short line, catchy tone, chivara emoji — anni examples lo unna pattern ni AI follow chesindi.
+
+#### Analogy — Kotha employee ki training 👨‍💼
+
+Office lo kotha employee ki **okka** sample report chupisthe — konchem doubt untundi.
+**3–4 sample reports** chupisthe — "oh, prathi report lo ivi untayi, ee order lo untayi" ani clear ga artham avtundi. Ade few-shot.
+
+#### Few-shot eppudu use cheyyali? ✅
+
+- **Production apps** — prathi sari **same format** lo answer kavali
+- **Classification** — labels fix (Positive/Negative, Spam/Not spam)
+- **Data extraction** — text nundi name, phone, email laantivi same shape lo theeyali
+- Mee **own style / brand tone** lo AI rayali
+
+#### Few-shot tips 💡
+
+1. **Examples variety ga undali** — anni okela unte AI ki full pattern ardham kaadu (paina sentiment example lo Positive, Negative, Neutral — moodu chupinchamu)
+2. **Format same ga undali** — prathi example lo same labels, same order
+3. **2–5 examples saripothayi** — chala ekkuva isthe prompt long avtundi, cost perugutundi
+4. **Chivara blank vadileyandi** — "Sentiment:" laaga open ga vadilesthe, AI exactly akkada nundi continue chestundi
+
+---
+
+### 7.4 Zero vs One vs Few — Side-by-side ⚖️
+
+Same task — **"Python ni explain cheyyi"** — 3 styles lo:
+
+**Zero-shot:**
+```
+Explain Python.
+```
+→ AI ishtam vachinattu (length, format random).
+
+**One-shot:**
+```
+Language: Java
+One line: Write once, run anywhere.
+
+Now do the same for Python.
+```
+→ Same 2-line format lo vastundi.
+
+**Few-shot:**
+```
+Language: Java
+One line: Write once, run anywhere.
+
+Language: C
+One line: Fast, close to hardware, the mother of languages.
+
+Language: JavaScript
+One line: The language that makes websites come alive.
+
+Language: Python
+One line:
+```
+→ Pakka same format, same tone, consistent ga vastundi.
+
+| Feature | Zero-shot | One-shot | Few-shot |
+|---|---|---|---|
+| **Examples** | 0 | 1 | 2+ |
+| **Speed to write** | Fastest ⚡ | Medium | Slow (examples rayali) |
+| **Format control** | None ❌ | Some 🟡 | Strong ✅ |
+| **Output consistency** | Low | Medium | High |
+| **Best for** | Learning, quick doubts | Simple fixed format | Production, classification |
+| **One-line** | zero-shot = speed | one example = direction | many examples = pattern |
+
+### One-line Summary (Gurthupettukondi) 🧠
+
+```
+Zero-shot  ===>  Asking AI without any example
+One-shot   ===>  Guiding AI with one example
+Few-shot   ===>  AI understands deeply with our provided multiple examples
+```
+
+- **Zero-shot** → Example lekunda direct ga adagadam
+- **One-shot** → Okka example tho AI ki daari chupinchadam (guide cheyyadam)
+- **Few-shot** → Multiple examples isthe AI pattern ni **deep ga** artham chesukuntundi
+
+### Key Points 📝
+
+- **Shot = example.** Zero = 0, One = 1, Few = 2+
+- **Zero-shot** → direct question, AI training data meeda predict chestundi. Fast, kani output maaruthundi. Learning ki ok, production ki kaadu.
+- **One-shot** → okka example = direction. AI format, tone, structure nerchukuntundi.
+- **Few-shot** → konni examples = clear pattern. Production lo consistent output kosam best.
+- Few-shot ni **RTC CO** tho kalipi kuda use cheyyochu — Role, Task, Context cheppi, chivara examples isthe inka better output vastundi.
