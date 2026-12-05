@@ -4,670 +4,132 @@
 
 ## 1. What is a Prompt?
 
-![What is prompt — It is an instruction given to AI](images/prompt-definition-instruction-to-ai.png)
+> **Prompt = AI ki manam ichhe instruction.**
 
-> **Prompt = AI ki manam ichhe instruction (aadesham / request).**
+- **Why:** AI mana mind read cheyyadu — **manam cheppindhe** chestundi. Clear prompt → correct answer, vague prompt → generic answer.
+- **Where:** ChatGPT / Claude / Gemini chat box lo type chese prati question, task, command — anni prompts ye (question, summary, translate, code, email...).
+- **How:** Em kavalo **clear ga, details tho** cheppali.
 
-### Simple ga explanation
-
-- Manam ChatGPT, Claude, Gemini lanti AI tho matladetappudu, chat box lo emi type chestamo — **adhe prompt**.
-- AI ki mana manasulo em undo telidhu. Manam **cheppina daani batti maatrame** pani chestundi.
-- So prompt ante — "nuvvu ee pani cheyyi" ani AI ki clear ga cheppadam.
-
-### Real-life analogy 🍳
-
-Oka hotel ki vellam anukondi:
-
-| Hotel lo | AI lo |
-|---|---|
-| Nuvvu (customer) | User |
-| Waiter ki order cheppadam | **Prompt** ivvadam |
-| Chef (cook) | AI model |
-| Vachhina food | AI ichhe answer (output) |
-
-- "Edo okati teesukura" ante → waiter ki emi teevalo artham kaadu, random ga edo testadu.
-- "Oka plate chicken biryani, less spicy, extra raita" ante → exact ga nuvvu korukunnadhi vastundi.
-
-👉 **Order (prompt) entha clear ga unte, food (answer) antha correct ga vastundi.**
+**Example:**
+```
+❌ Write about dogs.
+✅ Write 3 simple lines about why dogs are good pets, for a 5th class student.
+```
+👉 Hotel lo waiter ki "edo okati teesukura" vs "1 plate biryani, less spicy" — order entha clear o, food antha correct.
 
 ---
 
-### Example 1 — Basic prompt
+## 2. Clear Prompt → Good Output
 
-**Prompt:**
-```
-What is the capital of India?
-```
+> **Manchi prompt lo 3 vishayalu clear ga undali: What to do? For whom? For what?**
 
-**AI Answer:**
-```
-The capital of India is New Delhi.
-```
+- **Why:** Okka detail miss aina AI **guess** chestundi → random answer.
+- **Where:** Messages, emails, posts — evarikaina edaina raayinchetappudu.
+- **How:** Task (em cheyyali) + Audience (evari kosam) + Purpose (endhuku) — moodu cheppali.
 
-👉 Ikkada "What is the capital of India?" ane line ye **prompt** — AI ki ichhina instruction / question.
-
----
-
-### Example 2 — Vague prompt vs Clear prompt
-
-**❌ Vague prompt (clear ga ledu):**
-```
-Write about dogs.
-```
-- AI ki confusion — entha length? Evariki? Ye topic (food, breeds, training)?
-- Answer chala generic ga, long ga vastundi.
-
-**✅ Clear prompt:**
-```
-Write 3 simple lines about why dogs are good pets, for a 5th class student.
-```
-- Entha (3 lines), em topic (why good pets), evariki (5th class student) — anni clear ga cheppam.
-- Answer exact ga mana requirement ki match avtundi.
-
----
-
-### Example 3 — Prompt ki different types of instructions
-
-Prompt ante kevalam question maatrame kaadu — edaina instruction kavachhu:
-
-| Type | Prompt example |
-|---|---|
-| Question adagadam | `What is machine learning?` |
-| Summary cheyinchadam | `Summarize this paragraph in 2 lines.` |
-| Translate cheyinchadam | `Translate "Good morning" into Telugu.` |
-| Code raayinchadam | `Write a Python program to add two numbers.` |
-| Email raayinchadam | `Write a leave request email to my manager for 2 days.` |
-
----
-
-### Key Points (Gurthupettukondi) 📝
-
-1. **Prompt = Instruction given to AI.**
-2. AI mana mind read cheyyaledu — **manam cheppindhe chestundi**.
-3. **Clear prompt → better answer. Vague prompt → generic / wrong answer.**
-4. Prompt lo question, task, command — edaina undachhu.
-5. Manchi prompts raase skill ne **Prompt Engineering** antaru.
-
----
-
-## 2. Clear Prompt → Good Output (Birthday Message Example)
-
-![Clear prompt — Write a birthday message for my friend: What to do, For whom, For what](images/prompt-clear-birthday-message-example.png)
-
-> **Clear prompt ichhithe → AI ki clear ga artham avtundi → AI correct ga raastundi.**
-
-### Example prompt
-
+**Example:**
 ```
 Write a birthday message for my friend.
+        ↑ what          ↑ purpose  ↑ whom
 ```
-
-Chinna line la kanipistundi, kaani ee prompt lo AI ki kavalsina **3 important vishayalu** unnayi:
-
-| Question | Prompt lo answer | Meaning |
-|---|---|---|
-| **What to do?** (Em cheyyali?) | write message | Task — message raayali |
-| **For whom?** (Evari kosam?) | my friend | Audience — friend kosam (boss kaadu, teacher kaadu) |
-| **For what?** (Endhuku / ye occasion?) | birthday | Purpose — birthday wish |
-
-### Flow — AI ela pani chestundi
-
-```
-[Clear Prompt]  →  [AI understands]  →  [AI writes]
- "Write a          What: message        "Happy Birthday, my
-  birthday         Whom: friend          dear friend! 🎉 Wishing
-  message for      Why : birthday        you lots of happiness..."
-  my friend."
-```
-
-1. **AI understands** — prompt chadivi, em cheyyalo (task), evari kosamo (audience), endhuku (purpose) artham chesukuntundi.
-2. **AI writes** — aa 3 vishayala batti correct answer raastundi.
-
-### Okkokkati miss aithe em avtundi? 🤔
-
-| Prompt | Em miss ayyindi | Problem |
-|---|---|---|
-| `Write a message.` | For whom, For what | Evariki? Ye occasion? — AI guess cheyyali, random message vastundi |
-| `Write a message for my friend.` | For what | Birthday aa? Sorry aa? Congratulations aa? — teliyadu |
-| `Write a birthday message.` | For whom | Friend ki aa? Boss ki aa? Amma ki aa? — tone maaripotundi |
-| `Write a birthday message for my friend.` ✅ | Emi miss kaaledu | AI ki full clarity — correct message vastundi |
-
-### Inka better cheyyali ante (Bonus) ⭐
-
-Extra details add chesthe inka perfect answer vastundi:
-
-```
-Write a short, funny birthday message for my best friend Ravi, in 3 lines.
-```
-
-- **Short, 3 lines** → length
-- **Funny** → tone / style
-- **Best friend Ravi** → personal touch
-
-### Key Points 📝
-
-1. Manchi prompt lo **What to do, For whom, For what** — ee 3 clear ga undali.
-2. Prompt clear ga unte → **AI understands** → **AI writes** correct ga.
-3. Okka detail miss aina AI **guess** chestundi — answer generic avtundi.
-4. Length, tone, style lanti extra details isthe answer inka better avtundi.
+👉 `Write a message.` ante — evariki? ye occasion? AI ki teliyadu.
 
 ---
 
 ## 3. Bad Prompt vs Good Prompt
 
-### 3.1 What is a Bad Prompt? ❌
-
-![What is a bad prompt — unclear, too open, missing details, AI must guess](images/prompt-bad-prompt-unclear-generic.png)
-
-> **Bad prompt = AI ki em kavalo clear ga cheppani prompt. AI guess cheyyalsi vastundi.**
-
-Bad prompt lo ee 4 problems untayi:
-
-| Problem | Meaning (simple ga) |
+| ❌ Bad Prompt | ✅ Good Prompt |
 |---|---|
-| **Unclear** | Em adugutunnamo clear ga ledu — confusion |
-| **Too open** | Topic chala pedda di — AI ki ekkada start cheyyalo, ekkada aapalo teliyadu |
-| **Missing details** | Evariki, entha, ye style — ivi emi cheppaledu |
-| **AI must guess** | Details lekapovadam valla AI tane guess chestundi — mana requirement ki match avvakapovachhu |
+| Unclear, too open | Clear, specific |
+| Missing details | Tells audience |
+| AI must guess → generic answer | Tells style → focused answer |
 
-#### Example
+- **Why:** Bad prompt ki AI andariki telisina **useless generic** answer istundi.
+- **How:** Formula → **Topic + Audience + Style**.
 
+**Example:**
 ```
-Tell about job?
+❌ Tell about job?
+✅ Explain about IT jobs for freshers in simple english.
+            (topic)     (audience)   (style)
 ```
-
-**Problem enti?**
-- **Ye job?** — IT job aa? Government job aa? Doctor job aa?
-- **Evariki?** — Fresher ki aa? Experienced person ki aa? Student ki aa?
-- **Em kavali?** — Salary aa? Skills aa? Ela apply cheyyali aa?
-- **Ye style?** — Simple English aa? Detailed aa? Points aa?
-
-👉 Result: **AI provides very generic answer** — "A job is work that a person does to earn money..." lanti andariki telisina, useless answer vastundi.
-
----
-
-### 3.2 What is a Good Prompt? ✅
-
-![What is a good prompt — clear, specific, tells audience, tells style](images/prompt-good-prompt-clear-specific.png)
-
-> **Good prompt = AI ki em kavalo, evari kosamo, ye style lo kavalo clear ga cheppe prompt. AI guess cheyyalsina avasaram ledu.**
-
-Good prompt lo ee 4 qualities untayi:
-
-| Quality | Meaning (simple ga) |
-|---|---|
-| **Clear** | Em kavalo straight ga, confusion lekunda cheppali |
-| **Specific** | Exact topic cheppali — "job" kaadu, "IT jobs" |
-| **Tells audience** | Evari kosamo cheppali — freshers, kids, experts, manager... |
-| **Tells style** | Ela raayalo cheppali — simple English, short, points, formal, funny... |
-
-#### Example
-
-```
-Explain about IT jobs for freshers in simple english.
-```
-
-| Part | Prompt lo | Role |
-|---|---|---|
-| **Topic** | IT Jobs | Em gurinchi (specific) |
-| **Audience** | Freshers | Evari kosam |
-| **Language / Style** | Simple English | Ela explain cheyyali |
-
-👉 Result: AI ki full clarity — freshers ki artham ayye laaga, simple English lo, IT jobs gurinchi (roles, skills, salary range, ela start cheyyali) **useful, focused answer** istundi.
-
----
-
-### 3.3 Side-by-side Comparison ⚖️
-
-| | ❌ Bad Prompt | ✅ Good Prompt |
-|---|---|---|
-| Prompt | `Tell about job?` | `Explain about IT jobs for freshers in simple english.` |
-| Topic | "job" — chala open | "IT jobs" — specific |
-| Audience | Cheppaledu | Freshers |
-| Style | Cheppaledu | Simple English |
-| AI em chestundi | Guess chestundi | Clear ga artham chesukuntundi |
-| Answer | Very generic | Focused & useful |
-
-### Bad → Good ga ela maarchali? (Easy formula) 🛠️
-
-Prompt raase mundu ee 4 questions mimmalni meeru adagandi:
-
-```
-1. Em kavali?        → Topic / Task     (IT jobs explain cheyyali)
-2. Specific ga enti? → Exact detail     (IT jobs — not all jobs)
-3. Evari kosam?      → Audience         (Freshers)
-4. Ela kavali?       → Style / Language (Simple English)
-```
-
-**More examples:**
-
-| ❌ Bad | ✅ Good |
-|---|---|
-| `Tell about food.` | `List 5 healthy breakfast ideas for college students, in short points.` |
-| `Explain Python.` | `Explain what Python is to a 10th class student in simple Telugu-English, in 5 lines.` |
-| `Write email.` | `Write a polite email to my manager asking 1 day leave for a family function.` |
-
-### Key Points 📝
-
-1. **Bad prompt** = unclear, too open, missing details → **AI must guess** → generic answer.
-2. **Good prompt** = clear, specific, tells audience, tells style → focused answer.
-3. Good prompt formula: **Topic + Audience + Style**.
-4. Prompt lo entha clarity isthe, AI answer antha useful avtundi.
 
 ---
 
 ## 4. Prompt Clarity Rules
 
-> Prompt clear ga raayadaniki konni **rules** unnayi. Ee rules follow aithe AI answer quality chala perugutundi.
+| Rule | ❌ Avoid | ✅ Do | Example |
+|---|---|---|---|
+| **Rule-1: Specific vs Vague** | Not clear, too general | Focused, exact need mentioned | ❌ `Explain Java` → ✅ `Explain Java OOPs (class, object, inheritance) for a beginner in 10 lines` |
+| **Rule-2: Complete vs Incomplete** | Half info, missing goal | All needed information given | ❌ `Write resume` → ✅ `Write a 1-page fresher resume for Java Developer job. Name: Ravi, B.Tech CSE, Skills: Java, SQL, Spring Boot` |
 
----
-
-### Rule-1: Specific vs Vague
-
-![Rule-1: Specific vs Vague — vague means not clear, too general, missing details; specific means clear, focused, exact need mentioned](images/prompt-rule1-specific-vs-vague.png)
-
-#### Vague prompt ante enti? ❌
-
-| Vague means | Simple ga |
-|---|---|
-| **Not clear** | Em adugutunnamo clear ga ledu |
-| **Too general** | Chala pedda topic — boundary ledu |
-| **Missing details** | Evariki, entha, ye part — emi cheppaledu |
-
-**Example:**
-```
-Explain Java
-```
-
-**Problem enti?**
-- Java ante chala pedda topic — history aa? OOPs aa? Syntax aa? Collections aa? Spring aa?
-- Beginner ki aa? Interview kosam aa?
-- Entha length — 5 lines aa? 50 pages aa?
-
-👉 AI Java gurinchi **anni konchem konchem** cheptundi — meeku kavalsindi correct ga dorakadu.
-
-#### Specific prompt ante enti? ✅
-
-| Specific means | Simple ga |
-|---|---|
-| **Clear** | Confusion lekunda straight ga cheppadam |
-| **Focused** | Okka particular part meedha matrame focus |
-| **Exact need mentioned** | Meeku exact ga em kavalo cheppadam |
-
-**Example (Vague → Specific):**
-```
-Explain Java OOPs concepts (class, object, inheritance) for a beginner
-with one simple real-life example each, in 10 lines.
-```
-
-| Part | Value |
-|---|---|
-| Focus | OOPs concepts — class, object, inheritance |
-| Audience | Beginner |
-| Exact need | Each ki one real-life example |
-| Length | 10 lines |
-
-👉 Ippudu AI ki **exact ga em kavalo** telusu — focused answer vastundi.
-
----
-
-### Rule-2: Complete vs Incomplete
-
-![Rule-2: Complete vs Incomplete — incomplete means half information, missing information, missing goal; complete prompt means all needed information is given](images/prompt-rule2-complete-vs-incomplete.png)
-
-#### Incomplete prompt ante enti? ❌
-
-| Incomplete means | Simple ga |
-|---|---|
-| **Half information** | Konchem info matrame ichham — migathadi ledu |
-| **Missing information** | Important details (name, skills, experience...) ivvaledu |
-| **Missing goal** | Endhuku kavalo (purpose / target) cheppaledu |
-
-**Example:**
-```
-Write resume
-```
-
-**Problem enti?**
-- **Evari resume?** — Name, education, skills emi ivvaledu.
-- **Ye job kosam?** — Java developer aa? Tester aa? Data analyst aa? (goal missing)
-- **Fresher aa, experienced aa?** — teliyadu.
-
-👉 AI **fake / sample details** tho oka general resume template istundi — direct ga use cheyyalemu.
-
-#### Complete prompt ante enti? ✅
-
-> **Complete prompt = AI ki pani cheyyadaniki kavalsina all needed information ichhadam.**
-
-**Example (Incomplete → Complete):**
-```
-Write a 1-page resume for a fresher applying for a Java Developer job.
-Details:
-- Name: Ravi Kumar
-- Education: B.Tech CSE, 2025, 7.8 CGPA
-- Skills: Java, SQL, Spring Boot, Git
-- Project: Online Library Management System (Java + MySQL)
-Keep it simple and ATS-friendly.
-```
-
-| Part | Value |
-|---|---|
-| Goal | Java Developer job kosam |
-| Level | Fresher |
-| Information | Name, education, skills, project — anni ichham |
-| Format | 1-page, simple, ATS-friendly |
-
-👉 AI ki migathadi guess cheyyalsina avasaram ledu — **direct ga use cheyagalige resume** vastundi.
-
----
-
-### Rule-1 vs Rule-2 — Difference enti? 🤔
-
-Rendu similar ga anipistayi, kaani focus veru:
-
-| | Rule-1: Specific vs Vague | Rule-2: Complete vs Incomplete |
-|---|---|---|
-| Focus | **Em adugutunnam** — topic entha focused ga undi | **Entha info ichham** — kavalsina data anta undaa |
-| Question | "Exact ga em kavali?" | "AI ki kavalsina details anni ichhana?" |
-| Bad example | `Explain Java` (too general) | `Write resume` (info & goal missing) |
-| Fix | Topic narrow cheyyi, exact need cheppu | Missing info + goal add cheyyi |
-
-👉 Best prompt = **Specific + Complete** — rendu rules follow avvali.
-
-### Key Points 📝
-
-1. **Rule-1:** Vague (not clear, too general, missing details) ❌ → Specific (clear, focused, exact need mentioned) ✅
-2. **Rule-2:** Incomplete (half info, missing info, missing goal) ❌ → Complete (all needed information is given) ✅
-3. Vague prompt → AI anni konchem cheptundi. Incomplete prompt → AI fake / sample details tho fill chestundi.
-4. Good prompt = **Specific + Complete**.
+- **Why:** Vague → AI anni konchem konchem cheptundi. Incomplete → AI **fake / sample details** tho fill chestundi.
+- **Difference:** Rule-1 = *em adugutunnam* (focus). Rule-2 = *entha info ichham* (data + goal).
+- 👉 **Best prompt = Specific + Complete.**
 
 ---
 
 ## 5. Prompt Formula — RTC CO
 
-![Prompt Formula: RTC CO — Role + Task + Context + Constraints + Output](images/prompt-formula-rtcco.png)
-
 > **RTC CO = Role + Task + Context + Constraints + Output**
->
-> Manchi prompt raayadaniki ee 5 parts gurthupettukunte chalu. Short form **"RTC CO"** ga gurthupettukondi.
 
-### 5 Parts — okkokkati simple ga
-
-| Letter | Part | Question | Meaning (simple ga) | Example |
-|---|---|---|---|---|
-| **R** | **Role** | AI evaru la act cheyyali? | AI ki oka character / expert role ivvadam | "You are a senior Java trainer" |
-| **T** | **Task** | Em pani cheyyali? | AI cheyyalsina main pani | "Explain OOPs concepts" |
-| **C** | **Context** | Background enti? Evari kosam? | Situation, audience, extra info | "for a fresher preparing for first interview" |
-| **C** | **Constraints** | Em limits / rules follow avvali? | Length, language, do's & don'ts | "Use simple English, max 10 lines, no jargon" |
-| **O** | **Output** | Answer ye format lo kavali? | Table aa, points aa, email aa, code aa | "Give answer as bullet points with one example each" |
-
-### Okkokka part endhuku important? 🤔
-
-1. **Role** — Role isthe AI aa expert laaga think chestundi. "Doctor" ante medical language, "teacher" ante simple explanation, "HR" ante professional tone.
-2. **Task** — Prompt ki heart idhe. Task lekapothe AI ki em cheyyalo ne teliyadu.
-3. **Context** — Background isthe AI answer ni mana situation ki match chestundi (fresher aa, expert aa, ye purpose kosam).
-4. **Constraints** — Limits pettakapothe AI chala long ga, complex ga raastundi. Constraints answer ni control chestayi.
-5. **Output** — Format cheppakapothe AI tanaki nachina format lo istundi. Format cheppithe direct ga use cheyyochhu.
-
-### Analogy — Tailor ki order ivvadam 👔
-
-| RTC CO | Tailor example |
-|---|---|
-| **Role** | "Meeru expert tailor" |
-| **Task** | "Naaku oka shirt kuttali" |
-| **Context** | "Friend wedding ki, nenu 5'8" height" |
-| **Constraints** | "Cotton cloth, budget ₹1000 lopu, 3 days lo kavali" |
-| **Output** | "Full sleeves, slim fit, white colour" |
-
-👉 "Shirt kuttu" ani matrame cheppithe tailor guess chestadu. Anni cheppithe exact ga meeku kavalsindi vastundi — AI kuda same!
-
----
-
-### Example 1 — Interview preparation
-
-**❌ Without formula:**
-```
-Explain OOPs
-```
-
-**✅ With RTC CO formula:**
-```
-You are a senior Java trainer.                                   ← Role
-Explain the 4 OOPs concepts.                                     ← Task
-I am a fresher preparing for my first Java developer interview.  ← Context
-Use simple English, no difficult words, max 2 lines per concept. ← Constraints
-Give the answer as a table with columns: Concept, Meaning, Real-life Example.  ← Output
-```
-
-**AI Output (sample):**
-
-| Concept | Meaning | Real-life Example |
-|---|---|---|
-| Encapsulation | Data and methods ni okka class lo kalipi, data ni hide cheyyadam | ATM — lopala logic kanipinchadu, buttons matrame use chestam |
-| Inheritance | Okka class, inko class properties ni teesukovadam | Child gets features from parents |
-| Polymorphism | Okka method, different situations lo different ga pani cheyyadam | Same person — office lo employee, intlo son |
-| Abstraction | Important details matrame chupinchi, complex part hide cheyyadam | Car drive cheyyadaniki engine ela pani chestundo teliyakkarledu |
-
----
-
-### Example 2 — Leave email
-
-```
-Role        : You are a professional HR communication expert.
-Task        : Write a leave request email.
-Context     : I am a software tester. My sister's wedding is on 10th December,
-              I need leave from 9th to 11th December.
-Constraints : Polite and formal tone, maximum 80 words.
-Output      : Give Subject line first, then email body.
-```
-
-👉 AI ki anni details unnayi — **direct ga copy-paste chesi pampagalige email** vastundi.
-
----
-
-### Example 3 — Diet plan
-
-```
-Role        : You are a certified nutritionist.
-Task        : Create a 1-day diet plan.
-Context     : I am a 25-year-old vegetarian software employee who wants to lose weight.
-              I sit for 8–9 hours daily.
-Constraints : Only Indian food, easy to cook, under 1500 calories.
-Output      : Table with columns — Time, Meal, Calories.
-```
-
----
-
-### All 5 parts kachitanga kavala? 
-
-- **Avasaram ledu** — chinna simple questions ki (e.g., "What is the capital of India?") formula avasaram ledu.
-- Kaani **important / detailed tasks** ki (resume, email, code, study plan, interview prep) RTC CO use chesthe answer quality chala perugutundi.
-- Minimum **Task** kachitanga undali. Migatha parts add chese koddhi answer better avtundi.
-
-### Quick Template (Copy chesukondi) 📋
+- **Why:** Ee 5 parts isthe prompt automatic ga **Specific + Complete** avtundi — AI guess cheyyadu.
+- **Where:** Important tasks — resume, email, code, study plan, interview prep. (Simple questions ki avasaram ledu — minimum **Task** undali.)
+- **How:** Ee template fill cheyyandi:
 
 ```
 You are a [ROLE].
-[TASK — em cheyyalo].
-Context: [Background / evari kosam / endhuku].
-Constraints: [Length, language, tone, rules].
-Output: [Format — table / bullet points / email / code].
+[TASK].
+Context: [evari kosam / background].
+Constraints: [length, language, tone, rules].
+Output: [table / bullet points / email / code].
 ```
 
-### Key Points 📝
-
-1. **RTC CO = Role + Task + Context + Constraints + Output.**
-2. **Role** → AI evaru la act cheyyali. **Task** → em cheyyali.
-3. **Context** → background / audience. **Constraints** → limits & rules.
-4. **Output** → answer ye format lo kavali.
-5. Ee formula follow aithe prompt automatic ga **Specific + Complete** avtundi (Rule-1 + Rule-2 cover avtayi).
-
----
-
-## 6. RTC CO — Each Part in Detail
-
-> Section 5 lo formula overview chusam. Ippudu **okkokka part ni deep ga** chuddam — definition, examples, and with/without comparison.
-
----
-
-### 6.1 Role — What role should AI play? 🎭
-
-![Role — Act as a Teacher, HR, interviewer, manager, mentor. Role gives direction to the AI. Without role, AI gives general answer.](images/prompt-rtcco-1-role.png)
-
-> **Role = AI ni evari laaga act cheyyamani cheppadam.**
-> **Role gives direction to the AI. Without role, AI gives general answer.**
-
-#### Role examples & AI behaviour ela maarutundi
-
-| Role | AI ela behave chestundi |
-|---|---|
-| **Act as a Teacher** | Simple ga, step-by-step, examples tho explain chestundi |
-| **Act as a HR** | Professional tone, company policies, candidate perspective lo matladutundi |
-| **Act as an Interviewer** | Questions adugutundi, mee answers ni evaluate chestundi |
-| **Act as a Manager** | Planning, team, deadlines, decision-making angle lo cheptundi |
-| **Act as a Mentor** | Guidance, career advice, motivation istundi |
-
-#### Example — Same question, different roles
-
-**Question:** "How to get a job in IT?"
-
-| Role ivvakapothe ❌ | Role isthe ✅ |
-|---|---|
-| `How to get a job in IT?` | `Act as an IT career mentor. How can I get a job in IT?` |
-| General list — "learn skills, apply jobs, attend interviews" | Mentor laaga personal guidance — ye skill first nerchukovali, roadmap, portfolio tips, motivation |
-
-👉 Role ante **AI ki direction** ivvadam — ye angle lo, ye tone lo matladalo telustundi.
-
----
-
-### 6.2 Task — What work you want AI to do? 🛠️
-
-![Task — Explain Python, Write email, Create resume, Ask interview question. Task gives job to AI.](images/prompt-rtcco-2-task.png)
-
-> **Task = AI cheyyalsina main pani.**
-> **Task gives job to AI.**
-
-#### Task examples
-
-| Task | Action word (verb) |
-|---|---|
-| Explain Python | **Explain** |
-| Write email | **Write** |
-| Create resume | **Create** |
-| Ask interview question | **Ask** |
-
-💡 **Tip:** Task eppudu oka **action word (verb)** tho start avvali — Explain, Write, Create, List, Summarize, Translate, Compare, Fix...
-
-#### Example
-
-| ❌ Task clear ga ledu | ✅ Clear task |
-|---|---|
-| `Python` | `Explain Python` |
-| AI ki em cheyyalo teliyadu — history aa? install aa? code aa? | AI ki pani clear — Python ni explain cheyyali |
-
-👉 **Task lekapothe prompt ye ledu** — RTC CO lo idhe most important part.
-
----
-
-### 6.3 Context — For whom / Background 👥
-
-![Context — Background information. For school student, fresher, working professional, business owner. Context tells AI level and situation.](images/prompt-rtcco-3-context.png)
-
-> **Context = Background information — evari kosam, ye situation lo.**
-> **Context tells AI level and situation.**
-
-#### Same topic, different context → different answer
-
-Task: **"Explain Python"**
-
-| Context | AI answer ela untundi |
-|---|---|
-| **For school student** | Very simple — "Python is a language to talk to computers", games / fun examples |
-| **For fresher** | Basics + job angle — syntax, uses, ye jobs ki use avtundi, interview topics |
-| **For working professional** | Practical — automation, scripts, frameworks, productivity |
-| **For business owner** | Business angle — Python tho em save avtundi, cost, automation benefits, no code details |
-
-#### Example
-
+**Example:**
 ```
-Explain Python for a business owner who has no technical background.
+You are a senior Java trainer.                                   ← Role
+Explain the 4 OOPs concepts.                                     ← Task
+I am a fresher preparing for my first interview.                 ← Context
+Use simple English, max 2 lines per concept.                     ← Constraints
+Give a table: Concept, Meaning, Real-life Example.               ← Output
 ```
-
-👉 Context valla AI ki **level** (beginner / expert) and **situation** (student / job / business) telustundi — answer ni daaniki match chestundi.
+👉 Tailor ki "shirt kuttu" ani matrame cheppithe guess chestadu — occasion, cloth, budget, fit anni cheppithe exact shirt vastundi.
 
 ---
 
-### 6.4 Constraints — Rules and Limits 🚧
+## 6. RTC CO — Each Part in Brief
 
-![Constraints — restrictions or conditions. Use simple english, do not use technical words, answer in 5 points, keep it short. Constraints control AI behaviour.](images/prompt-rtcco-4-constraints.png)
+### 6.1 Role — Gives direction 🎭
 
-> **Constraints = Restrictions or conditions — AI follow avvalsina rules & limits.**
-> **Constraints control AI behaviour.**
+- **What:** AI ni evari laaga act cheyyamani cheppadam (Teacher, HR, Interviewer, Mentor).
+- **Why:** Role lekapothe **general answer**. Role isthe aa expert angle, tone lo answer.
+- **Example:** `Act as an IT career mentor. How can I get a job in IT?` → generic list kaakunda, roadmap + personal guidance.
 
-#### Constraint examples
+### 6.2 Task — Gives job 🛠️
 
-| Constraint | Em control chestundi |
-|---|---|
-| Use simple English | **Language** |
-| Do not use technical words | **Vocabulary / difficulty** |
-| Answer in 5 points | **Count / structure** |
-| Keep it short | **Length** |
+- **What:** AI cheyyalsina main pani — prompt ki heart.
+- **How:** **Action verb** tho start cheyyandi — Explain, Write, Create, List, Compare, Fix.
+- **Example:** ❌ `Python` → ✅ `Explain Python`
 
-Inka konni common constraints:
-- `Maximum 100 words` — length limit
-- `Use a friendly tone` / `Formal tone` — tone
-- `Do not include code` — content restriction
-- `Only use Indian examples` — content focus
+### 6.3 Context — Tells level & situation 👥
 
-#### Example — Constraints tho vs lekunda
+- **What:** Background — evari kosam, ye situation.
+- **Why:** Same topic ki audience batti answer maaripotundi (school student → very simple, fresher → job angle, business owner → cost/benefit).
+- **Example:** `Explain Python for a business owner with no technical background.`
 
-| ❌ Without constraints | ✅ With constraints |
-|---|---|
-| `Explain cloud computing.` | `Explain cloud computing. Use simple English, no technical words, answer in 5 points, keep it short.` |
-| Long paragraphs, IaaS/PaaS/SaaS lanti jargon, 2 pages | 5 short simple points — easy ga artham avtundi |
+### 6.4 Constraints — Control behaviour 🚧
 
-👉 Constraints lekapothe AI **tanaki nachinattu** raastundi. Constraints = AI meeda **control**.
+- **What:** Rules & limits — length, language, tone, do's & don'ts.
+- **Why:** Lekapothe AI long, jargon-heavy ga raastundi.
+- **Example:** `Explain cloud computing. Use simple English, no technical words, 5 points, keep it short.`
 
----
+### 6.5 Output Format — Gives shape 📐
 
-### 6.5 Output Format — How answer should look like 📐
+- **What:** Answer ye shape lo kavalo — bullet points, table, steps, paragraph, JSON, email.
+- **Where:** Table → comparisons, Steps → how-to, Bullets → revision, Paragraph → summary.
+- **Example:** `Compare Java and Python as a table: Feature, Java, Python.`
 
-![Output Format — How do you want the answer? Bullet points, Table, steps, short paragraph. Format gives shape to the output.](images/prompt-rtcco-5-output-format.png)
-
-> **Output Format = Answer ye shape / format lo kavalo cheppadam.**
-> **Format gives shape to the output.**
-
-#### Format examples — eppudu ye format use cheyyali?
-
-| Format | Best for | Example prompt ending |
-|---|---|---|
-| **Bullet points** | Quick revision, list of items | `...give the answer in bullet points.` |
-| **Table** | Comparison (A vs B), structured data | `...show as a table with columns X, Y, Z.` |
-| **Steps** | Process / how-to (install, setup) | `...explain in numbered steps.` |
-| **Short paragraph** | Simple explanation, summary | `...in one short paragraph.` |
-
-Inka konni: Email format, Code block, JSON, Q&A format, Flashcards.
-
-#### Example
-
-```
-Compare Java and Python. Show the answer as a table with columns: Feature, Java, Python.
-```
-
-**AI Output (sample):**
-
-| Feature | Java | Python |
-|---|---|---|
-| Syntax | Lengthy | Short & simple |
-| Speed | Faster | Slower |
-| Typing | Static | Dynamic |
-| Best for | Enterprise apps, Android | AI/ML, Data, Automation |
-
-👉 Format cheppakapothe long paragraph vastundi. Format cheppithe **ready-to-use shape** lo vastundi.
-
----
-
-### 6.6 All 5 Together — Final Example 🎯
+### 6.6 All 5 Together 🎯
 
 ```
 Act as a friendly teacher.                                  ← Role        (direction)
@@ -677,15 +139,31 @@ Use simple English, no technical words, keep it short.      ← Constraints (con
 Give the answer in 5 bullet points.                         ← Output      (shape)
 ```
 
-### Summary Table 📝
-
 | Part | Question | One-line rule |
 |---|---|---|
-| **Role** | AI evaru la act cheyyali? | Role gives **direction** to the AI |
-| **Task** | AI em pani cheyyali? | Task gives **job** to AI |
-| **Context** | Evari kosam / background? | Context tells AI **level and situation** |
-| **Constraints** | Em rules / limits? | Constraints **control** AI behaviour |
-| **Output** | Answer ela kanipinchali? | Format gives **shape** to the output |
+| **Role** | AI evaru la act cheyyali? | Gives **direction** |
+| **Task** | Em pani cheyyali? | Gives **job** |
+| **Context** | Evari kosam / background? | Tells **level & situation** |
+| **Constraints** | Em rules / limits? | **Controls** behaviour |
+| **Output** | Answer ela kanipinchali? | Gives **shape** |
+
+<details>
+<summary>📸 Class notes screenshots (Sections 1–6)</summary>
+
+![What is prompt — It is an instruction given to AI](images/prompt-definition-instruction-to-ai.png)
+![Clear prompt — Write a birthday message for my friend: What to do, For whom, For what](images/prompt-clear-birthday-message-example.png)
+![What is a bad prompt — unclear, too open, missing details, AI must guess](images/prompt-bad-prompt-unclear-generic.png)
+![What is a good prompt — clear, specific, tells audience, tells style](images/prompt-good-prompt-clear-specific.png)
+![Rule-1: Specific vs Vague](images/prompt-rule1-specific-vs-vague.png)
+![Rule-2: Complete vs Incomplete](images/prompt-rule2-complete-vs-incomplete.png)
+![Prompt Formula: RTC CO — Role + Task + Context + Constraints + Output](images/prompt-formula-rtcco.png)
+![Role — Act as a Teacher, HR, interviewer, manager, mentor. Role gives direction to the AI](images/prompt-rtcco-1-role.png)
+![Task — Explain Python, Write email, Create resume, Ask interview question. Task gives job to AI](images/prompt-rtcco-2-task.png)
+![Context — school student, fresher, working professional, business owner. Context tells AI level and situation](images/prompt-rtcco-3-context.png)
+![Constraints — simple english, no technical words, 5 points, keep it short. Constraints control AI behaviour](images/prompt-rtcco-4-constraints.png)
+![Output Format — bullet points, table, steps, short paragraph. Format gives shape to the output](images/prompt-rtcco-5-output-format.png)
+
+</details>
 
 ---
 
