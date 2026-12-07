@@ -2800,3 +2800,245 @@ Final Answer: Hyderabad lo ippudu 31°C (87.8°F) undi.
 ![Note — in ReAct: ask question, check answer, find mistake, improve strategy. AI is not only thinking, it is also doing something](images/prompt-react-4-note.png)
 
 </details>
+
+---
+
+## 17. Prompt Debugger Meta Prompt 🐞
+
+> **It is a master prompt. Broken prompt ni input ga isthe — adi analyze chesi, improve chestundi.**
+>
+> **Input:** Broken prompt → **Output:** Debug report + improved prompt
+
+- **Meta prompt** ante = **prompt gurinchi prompt** — AI ki "ee prompt ni check chesi better cheyyi" ani cheppe prompt.
+- Code lo bug unte **debugger** tho pattukuntam — prompt lo problems unte **prompt debugger** tho pattukuntam.
+
+### Why it is needed? 🤔
+
+Prompts ee common reasons valla fail avtayi — **debugger catches these quickly**:
+
+| Problem | Meaning |
+|---|---|
+| **Missing clarity** | Em kavalo clear ga ledu |
+| **Ambiguity** | Rendu-moodu meanings vachhe words |
+| **No structure** | Anni okka line lo kalipi raasina prompt |
+| **No output format** | Answer ye shape lo kavalo cheppaledu |
+| **Too much noise** | Repeat words, unnecessary instructions |
+| **Missing data** | Audience, purpose, details ivvaledu |
+
+### Where we use it? 🎯
+
+- Mana prompt ki **expected answer raanappudu** — enduku ani find cheyyadaniki
+- Team lo prompts ni **review** cheyyadaniki
+- Apps lo **system prompts** ni production ki pampe mundu check cheyyadaniki
+
+### The Meta Prompt 📋 (Copy chesukondi)
+
+```
+Act as a prompt debugger AI.
+Your job is to analyze the given prompt and improve it.
+
+Input prompt:
+[Paste prompt here]
+
+Do these steps:
+1. Quick summary:
+   Explain what the prompt is trying to do in 1 line.
+
+2. Problems found:
+   List issues under these headings:
+   - Missing role
+   - Missing clarity
+   - Ambiguity
+   - Missing context/data
+   - Structure issues
+   - Output format issues
+   - Noise or extra instructions
+
+3. Fix suggestions:
+   Give 5 clear suggestions to improve it.
+
+4. Improved prompt (final):
+   Rewrite the prompt using this structure:
+   Role, Task, Context, Constraints, Output Format
+
+Rules:
+- Use simple english
+- Keep improved prompt clean and short
+- Do not add imaginary information
+- If any data is missing, ask 1-2 questions
+```
+
+👉 Gamaninchandi — ee meta prompt ye **RTC CO** (Section 5) + **Clarity rules** (Section 4) + **Hallucination control** ("do not add imaginary information" — Section 15.2) anni kalipi build chesindi.
+
+### Example — Debugging a broken prompt 🔍
+
+**Input prompt:**
+```
+Explain about Prompt engineering in brief and short way to understand clearly and properly
+```
+
+**AI Output (sample debug report):**
+```
+1. Quick summary:
+   User wants a short, easy explanation of prompt engineering.
+
+2. Problems found:
+   - Missing role:        No role given (teacher? trainer?).
+   - Missing clarity:     "brief" — how long? 5 lines? 100 words?
+   - Ambiguity:           "clearly and properly" — no exact meaning.
+   - Missing context:     Who is the reader? Beginner, student, developer?
+   - Structure issues:    Everything in one long line.
+   - Output format:       No format (points? paragraph? table?).
+   - Noise:               "brief" + "short", "clearly" + "properly" — same meaning repeated.
+
+3. Fix suggestions:
+   1. Add a role — e.g., "Act as an AI teacher".
+   2. Mention the audience.
+   3. Replace "brief and short" with an exact length (e.g., 5 points).
+   4. Remove repeated words.
+   5. Ask for a clear format + one example.
+
+   Questions (missing data):
+   - Who is this explanation for?
+   - Do you want an example included?
+
+4. Improved prompt (final):
+   Act as an AI teacher.                                   ← Role
+   Explain what prompt engineering is.                     ← Task
+   Audience: [beginner / student / developer].             ← Context (fill after answer)
+   Use simple English, no jargon, maximum 5 points.        ← Constraints
+   Give bullet points + 1 real-life example.               ← Output Format
+```
+
+👉 **Em jarigindi?**
+- 15 words prompt lo **7 problems** dorikayi — especially **noise** ("brief + short", "clearly + properly").
+- Audience teliyadu kabatti AI **guess cheyyakunda** `[beginner / student / developer]` ani placeholder pettindi + **questions** adigindi — "do not add imaginary information" rule work ayyindi. ✅
+- Final prompt **short, clean, RTC CO structure** lo vachindi.
+
+### Key Points 📝
+
+1. **Prompt debugger** = broken prompt ni analyze chesi **debug report + improved prompt** ichhe **master (meta) prompt**.
+2. Prompts fail avvadaniki reasons: **missing clarity, ambiguity, no structure, no format, noise, missing data**.
+3. 4 steps: **Summary → Problems → 5 Fixes → Improved prompt (RTC CO)**.
+4. Rules: simple English, short, **no imaginary info**, missing data unte **1–2 questions**.
+
+<details>
+<summary>📸 Class notes screenshots</summary>
+
+![Build prompt debugger meta prompt — master prompt, input broken prompt, output debug report + improved prompt](images/prompt-debugger-1-definition.png)
+![Why it is needed — missing clarity, ambiguity, no structure, no output format, too much noise, missing data](images/prompt-debugger-2-why-needed.png)
+![Meta prompt — act as a prompt debugger AI, analyze the given prompt and improve it, quick summary](images/prompt-debugger-3-meta-prompt.png)
+![Steps — quick summary, problems found under headings, 5 fix suggestions, improved prompt](images/prompt-debugger-4-steps.png)
+![Improved prompt structure — role, task, context, constraints, output format. Rules: simple english, short, no imaginary info, ask 1-2 questions](images/prompt-debugger-5-structure-rules.png)
+![Input prompt — explain about prompt engineering in brief and short way to understand clearly and properly](images/prompt-debugger-6-input-example.png)
+
+</details>
+
+---
+
+## 18. Prompt Chaining and Workflow Design ⛓️
+
+> **Breaking one big task into multiple small prompts, where output of one prompt becomes input of next prompt. This is nothing but prompt chaining.**
+
+```
+Big Task ──→ Small steps ──→ Connect steps
+```
+
+```
+[Prompt 1] ──output──→ [Prompt 2] ──output──→ [Prompt 3] ──→ Final result ✅
+```
+
+- **Why:** Okka pedda prompt lo anni panulu cheppithe AI confuse avtundi. Chinna steps lo ayithe prati step **focused, controlled** ga untundi.
+- **Where:** Content creation (explain → summary → quiz), reports, AI apps lo multi-step workflows (LangChain chains, agents).
+- **How:** Big task ni steps ga split cheyyi → prati step ki separate prompt → previous output ni next prompt lo `{{placeholder}}` tho pass cheyyi.
+
+### Why single prompt fails? ❌
+
+1. **AI may mix formats** — explanation, summary, quiz anni kalisi pothayi
+2. **AI may forget structure** — modati part baaga, chivari parts weak
+3. **Output becomes too long**
+4. **Hard to control** — okka part nachakapothe motham malli generate cheyyali
+
+### Example — Bad vs Better 🔄
+
+**❌ Bad Prompt (single):**
+```
+Explain Python, create summary, generate quiz.
+```
+👉 AI will **confuse format** — 3 tasks okkasari, edi ela undalo clear ga ledu.
+
+**✅ Better way (chain):**
+```
+Prompt 1 → Explain topic
+Prompt 2 → From that explanation, create summary
+Prompt 3 → From that summary, create quiz
+```
+👉 Prati prompt ki **okkate pani** — output clean, step-by-step control.
+
+### Real World Use Case — Learning Content Workflow 🏭
+
+**Prompt 1 — Explanation Generator:**
+```
+You are a simple programming teacher.
+Explain the topic "{{TOPIC}}" in very simple english.
+Use real-life examples.
+Keep it under 300 words.
+```
+
+**Prompt 2 — Summary Generator:**
+```
+Based on explanation below
+{{EXPLANATION}}
+
+Create a short summary in 5 bullet points.
+Do not add new information.
+```
+
+**Prompt 3 — Quiz Generator** *(chain complete cheyyadaniki — added):*
+```
+Based on summary below
+{{SUMMARY}}
+
+Create 3 multiple-choice questions with 4 options each.
+Mark the correct answer.
+Use only information from the summary.
+```
+
+| Step | Input | Output |
+|---|---|---|
+| Prompt 1 | `{{TOPIC}}` = "Python lists" | Explanation (≤300 words) |
+| Prompt 2 | `{{EXPLANATION}}` = Prompt 1 output | 5-point summary |
+| Prompt 3 | `{{SUMMARY}}` = Prompt 2 output | 3 MCQs |
+
+👉 **Gamaninchandi:**
+- `{{TOPIC}}`, `{{EXPLANATION}}`, `{{SUMMARY}}` = **placeholders** — Section 11 Reusable Prompt laaga. Values maarchi ee workflow ni **ye topic ki ayina** reuse cheyyochhu.
+- **"Do not add new information"** → chain lo hallucination raakunda (Section 15.2). Prati step **previous output ne** base chesukuntundi.
+
+### Code lo chaining (Python idea) 🐍
+
+```python
+# Prompt chain — oka output next prompt ki input
+def run_chain(topic, ask_llm):                                    # ask_llm = LLM ni call chese function
+    explanation = ask_llm(f'Explain "{topic}" simply, under 300 words.')   # Step 1: explanation
+    summary = ask_llm(f"Summarize in 5 bullets, no new info:\n{explanation}")  # Step 2: summary
+    quiz = ask_llm(f"Create 3 MCQs only from this summary:\n{summary}")       # Step 3: quiz
+    return explanation, summary, quiz                             # Anni outputs return chestundi
+```
+
+💡 LangChain lo ide concept ni **chains / LCEL** (`prompt | llm | parser`) antaru.
+
+### Key Points 📝
+
+1. **Prompt chaining** = big task → small prompts → **output of one = input of next**.
+2. Single prompt fails: **mixes formats, forgets structure, too long, hard to control**.
+3. Prati prompt ki **one job** — explain → summarize → quiz.
+4. **Placeholders** (`{{EXPLANATION}}`) tho steps connect cheyyi; **"do not add new information"** tho chain safe ga untundi.
+
+<details>
+<summary>📸 Class notes screenshots</summary>
+
+![Prompt chaining and workflow design — breaking one big task into small prompts, output of one becomes input of next. Why single prompt fails](images/prompt-chaining-1-definition.png)
+![Bad prompt — explain Python, create summary, generate quiz. Better way — prompt 1 explain, prompt 2 summary, prompt 3 quiz](images/prompt-chaining-2-bad-vs-better.png)
+![Real world use case — prompt 1 explanation generator with TOPIC, prompt 2 summary generator with EXPLANATION](images/prompt-chaining-3-real-world.png)
+
+</details>
