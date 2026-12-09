@@ -2583,6 +2583,68 @@ decoder lopaliki velthayi — andhuke separate encoder avasaram ledu.
 7. GPT = ee diagram lo **right side matrame** (decoder-only).
 
 
+### 📝 Revision Notes — Section 4
+
+**⭐ Important Points**
+- **Self-attention** = prati token migatha anni tokens ni chusi context teeskuntundi (e.g., "she" → Sita).
+- **Q / K / V**: Query = nenu em vetukutunna, Key = naa daggara em undi, Value = actual info. Formula: `softmax(QKᵀ/√d)·V`.
+- **Multi-head** = chala heads parallel ga different angles (grammar, meaning, reference).
+- **Softmax** = raw scores → probabilities (sum = 1).
+- GPT pipeline: tokenizer → embedding → position → N transformer blocks → linear → softmax → select → loop.
+- **Masked (causal) attention** = future tokens chudakudadu; **KV cache** = past K/V reuse — fast generation.
+- **Prefill** (prompt chadavadam, parallel) vs **Decode** (okko token rayadam).
+- **GPU/TPU** — matrix multiplication parallel; **VRAM** = weights + KV cache.
+- Original Transformer = **Encoder + Decoder**; BERT = encoder only; **GPT = decoder only**.
+
+**💡 Tips**
+- Diagram ni **kinda nundi paiki** chadavandi.
+- "Attention vs self vs cross vs multi-head" — table tho cheppandi, interview lo common.
+- Code lo `model.to("cuda")` + `inputs.to("cuda")` — same device.
+
+**❌ Common Confusions**
+- "Attention output tokens ki matrame" — kaadu, input + output rendintiki.
+- "Positional encoding optional" — lekapothe word order teliyadu.
+- "Tokenizer GPU lo run" — kaadu, CPU; heavy pani model lo GPU meeda.
+
+### 🧪 Test Yourself — Section 4 (15 Interview Questions)
+
+1. What is self-attention? Give an example.
+2. Explain Query, Key and Value in simple terms.
+3. Write the attention formula and explain why we divide by √d.
+4. Attention vs self-attention vs cross-attention vs multi-head attention?
+5. Why use multiple attention heads?
+6. What does softmax do and why is it needed?
+7. Walk through the GPT pipeline from text to next token.
+8. Why is positional encoding needed?
+9. What does Add & Norm do?
+10. What does the feed-forward layer do?
+11. What is masked (causal) attention and why is it used?
+12. What is the KV cache and how does it speed up generation?
+13. Prefill vs decode stage — difference?
+14. Why are GPUs/TPUs needed for Transformers and why is VRAM important?
+15. Encoder-only vs decoder-only vs encoder-decoder — give model examples.
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Prati token sentence lo migatha tokens ni chusi relevance batti context teeskovadam — "Sita gave Ravi her book" lo "her" → Sita.
+2. Query = nenu em vetukutunna; Key = prati token label; Value = aa token actual info — Q·K match batti V mix.
+3. softmax(QKᵀ/√d)·V — √d tho scale chesi scores too large avvakunda, softmax stable.
+4. Attention = general focus; Self = same sentence lopala; Cross = decoder encoder output ni chudadam; Multi-head = chala attentions parallel.
+5. Prati head different relation capture — grammar, meaning, reference.
+6. Raw scores ni probabilities (0–1, sum 1) ga marchutundi — token select cheyyadaniki.
+7. Tokenize → embed → add position → N blocks (attention + FFN) → linear (vocab scores) → softmax → select → append & loop.
+8. Attention order-blind — position info lekapothe "dog bites man" = "man bites dog".
+9. Residual shortcut add + normalization — deep network stable ga train.
+10. Prati token ni vidiga deep ga process — attention tho vachina context ni transform.
+11. Future tokens chudakunda mask — generation lo cheating avvakunda, left-to-right.
+12. Previous tokens K/V save chesi reuse — prati step lo recompute avasaram ledu.
+13. Prefill = prompt tokens anni parallel ga process; Decode = okko output token sequential.
+14. Billions of matrix multiplications parallel; weights + KV cache GPU memory lo pattali.
+15. Encoder-only = BERT; Decoder-only = GPT, Claude, Llama; Encoder-decoder = original Transformer, T5.
+
+</details>
+
 ---
 
 [← Index](README.md)

@@ -353,6 +353,63 @@ Attention: "pain" ki → fever ✅  headache ✅  stomach ✅  body ✅   (doora
 > Transformer = **anni words oke saari + attention** → fast, long sentences lo kuda marchipodu. Andhuke ChatGPT, Claude, Gemini anni Transformers.
 
 
+### 📝 Revision Notes — Section 2
+
+**⭐ Important Points**
+- **Transformer = patterns tho next word (token) guess chese smart system** — 100% telusukoni kaadu, probability tho.
+- ChatGPT language ni training lo chusina **patterns** tho "ardham" chesukuntundi.
+- **RNN** = okko word + chinna memory → podavu sentences lo marchipotundi.
+- **LSTM** = gates tho better memory, kaani inka okko word, **slow**, parallel ledu.
+- **Transformer** = **anni words oke saari + attention** → fast (parallel), long context.
+- 2017 **"Attention Is All You Need"** paper.
+
+**💡 Tips**
+- Interview lo "Why Transformer?" ki **3 reasons**: parallel speed, long-range memory (attention), importance weights.
+- "Forgetting problem none" ante **context window lopala** matrame.
+
+**❌ Common Confusions**
+- "Transformer facts telusukuntundi" — kaadu, likely next token predict chestundi.
+- "Transformer ki compute takkuva" — kaadu, tokens double aite attention ~4x — GPUs kavali.
+
+### 🧪 Test Yourself — Section 2 (15 Interview Questions)
+
+1. Define a Transformer in one line.
+2. What does "guesses" mean in the class definition?
+3. What does "finding patterns" mean? Give an example.
+4. How does ChatGPT "understand" language?
+5. What is an RNN and what is its main weakness?
+6. What is an LSTM and how does it improve on RNN?
+7. Why is LSTM still not good enough?
+8. What is the encoder–decoder (Seq2Seq) setup with RNN/LSTM?
+9. What is the main idea that makes Transformers different?
+10. Give 3 reasons why the industry moved from RNN/LSTM to Transformers.
+11. Why can Transformers train in parallel while RNNs cannot?
+12. What is the main weakness of Transformers?
+13. Which paper introduced the Transformer and when?
+14. Does a Transformer ever forget earlier words? Explain.
+15. Which architecture is used in ChatGPT, Claude and Gemini?
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Patterns kanukkoni next word (token) guess chese smart system.
+2. Probability batti ekkuva chance unna token choose — 100% knowledge kaadu.
+3. Training text lo repeat ayye structures — "every morning" mundu drink/eat laanti words.
+4. Billions of words lo patterns nerchukoni, context batti likely continuation predict.
+5. Okko word process chesi chinna memory pass chese network — long sentences lo old info marchipotundi.
+6. Long + short memory with gates — important info ekkuva kaalam unchutundi.
+7. Inka okko word sequential — slow, parallel processing ledu.
+8. Encoder input ni okka vector ga summarize, decoder daanni nundi output rastundi — long input lo bottleneck.
+9. Attention — prati word anni words ni direct ga chustundi, anni oke saari.
+10. Parallel speed, long-range dependencies, attention weights tho importance.
+11. Anni tokens oke saari process — previous step kosam wait avasaram ledu.
+12. Ekkuva compute/memory kavali (attention quadratic).
+13. "Attention Is All You Need" — Google, 2017.
+14. Context window lopala marchipodu; limit daatite old tokens drop.
+15. Transformer (decoder-only for GPT/Claude/Llama).
+
+</details>
+
 ---
 
 [← Index](README.md)

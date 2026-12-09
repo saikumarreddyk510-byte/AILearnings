@@ -1902,6 +1902,67 @@ Anni lowercase chesthe — ee info **pothundi**, model **correct code** kaani, *
 > kaani model **embeddings tho** avi same meaning ani nerchukuntundi. Case lo meaning undi (`Apple` vs `apple`) — andhuke unchutaru.
 
 
+### 📝 Revision Notes — Section 1
+
+**⭐ Important Points**
+- **Token ≠ word** — token = model chadive/rase chinna piece (word, subword, character, symbol).
+- Pipeline: **text → tokenizer → token IDs → embeddings → transformer → token ID → decode → text**.
+- **Tokenizer model-specific** — same text ki gpt-4o, gpt-3.5 lo token count veru.
+- **tiktoken** = local tokenizer library — model call cheyyadu, embeddings create cheyyadu.
+- **Token ID = vocabulary lo index** (just a number); **embedding = meaning vector** (model lopala).
+- Similar meaning words ki embeddings **close** — cosine similarity tho measure, semantic search ki base.
+
+**💡 Tips**
+- Cost / limit estimate cheyyadaniki API ki pampe mundu **tiktoken tho count** cheyyandi.
+- English kanna Telugu/Hindi ki **ekkuva tokens** — cost ekkuva, plan cheyyandi.
+- Semantic search lo **documents + query rendu same embedding model** tho embed cheyyali.
+- Exact keywords (names, IDs) kosam **hybrid search** (keyword + semantic).
+
+**❌ Common Confusions**
+- "Token ID lo meaning undi" — ledu, meaning embeddings lo.
+- "tiktoken embeddings istundi" — ledu, IDs matrame.
+- "Tokenization random" — ledu, deterministic; randomness model sampling lo.
+- "Embeddings close ante same meaning" — kaadu, related matrame (hot ↔ cold kuda close avvochu).
+
+### 🧪 Test Yourself — Section 1 (15 Interview Questions)
+
+1. What is a token, and how is it different from a word?
+2. Why do LLMs need tokenization at all?
+3. Why does the same sentence give different token counts on different models?
+4. What is tiktoken and what is it used for?
+5. Does tiktoken call the model or create embeddings? Explain.
+6. Describe the full flow from user text to generated text.
+7. What is a token ID and what is a vocabulary?
+8. Token ID vs embedding — what is the difference?
+9. Why are subword tokens (BPE) preferred over word or character tokens?
+10. How does a tokenizer handle a misspelled or unknown word?
+11. Is tokenization deterministic? Where does randomness in answers come from?
+12. What are special tokens in chat format?
+13. What is cosine similarity and why is it used with embeddings?
+14. Why must the same embedding model be used for documents and queries?
+15. Are tokenizers case-sensitive? Why does it matter?
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Token = model process chese chinna text piece (word/subword/char); okka word chala tokens avvochu ("unbelievable" → 3).
+2. Model ki numbers matrame telusu — text ni fixed vocabulary IDs ga marchali.
+3. Prati model ki own tokenizer & vocabulary — split rules veru.
+4. OpenAI tokenizer library — text ↔ token IDs, token count/cost estimate.
+5. Ledu — local ga IDs matrame; embeddings model lopala create avtayi.
+6. Text → tokenizer (IDs) → embedding → transformer → next token ID → decode → text (loop).
+7. Token ID = vocabulary lo position number; vocabulary = model ki telisina anni tokens list.
+8. ID = just index (meaning ledu); embedding = meaning capture chese numbers vector.
+9. Small vocabulary tho anni words cover, unknown words ni pieces ga split; char tokens too long, word tokens too big vocab.
+10. Known subword pieces ga split chestundi — [UNK] avvadu (BPE lo).
+11. Avunu, same text → same IDs; randomness sampling (temperature) nundi.
+12. Role/message boundaries mark chese tokens (e.g., <|im_start|>, end markers).
+13. Rendu vectors madhya angle — direction similarity; meaning similarity measure.
+14. Different models different vector spaces — compare cheyyalem.
+15. GPT/Claude/Llama cased — "Hello" vs "hello" veru tokens; meaning (Apple vs apple) preserve.
+
+</details>
+
 ---
 
 [← Index](README.md)

@@ -60,6 +60,63 @@ raasina `Help` exactly ade. **Model answer ni "telusukoledu" — statistically
 guess chesindi.**
 
 
+### 📝 Revision Notes — Section 6
+
+**⭐ Important Points**
+- `AutoTokenizer` = text ↔ IDs; `AutoModelForCausalLM` = next-token predict chese transformer.
+- `torch.no_grad()` = inference matrame, gradients avasaram ledu.
+- `outputs.logits[0, -1, :]` = **chivari token** ki vocabulary scores.
+- `softmax` → probabilities; `topk` → top candidates; `decode` → text.
+- Model answer ni "telusukodu" — **statistically guess** chestundi.
+
+**💡 Tips**
+- Full generation kosam ee step ni loop lo pettandi leda `model.generate()` vaadandi.
+- GPU unte `model.to("cuda")`, `input_ids.to("cuda")`.
+- Token strings lo leading space (`' help'`) gamaninchandi — space kuda token lo part.
+
+**❌ Common Confusions**
+- "logits = probabilities" — kaadu, raw scores; softmax taruvata probabilities.
+- "[0, -1, :] lo -1 first token" — kaadu, last token.
+
+### 🧪 Test Yourself — Section 6 (15 Interview Questions)
+
+1. What does AutoTokenizer do?
+2. What does AutoModelForCausalLM do?
+3. Why use torch.no_grad() here?
+4. What are logits?
+5. What does outputs.logits[0, -1, :] select?
+6. Why do we take only the last position's logits?
+7. What does torch.softmax do in this code?
+8. What does torch.topk return?
+9. What does tokenizer.decode do?
+10. Why does the output show ' help' with a leading space?
+11. Why is gpt2 used in this example?
+12. How would you extend this code to generate a full sentence?
+13. How do you run this on a GPU?
+14. What does return_tensors="pt" mean?
+15. What does this example prove about how LLMs answer?
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Model ki match ayye tokenizer load — text ↔ token IDs.
+2. Next-token prediction chese causal (decoder) language model load.
+3. Training kaadu — gradients avasaram ledu, memory/speed save.
+4. Softmax mundu raw scores.
+5. Batch 0, last token position, vocabulary antha scores.
+6. Next token prediction chivari position nundi vastundi.
+7. Logits ni probabilities ga (sum 1).
+8. Top k probabilities + vaati token IDs.
+9. Token ID ni text ga marchutundi.
+10. Space token lo part — BPE tokens leading space tho untayi.
+11. Chinna open model — laptop lo run avtundi.
+12. Loop: top token pick → input ki append → malli forward, <END>/max length varaku (leda model.generate()).
+13. model.to("cuda") and input_ids.to("cuda").
+14. PyTorch tensor ga return.
+15. Model statistically probable token guess chestundi — facts "telusukodu".
+
+</details>
+
 ---
 
 [← Index](README.md)

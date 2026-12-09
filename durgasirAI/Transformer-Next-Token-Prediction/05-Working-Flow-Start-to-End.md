@@ -37,6 +37,61 @@ kanipistundi. Adi animation kaadu — nijam ga **aa speed lo ne** generate avutu
 Gurthunchukondi: prathi loop lo vachedi **oka token**, oka full word kaadu.
 
 
+### 📝 Revision Notes — Section 5
+
+**⭐ Important Points**
+- Full trace: **type → tokenize → embed → position → transformer blocks → output scores → softmax → select → print → append → repeat**.
+- Prati loop lo vachedi **okka token** — full word kaadu.
+- Stop: **`<END>` token** leda **max token limit**.
+- ChatGPT typing effect animation kaadu — **real generation speed**.
+
+**💡 Tips**
+- Interview lo ee 10 steps order lo cheppagaligite transformer basics strong ani telustundi.
+- Output layer vocabulary size antha scores istundi (e.g., 50,000).
+
+**❌ Common Confusions**
+- "Embedding okkasari matrame" — kaadu, new token ki kuda embedding + position.
+- "Answer full ga ready ayyi taruvata stream chestaru" — kaadu, generate avtune stream.
+
+### 🧪 Test Yourself — Section 5 (15 Interview Questions)
+
+1. List the steps from typing "Hi" to seeing the first output token.
+2. What does the tokenizer produce for "Hi"?
+3. What is the embedding step?
+4. Why is positional encoding added?
+5. What happens inside the transformer blocks?
+6. What does the output layer produce?
+7. What does softmax do here?
+8. How is the next token selected?
+9. What happens after a token is printed?
+10. When does the loop stop?
+11. Why does ChatGPT show the answer token by token?
+12. Is the typing effect an animation?
+13. What is generated in each loop — a word or a token?
+14. How many scores does the output layer give?
+15. What is the role of "96 times loop" in the transformer blocks?
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Tokenize → embed → position → transformer blocks → output scores → softmax → select → print.
+2. Token IDs list (e.g., [1234]).
+3. Token ID ni meaning vector (thousands of numbers) ga marchadam.
+4. Token position (order) model ki teliyadaniki.
+5. Self-attention (context) + feed forward (process), chala layers.
+6. Vocabulary lo prati token ki score.
+7. Scores → probabilities.
+8. Highest probability (leda sampling tho) token pick.
+9. Input chivara add chesi malli embedding step nundi loop.
+10. <END> token leda max token limit.
+11. Prati loop lo okka token generate ayyi ventane chupistaru.
+12. Kaadu — real generation speed.
+13. Token.
+14. Vocabulary size antha (e.g., ~50,000).
+15. Chala transformer layers stack — prati layer context deep ga refine.
+
+</details>
+
 ---
 
 [← Index](README.md)

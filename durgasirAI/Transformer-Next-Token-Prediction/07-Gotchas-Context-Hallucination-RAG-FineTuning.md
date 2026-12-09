@@ -1365,6 +1365,70 @@ pampi (attention rendintini oke saari chustundi) **inka accurate score**. Tarvat
 > Madhyalo velledi **text matrame**, vectors kaadu.
 
 
+### 📝 Revision Notes — Section 7
+
+**⭐ Important Points**
+- Model ki **memory ledu** — prati request lo full chat history.
+- **Token limit = input + output tokens**; context window daatite old tokens drop.
+- Tokens ekkuva → memory, compute, latency, **cost** ekkuva.
+- **Hallucination** = confident ga wrong — likely text predict, facts lookup kaadu.
+- **Temperature** — same prompt different answers.
+- Memory types: **context window** (whiteboard, temporary), **personal context** (diary, across chats), **training knowledge** (weights).
+- Limitations: no real understanding, hallucination, no real-time awareness (tools lekapothe), no responsibility.
+- Web search: search results text **context window lo** — weights maaravu.
+- **Fine-tuning** = weights maarchadam — style/behaviour; **RAG** = facts/knowledge from documents.
+- RAG: **encoder** (embeddings) → vector search → chunks text prompt lo → **decoder** LLM answer.
+
+**💡 Tips**
+- Long chats lo kotha chat start / summary — token limit, cost save.
+- Facts kosam fine-tune cheyyakandi — **RAG**; style kosam fine-tune.
+- RAG debug: first **retrieval** check (chunks correct aa?), taruvata LLM prompt.
+- Embedding model maarite documents anni **re-embed**.
+
+**❌ Common Confusions**
+- "ChatGPT memory = model gurtu pettukuntundi" — app history/personal context malli pamputundi.
+- "Web search tho model learn chestundi" — kaadu, context matrame.
+- "Fine-tuning tho latest facts" — wrong tool, RAG vaadandi.
+
+### 🧪 Test Yourself — Section 7 (15 Interview Questions)
+
+1. Does an LLM remember previous messages? How does ChatGPT seem to remember?
+2. What is a context window / token limit?
+3. Why are token limits needed?
+4. Why do tokens cost money?
+5. What is hallucination and why does it happen?
+6. How can hallucination be reduced?
+7. Why does the same prompt give different answers?
+8. Context window vs personal context — difference?
+9. What is training knowledge and why does the model not know recent events?
+10. What are GPT's main strengths?
+11. What are GPT's main limitations?
+12. How does web search with sources work with the token mechanism?
+13. What is fine-tuning and what changes inside the model?
+14. Fine-tuning vs prompting vs RAG — when to use each?
+15. Explain the RAG architecture and where Transformers are used in it.
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Ledu — app prati request lo full chat history malli pamputundi.
+2. Okka interaction lo model read + write cheyyagalige max tokens (input + output).
+3. Memory, compute, speed control — fast, stable, efficient; attention cost tokens tho fast ga perugutundi.
+4. Prati token ki GPU compute + memory — providers input/output tokens batti charge.
+5. Confident ga wrong info — likely text predict chestundi, facts verify cheyyadu, data gaps.
+6. Context/sources ivvadam, "don't know" allow, low temperature, verify, RAG.
+7. Temperature/sampling randomness — probability nundi token select.
+8. Context window = current chat, temporary; Personal context = user details across chats, app DB lo.
+9. Weights lo unna training data knowledge — training cutoff taruvata info ledu.
+10. Concepts explain, complex topics break, examples, emails/resumes/docs drafting.
+11. No real understanding/emotions, hallucination, no real-time info, no responsibility.
+12. Search results text ni context window lo pettu — model aa text chadivi answer + links; weights maaravu.
+13. Specific data tho extra training — model weights update.
+14. Prompting = quick instructions; RAG = facts from docs; Fine-tuning = style/format/behaviour.
+15. Loader → chunker → encoder embeddings → vector DB → query embedding → similarity search → prompt → decoder LLM → answer + sources.
+
+</details>
+
 ---
 
 [← Index](README.md)
