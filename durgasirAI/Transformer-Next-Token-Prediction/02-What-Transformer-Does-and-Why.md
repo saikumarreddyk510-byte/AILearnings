@@ -1,5 +1,16 @@
 ## 2. Transformer asalu em chestundi? (Oke oka pani)
 
+### 🧭 3D Diagram — Transformer job + RNN → LSTM → Transformer oka chupu lo
+
+![Transformer — Oke Oka Pani: Next Token Guess — Section 2 — RNN, LSTM nunchi Transformer ki enduku vacham, and Transformer asalu em chestundi.](../images/3d-transformer-02-why-transformer.png)
+
+**Gurtupettukovalsinavi:**
+- **RNN** okko word + chinna memory → **LSTM** gates tho better → **Transformer** anni tokens oke saari + attention.
+- Transformer ki **oke pani** — next token ni probability tho guess cheyyadam.
+- Parallel kabatti **fast**, attention kabatti **long context**.
+
+---
+
 Chala mandi anukuntaru — "transformer ante question ki answer cheppe machine" ani.
 **Kaadu.** Adi chese pani oke okkati:
 

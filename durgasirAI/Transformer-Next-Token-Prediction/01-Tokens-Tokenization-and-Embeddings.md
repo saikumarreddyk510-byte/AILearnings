@@ -1,5 +1,30 @@
 ## 1. Token ante enti? (Modati nunchi)
 
+### 🧭 3D Architecture Diagram — Section 1 antha oka chupu lo
+
+> Revise chese mundu ee **2 pictures** chudandi — ee section motham indulo undi. (Picture click chesthe full size lo open avutundi.)
+
+![3D architecture — Step 1 Text, Step 2 Tokenizer (tiktoken cl100k_base), Step 3 Tokens, Step 4 Token IDs on the top row run on our computer; Step 5 Embeddings, Step 6 Transformer, Step 7 Next token inside the model; Step 8 Decode back to text; loop back to Step 5 token by token](../images/tokens-3d-architecture-1-full-journey.png)
+
+**Picture 1 lo gurtupettukovalsinavi:**
+- **Top row (Step 1–4) = tiktoken, mana computer lo** — text ni tokens ga kosi IDs istundi. Model call ledu, embeddings ivvadu (1.4–1.6).
+- **Bottom row (Step 5–7) = model lopala** — ID → embedding vector → transformer → next token (1.7).
+- **Step 8 Decode** malli tiktoken pani — IDs → text (1.8).
+- **Loop:** prathi kotha token sequence ki add ayyi malli Step 5 nunchi — anduke **token by token, word by word kaadu** (1.1).
+- Blue colour **light → dark** = journey lopaliki veltondi.
+
+![Token types for "unbelievable" — word 1 token, subword un believ able 3 tokens (best, used by GPT Claude Llama), character 12 tokens; Token ID 101 vs embedding features food 10 machine 0 round 8 wheels 0 grow 10; 3D embedding space with Apple and Orange close, Car and Bike close, Apple and Car far](../images/tokens-3d-architecture-2-types-id-embedding-space.png)
+
+**Picture 2 lo gurtupettukovalsinavi:**
+- **Token types:** word (vocab chala pedda, `[UNK]`) · **subword = BPE, LLMs vaadedi** · character (chala ekkuva tokens) (1.9).
+- **Token ID = roll number** (`101` — meaning ledu) · **Embedding = full profile** (`[10, 0, 8, 0, 10]` — meaning undi).
+- **Embedding space:** Apple–Orange daggara, Car–Bike daggara, Apple–Car dooram → **semantic search** ide vaadutundi.
+- Real models lo features **velallo** — training lo tane nerchukuntayi, "food" laanti labels undavu.
+
+**Picture lo levu, kani gurtupettukondi:** Model maarithe tokenizer maarutundi (gpt-4o `o200k_base` ~2 lakh vs gpt-3.5 `cl100k_base` ~1 lakh) · Tokenizer **case-sensitive** (`Hello` ≠ `hello`) · **Internal** embeddings (LLM lopala, prathi token ki) vs **External** (search kosam, prathi chunk ki, vector DB lo).
+
+---
+
 Model ki "Hi" ane word teliyadu. Daaniki numbers matrame telusu.
 Andhuke mundu text ni **tokens** ga break chestaru.
 

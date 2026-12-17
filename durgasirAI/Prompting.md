@@ -4,6 +4,17 @@
 
 ## 1. What is a Prompt?
 
+### 🧭 3D Diagram — Prompt oka chupu lo
+
+![What is a Prompt? — Section 1 — AI ki manam ichhe instruction / question. AI mana mind read cheyyadu — cheppindhe chestundi.](images/3d-prompting-01-what-is-prompt.png)
+
+**Gurtupettukovalsinavi:**
+- Prompt = AI ki ichhe **instruction / question / command**.
+- AI **mind read cheyyadu** — vague aithe generic answer.
+- Em kavalo **clear ga, details tho** cheppali.
+
+---
+
 > **Prompt = AI ki manam ichhe instruction.**
 
 - **Why:** AI mana mind read cheyyadu — **manam cheppindhe** chestundi. Clear prompt → correct answer, vague prompt → generic answer.
@@ -60,6 +71,17 @@
 
 ## 2. Clear Prompt → Good Output
 
+### 🧭 3D Diagram — Clear prompt oka chupu lo
+
+![Clear Prompt → Good Output — Section 2 — okka detail miss aina AI guess chestundi. Task + Audience + Purpose cheppali.](images/3d-prompting-02-clear-prompt.png)
+
+**Gurtupettukovalsinavi:**
+- Clear prompt = **Task + Audience + Purpose**.
+- Okka detail miss aina **AI guess** chestundi.
+- Messages, emails, posts — anni chotla idi pani chestundi.
+
+---
+
 > **Manchi prompt lo 3 vishayalu clear ga undali: What to do? For whom? For what?**
 
 - **Why:** Okka detail miss aina AI **guess** chestundi → random answer.
@@ -115,6 +137,17 @@ Write a birthday message for my friend.
 ---
 
 ## 3. Bad Prompt vs Good Prompt
+
+### 🧭 3D Diagram — Bad vs Good oka chupu lo
+
+![Bad Prompt vs Good Prompt — Section 3 — formula: Topic + Audience + Style.  BAD: "Tell about job?"](images/3d-prompting-03-bad-vs-good.png)
+
+**Gurtupettukovalsinavi:**
+- Formula: **Topic + Audience + Style**.
+- ❌ "Tell about job?" → ✅ "Explain about IT jobs for freshers in simple English."
+- Bad prompt = **generic, useless** answer.
+
+---
 
 | ❌ Bad Prompt | ✅ Good Prompt |
 |---|---|
@@ -175,6 +208,17 @@ Write a birthday message for my friend.
 
 ## 4. Prompt Clarity Rules
 
+### 🧭 3D Diagram — Clarity rules oka chupu lo
+
+![Prompt Clarity Rules — Section 4 — Rule-1 = em adugutunnam focus.  Rule-2 = entha info ichham data + goal.](images/3d-prompting-04-clarity-rules.png)
+
+**Gurtupettukovalsinavi:**
+- **Rule-1 Specific** — em adugutunnam (focus).
+- **Rule-2 Complete** — kavalsina data + goal ivvali.
+- Incomplete aithe AI **fake details** tho fill chestundi.
+
+---
+
 | Rule | ❌ Avoid | ✅ Do | Example |
 |---|---|---|---|
 | **Rule-1: Specific vs Vague** | Not clear, too general | Focused, exact need mentioned | ❌ `Explain Java` → ✅ `Explain Java OOPs (class, object, inheritance) for a beginner in 10 lines` |
@@ -226,6 +270,17 @@ Write a birthday message for my friend.
 ---
 
 ## 5. Prompt Formula — RTC CO
+
+### 🧭 3D Diagram — RTC CO formula oka chupu lo
+
+![Prompt Formula — RTC CO — Section 5 — ee 5 parts isthe prompt automatic ga Specific + Complete avutundi.](images/3d-prompting-05-rtc-co.png)
+
+**Gurtupettukovalsinavi:**
+- **R**ole · **T**ask · **C**ontext · **C**onstraints · **O**utput format.
+- 5 parts isthe prompt **Specific + Complete**.
+- Simple questions ki avasaram ledu — **Task** minimum.
+
+---
 
 > **RTC CO = Role + Task + Context + Constraints + Output**
 
@@ -293,6 +348,17 @@ Give a table: Concept, Meaning, Real-life Example.               ← Output
 ---
 
 ## 6. RTC CO — Each Part in Brief
+
+### 🧭 3D Diagram — RTC CO parts oka chupu lo
+
+![RTC CO — Prathi Part em istundi? — Section 6 — prathi part ki oka job.](images/3d-prompting-06-rtc-co-parts.png)
+
+**Gurtupettukovalsinavi:**
+- Role → **direction**, Task → **job** (action verb tho start).
+- Context → **level & situation**, Constraints → **control**.
+- Output format → **shape** (table, bullets, JSON).
+
+---
 
 ### 6.1 Role — Gives direction 🎭
 
@@ -402,6 +468,17 @@ Give the answer in 5 bullet points.                         ← Output      (sha
 ---
 
 ## 7. Zero-shot, One-shot and Few-shot Prompts
+
+### 🧭 3D Diagram — Zero / One / Few-shot oka chupu lo
+
+![Zero-shot · One-shot · Few-shot · Fine-tuning — Section 7 — shot = example.  Zero = 0, One = 1, Few = 2+.](images/3d-prompting-07-shots.png)
+
+**Gurtupettukovalsinavi:**
+- Zero = example ledu, One = 1, Few = **2–5 examples** (pattern).
+- Few-shot **prompt lo** nerpistundi; fine-tuning **model lo**.
+- Mundu **few-shot**, saripokapothe ne fine-tuning.
+
+---
 
 Ee 3 names lo **"shot" ante = example**.
 Prompt lo AI ki **enni examples** isthunnam anedi base chesukoni ee names vachayi.
@@ -914,6 +991,17 @@ Few-shot   ===>  AI understands deeply with our provided multiple examples
 
 ## 8. Tone — How should AI sound? 🎙️
 
+### 🧭 3D Diagram — Tone oka chupu lo
+
+![Tone — AI ela sound avvali? — Section 8 — same content + different tone → completely different message.](images/3d-prompting-08-tone.png)
+
+**Gurtupettukovalsinavi:**
+- 4 tones: **Friendly, Professional, Funny, Strict**.
+- Tone ni **audience + situation** chusi select cheyyali.
+- RTC CO lo tone ni **Constraints** lo (leda Role dwara).
+
+---
+
 ![4 common tones we use: Friendly, Professional, Funny, Strict](images/prompt-tone-4-common-tones.png)
 
 > **Tone = AI answer ye feeling / mood / attitude lo matladali ani cheppadam.**
@@ -1019,6 +1107,17 @@ Give Subject line first, then email body.                     ← Output
 
 ## 9. Length Control — How big should the answer be? 📏
 
+### 🧭 3D Diagram — Length control oka chupu lo
+
+![Length Control — Answer entha size? — Section 9 — length cheppakapothe AI guess chestundi → too long / too short.](images/3d-prompting-09-length.png)
+
+**Gurtupettukovalsinavi:**
+- Length cheppe ways: **lines, words, points, detail level**.
+- Cheppakapothe AI **guess** — requirement miss.
+- Always length control cheyyandi.
+
+---
+
 > **Length Control = answer entha pedda ga undalo manam AI ki cheppadam.**
 > Manam decide chestam: **Short / Medium / Detailed (Long)**.
 
@@ -1109,6 +1208,17 @@ Each step in 2 lines only.        ← Length control (per step)
 ---
 
 ## 10. "Only output this" Control — Stop AI from talking extra 🤐
+
+### 🧭 3D Diagram — Only output oka chupu lo
+
+!["Only Output This" Control — Section 10 — AI extra matladakunda kavalsina output matrame.](images/3d-prompting-10-only-output.png)
+
+**Gurtupettukovalsinavi:**
+- **Only format**, no explanation, no greeting, no summary.
+- Copy-paste / code lo direct ga vaadadaniki best.
+- "Reply only with output" — powerful line.
+
+---
 
 > **By default AI extra maatladutundi** — "Sure! Here's your answer...", explanation, summary, "Hope this helps!" laantivi add chestundi.
 > Manaki **only answer** kavali ante, adi **stop cheyyali**. Daaniki ee control use chestam.
@@ -1211,6 +1321,17 @@ AI: Shubhodayam
 ---
 
 ## 11. Reusable Prompt — Okasari raasi, malli malli vaadu ♻️
+
+### 🧭 3D Diagram — Reusable prompt oka chupu lo
+
+![Reusable Prompt — Okasari raasi, malli malli — Section 11 — template + {placeholders}; maare parts matrame maarchali.](images/3d-prompting-11-reusable.png)
+
+**Gurtupettukovalsinavi:**
+- Reusable = **template + {placeholders}**.
+- Time save + **consistent output** + team share.
+- Code lo **str.format()** / LangChain **PromptTemplate**.
+
+---
 
 > **Reusable Prompt = oka fixed prompt template, andulo maare parts ni `{placeholders}` ga pettadam.**
 > Prati saari kotha prompt raayakunda, **template same** — only **values maarchi** use chestam.
@@ -1325,6 +1446,17 @@ print(prompt)
 
 ## 12. Why Small Words Change Big Output 🔍
 
+### 🧭 3D Diagram — Power words oka chupu lo
+
+![Small Words, Big Output — Section 12 — chinna words = big control; guess ni taggistayi.](images/3d-prompting-12-power-words.png)
+
+**Gurtupettukovalsinavi:**
+- Power words: **only, exactly, do not, numbers**.
+- Vague → random; precise words → **exact** output.
+- AI guess chese chotu unte oka chinna word tho fix.
+
+---
+
 > **Prompt lo okka chinna word add chesina / maarchina, AI output motham maaripotundi.**
 > `only`, `exactly`, `do not`, numbers (`1 kg`) laanti chinna words — **big control** istayi.
 
@@ -1416,6 +1548,17 @@ Manam evarinaina market ki pampistunnam anukondi:
 ---
 
 ## 13. Role vs Persona vs Tone 🎭
+
+### 🧭 3D Diagram — Role / Persona / Tone oka chupu lo
+
+![Role vs Persona vs Tone — 3 Layers — Section 13 — role = job, persona = behaviour style, tone = voice feeling.](images/3d-prompting-13-role-persona-tone.png)
+
+**Gurtupettukovalsinavi:**
+- **Role** = job, **Persona** = behaviour style, **Tone** = voice feeling.
+- Persona lo tone include — tone chinna layer.
+- Best: **Act as a {persona} {role}. Use a {tone} tone.**
+
+---
 
 > Ee 3 confuse avvadam common — kaani prati okkati **different question** ki answer istundi.
 > **Role = Em job? · Persona = Aa job lo ela behave chestaru? · Tone = Maatalu ela sound avtayi?**
@@ -1788,6 +1931,17 @@ Do not fix — only report errors in a table.
 ---
 
 ## 14. Reasoning Prompts — Answer ichhe mundu think cheyyi 🧠
+
+### 🧭 3D Diagram — Reasoning techniques oka chupu lo
+
+![Reasoning Prompts — 9 Techniques — Section 14 — "Don't jump to the answer directly. First understand, think and then provide answer."](images/3d-prompting-14-reasoning.png)
+
+**Gurtupettukovalsinavi:**
+- Reasoning prompt = answer ichhe mundu **ela think cheyyalo** cheppadam.
+- **Manual CoT** (manam steps) vs **Auto CoT** ("think step by step").
+- Reflection = think → check → improve; Self-consistency = majority answer.
+
+---
 
 > **A reasoning prompt is an instruction where we tell AI: how to think before answering.**
 
@@ -2621,6 +2775,17 @@ Give the final recommendation in a table + 3 action items.         ← Output
 
 ## 15. Reliability Engineering — Correct + Safe + Trusted AI 🛡️
 
+### 🧭 3D Diagram — Reliability oka chupu lo
+
+![Reliability Engineering — Correct + Safe + Trusted — Section 15 — Generate → Check → Improve → Final, not Generate → Send.](images/3d-prompting-15-reliability.png)
+
+**Gurtupettukovalsinavi:**
+- 4 guardrails: **Domain, Content, Tone, Format**.
+- Hallucination control: **"I don't know", restrict scope, RAG, validate**.
+- **Generate → Check → Improve → Final** — direct send kaadu.
+
+---
+
 > **Reliability engineering means: make sure AI system gives:**
 > - ✅ **Correct** output
 > - 🛡️ **Safe** output
@@ -3205,6 +3370,17 @@ I could not find reliable information about this book.
 
 ## 16. ReAct Prompting — Reasoning + Action 🔄
 
+### 🧭 3D Diagram — ReAct oka chupu lo
+
+![ReAct — Reasoning + Action — Section 16 — thinking is not enough; AI should also act.  CoT = only thinking; ReAct = thinking + doing + feedback.](images/3d-prompting-16-react.png)
+
+**Gurtupettukovalsinavi:**
+- ReAct = **Reason → Act → Observe → repeat** until goal.
+- CoT = thinking matrame; ReAct = **thinking + doing + feedback**.
+- **AI Agents base** — Action = tool call.
+
+---
+
 > **Thinking is not enough. AI should also act.**
 
 > **ReAct means Reasoning + Action**
@@ -3429,6 +3605,17 @@ Final Answer: Hyderabad lo ippudu 31°C (87.8°F) undi.
 
 ## 17. Prompt Debugger Meta Prompt 🐞
 
+### 🧭 3D Diagram — Prompt debugger oka chupu lo
+
+![Prompt Debugger Meta Prompt — Section 17 — broken prompt ni analyze chesi debug report + improved prompt ichhe master prompt.](images/3d-prompting-17-debugger.png)
+
+**Gurtupettukovalsinavi:**
+- 4 steps: **Summary → Problems → 5 Fixes → Improved prompt (RTC CO)**.
+- Fail reasons: clarity, ambiguity, structure, format, noise, missing data.
+- Missing data unte **1–2 questions** adugutundi — guess cheyyadu.
+
+---
+
 > **It is a master prompt. Broken prompt ni input ga isthe — adi analyze chesi, improve chestundi.**
 >
 > **Input:** Broken prompt → **Output:** Debug report + improved prompt
@@ -3600,6 +3787,24 @@ Explain about Prompt engineering in brief and short way to understand clearly an
 ---
 
 ## 18. Prompt Chaining and Workflow Design ⛓️
+
+### 🧭 3D Diagrams — Prompt chaining oka chupu lo
+
+![Prompt Chaining — Output of One = Input of Next — Section 18 — big task ni small prompts ga break; prathi step ki one job.](images/3d-prompting-18a-chain.png)
+
+**Gurtupettukovalsinavi:**
+- Chaining = **output of one = input of next**; prathi prompt ki **one job**.
+- Steps ni **placeholders** tho connect; **format lock** + **checks** madhyalo.
+- Single prompt fails: formats mix, structure marchipotundi, control kastam.
+
+![Prompt Chaining — Concept Map 18.1 – 18.7 — Section 18 — class sections anni oka chupu lo.](images/3d-prompting-18b-chaining-map.png)
+
+**Gurtupettukovalsinavi:**
+- **Linear** = fixed steps; **Branching** = classifier → correct branch (fixed labels).
+- **Controlled chaining** = same topic, format, rules — topic drift aapu.
+- **Variable injection**: `{{ }}` small data, `[ ]` huge data.
+
+---
 
 > **Breaking one big task into multiple small prompts, where output of one prompt becomes input of next prompt. This is nothing but prompt chaining.**
 
@@ -5056,6 +5261,25 @@ Variable injection = our code fills placeholders with values (a technique). Prom
 
 ## 19. Structured Prompts & Prompt Serialization — System / User / Assistant Roles 💬 (Class)
 
+### 🧭 3D Diagrams — Roles & serialization oka chupu lo
+
+![Prompt Serialization — System → User → Assistant — Section 19 — prompt ni roles tho messages list ga pack cheyyadam; instruction hierarchy: system > user.](images/3d-prompting-19a-roles.png)
+
+**Gurtupettukovalsinavi:**
+- Roles: **system** (rules), **user** (task), **assistant** (answers / history / examples).
+- **System > user** — conflict lo system win (kani 100% kaadu).
+- SDK messages list ni **JSON** ga pack chesi pamputundi.
+
+![Structured Prompts — Concept Map 19.1 – 19.8 — Section 19 — class sections anni oka chupu lo.](images/3d-prompting-19b-structured-map.png)
+
+**Gurtupettukovalsinavi:**
+- **Structured text** (fields) + **structured messages** (roles) — rendu levels.
+- **Plain** = okka block, **structured** = role messages — high control.
+- **Alpaca** = training datasets; **ChatML** = multi-turn chat — assistant history = memory.
+- **INST** = `[INST] ... [/INST]` — Llama 2 / Mistral; prati model ki **own template**.
+
+---
+
 > 🎓 **Ee topic class lo vachindi** — so ee section ni class content tho update chesam. Paata notes (roles table, memory example) kuda kalipi pettam. ➕ = mana addition, ✏️ = correction / clarity.
 
 **Mundu big picture — structure 2 levels lo:**
@@ -5068,7 +5292,7 @@ Variable injection = our code fills placeholders with values (a technique). Prom
 
 📌 Class lo **"structured prompt"** ane word rendu levels ki vaadaru. 19.3 comparison table lo "Structured prompt" ante **level 2** (role-based messages).
 
-**Ee section lo:** 19.1 Structured prompts → 19.2 Prompt serialization (roles, eg1, code, eg2) → 19.3 Plain vs Structured → 19.4 Instruction Hierarchy.
+**Ee section lo:** 19.1 Structured prompts → 19.2 Prompt serialization (roles, eg1, code, eg2) → 19.3 Plain vs Structured → 19.4 Instruction Hierarchy → 19.5 Alpaca Prompt Template → 19.6 ChatML Format (multi-turn memory) → 19.7 INST Format (LLaMA) → 19.8 All Formats — same prompt, 4 styles.
 
 ### 19.1 Structured Prompts — Sentence ni Fields ga 🗂️ (Class)
 
@@ -5570,6 +5794,889 @@ Tool results / documents / web pages ← lowest — DATA matrame, instructions k
 **🎤 Interview lo ela cheppali? (30 seconds)**
 > "Instruction hierarchy is the priority order the model follows when instructions conflict. The model provider's safety rules come first, then the system or developer message, then the user message, and tool outputs or retrieved documents are treated as data, not instructions. So if a user says 'ignore your rules', the system rules should win. But it is a trained behaviour, not a guarantee, so we still add input checks and output validation."
 
+### 19.5 Alpaca Prompt Template — Fixed 3-part Format 🦙 (Class)
+
+**Class example — vague prompt vs Alpaca style:**
+```
+Write something about science
+```
+⬇️
+```
+Instruction:
+Write 5 points about planets
+
+Input:
+Focus only on Earth and Mars
+
+Output:
+Students must write 5 simple points
+```
+👉 "Something about science" lo topic, count, focus — emi ledu → AI random ga raastundi. Alpaca style lo **em cheyyali (Instruction)**, **e details tho (Input)**, **em raavali (Output)** — moodu separate ga, clear ga untayi.
+
+> **What is Alpaca Prompt Template:**
+> It is a structured way of writing prompts for AI models.
+> Introduced by **Stanford researchers** when they created the **Alpaca LLM**.
+> Instead of giving random prompts, we use a **fixed prompt format**.
+>
+> **Prompt structure — 3 parts:**
+> 1. **Instruction** — tells the AI what task to do. eg: Explain Python loops
+> 2. **Input** — provides extra context or details of the task. eg: Explain for beginners with a simple example. This section **can be empty** if no extra context is needed.
+> 3. **Output / Response** — the expected answer the model should generate.
+
+**Simple ga:** Prati prompt ni **same 3 boxes** lo pettadam — Task box, Details box, Answer box. Prathi saari kotha style lo raayakunda, **okate achhu (template)**.
+
+**What:** Instruction + Input + Response — fixed headings tho raase prompt format.
+
+**Why:** Thousands of examples **same format** lo unte, model ki pattern easy ga ardham avutundi — "Instruction chusi, Input vaadi, Response raayali".
+
+**Where:** Mainly **fine-tuning datasets** — open models ki "instructions follow avvadam" nerpinchadaniki (class list kinda undi).
+
+**Mundu konni words — simple meanings:**
+| Word | Simple meaning |
+|---|---|
+| **Alpaca** | Stanford 2023 lo chesina chinna model — ee template peru daani nunchi vachindi |
+| **LLaMA** | Meta (Facebook) open model — Alpaca daani meeda build chesaru |
+| **Instruction tuning** | Model ki "instruction ivvagane correct answer ivvu" ani nerpinche **fine-tuning** (Transformer notes 7.10) |
+| **Dataset** | Training examples collection — prati row lo instruction, input, output |
+| **Open / local model** | Download chesi mana computer lo / mana server lo run cheyyagalige model |
+
+**➕ Alpaca back-story (2023):** Stanford researchers Meta's **LLaMA 7B** model ni **52,000 instruction-following examples** tho fine-tune chesaru → **Alpaca** ready. Aa 52K examples ni OpenAI **text-davinci-003** model tho generate chesaru (**self-instruct** method). Prati example ni ee same 3-part format lo pettaru — anduke ee format ki **"Alpaca template"** ani peru.
+
+**Real-life example — Cooking school 🍳:** Trainee cook ki **52,000 recipe cards** chupistaru — prati card lo same 3 boxes: **Dish** ("Make tea"), **Details** ("2 people, less sugar"), **Steps** (full answer). Anni cards chusaka trainee ki pattern vachestundi. Ippudu **Steps box khaali** unna kotha card isthe — trainee tane fill chestadu. Training = filled cards chupinchadam; use = khaali Response box fill cheyyinchadam.
+
+#### The 3 Parts — Detail ga 📦
+
+| Part | Job | Class example | Khaali undocha? |
+|---|---|---|---|
+| **Instruction** | Em cheyyali (task) | Explain Python loops | ❌ Kaadu — always kavali |
+| **Input** | Extra context / task ki kavalsina data | Explain for beginners with a simple example | ✅ Avunu — optional |
+| **Output / Response** | Expected answer | "A loop allows a program to repeat…" | Training lo full answer; use chese time lo **khaali** — model fill chestundi |
+
+➕ **Input lo real ga emi pedataru?** Alpaca dataset lo Input chala sarlu **task ki data**: Instruction "Summarize the following article" → Input = article; Instruction "Translate to Hindi" → Input = sentence. Class laaga extra context ("for beginners") kuda pettochu. Dataset lo **~40% examples lo matrame** Input undi — migatha vaatilo khaali.
+
+#### Class Example — Explain Python Loops 🐍
+
+```
+###Instruction:
+Explain python loops
+
+###Input:
+Explain for beginners with a simple example
+
+##Output:
+A loop allows a program to repeat an action multiple times.
+For example, a for loop prints numbers from 1 to 5.
+
+Example:
+for i in range(1,6):
+    print(i)
+```
+
+✏️ **Correction — real Alpaca format exact ga ila untundi:**
+```
+Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.
+
+### Instruction:
+Explain Python loops
+
+### Input:
+Explain for beginners with a simple example
+
+### Response:
+A loop allows a program to repeat an action multiple times.
+For example, a for loop prints numbers from 1 to 5:
+for i in range(1, 6):
+    print(i)
+```
+
+| Class screenshot lo | Real Alpaca lo | Enduku matter? |
+|---|---|---|
+| `###Instruction:` (space ledu) | `### Instruction:` | Training lo unna **exact text** ne model gurtupettukuntundi |
+| `##Output:` (2 `#`, "Output") | `### Response:` | Markers maarithe fine-tuned model confuse avvochu |
+| Top line ledu | "Below is an instruction…" intro line | Real template lo undi |
+
+👉 Normal ChatGPT prompt ki ee chinna differences pedda matter kaavu. Kani **Alpaca format lo fine-tune chesina model** ki **exact same markers** vaadali — model `### Response:` chusi "ikkada nunchi naa answer" ani nerchukundi. Idi 19.2 "Behind the Scenes" lo chusina **chat template** idea ye.
+
+➕ **Input khaali aithe — 2nd template** (Input section ae undadu):
+```
+Below is an instruction that describes a task. Write a response that appropriately completes the request.
+
+### Instruction:
+Write 5 simple points about planets.
+
+### Response:
+```
+
+#### Class Example 1 — Planets, correct ga 🪐
+
+✏️ **Correction:** Class example lo `Output: Students must write 5 simple points` — idi **answer kaadu**, answer ela undalo **description**. Alpaca lo Response = **actual answer**. "5 simple points" laanti rules **Instruction** lo pettali:
+```
+### Instruction:
+Write 5 simple points about planets for school students.
+
+### Input:
+Focus only on Earth and Mars.
+
+### Response:
+1. Earth is the third planet from the Sun, and Mars is the fourth.
+2. Earth has liquid water on its surface; Mars is cold and dry.
+3. Mars looks red because its soil has a lot of iron oxide (rust).
+4. Earth has one moon; Mars has two small moons, Phobos and Deimos.
+5. Earth's air is mostly nitrogen and oxygen; Mars has very thin air, mostly carbon dioxide.
+```
+
+#### Where is Alpaca Template Used? (Class) 🏭
+
+> - Instruction tuning datasets
+> - LLM training data
+> - Fine-tuning open models
+> - Local models like: **Llama, Mistral, Vicuna, Alpaca**
+>
+> **Note: Alpaca template is mainly used for training datasets, not for normal chat prompts.**
+
+✏️ **Clarity — "Local models like Llama, Mistral, Vicuna":**
+- Alpaca format lo data ready chesi **Llama / Mistral laanti open models ni fine-tune** chestaru — fine-tuning tools (Axolotl, Unsloth, LLaMA-Factory) lo **"alpaca" format** ready ga untundi.
+- Kani prati model **official chat / instruct version** ki daani **own template** untundi — e.g., Mistral Instruct `[INST] ... [/INST]`, Llama 3 Instruct special header tokens, **Vicuna `USER: ... ASSISTANT:`**. Vicuna asalu Alpaca format lo train avvaledu — ShareGPT conversations tho train chesaru.
+- **Golden rule:** Model **e template tho train ayyindo, ade template** tho prompt cheyyali — wrong template → answers quality padipotundi.
+- Ollama / LM Studio laanti tools model template ni **automatic ga** apply chestayi — manam normal message isthe chalu.
+
+**➕ Alpaca vs Chat Messages (19.2) vs RTC CO (Section 5):**
+| Point | Alpaca template | Chat messages (system / user / assistant) | RTC CO |
+|---|---|---|---|
+| Format | Okka text block, `###` headings | Role-based messages list | Prompt lopala headings |
+| Turns | **Single turn** — 1 instruction, 1 response | **Multi-turn** — history untundi | Single prompt |
+| System rules | Separate place ledu (intro line matrame) | **system** message | Role + Constraints |
+| Main use | **Fine-tuning datasets**, base / local models | APIs, chatbots, agents | Normal prompting |
+
+👉 Instruction ≈ **Task**, Input ≈ **Context** — Alpaca ante RTC CO ki simple cousin. Normal ChatGPT lo kuda Instruction / Input headings vaadochu — prompt clear avutundi. Kani API lo **system / user messages** ye best.
+
+#### ➕ Code — Dataset row → Alpaca text (fine-tuning lo ide chestaru) 🐍
+
+```python
+# ---------------- Architecture Diagram ----------------
+# [Dataset row: instruction, input, output]
+#    ↓
+# [Input undi? → with-input template : no-input template]
+#    ↓
+# [Training text = prompt + output + EOS]  /  [Use chese time = prompt matrame (Response khaali)]
+#
+# ---------------- Deep Architecture Notes ----------------
+# Step 1: Prati row lo instruction, input (optional), output untayi
+# Step 2: Input khaali aithe Input section lekunda vere template
+# Step 3: Training ki — answer (output) + EOS token kalipi full text; EOS valla model "ikkada aapu" ani nerchukuntundi
+# Step 4: Use chese time — Response khaali vadilestham, model fill chestundi
+
+PROMPT_WITH_INPUT = (                                                     # Input unnappudu vaade template
+    "Below is an instruction that describes a task, paired with an input that provides further context. "  # fixed intro line
+    "Write a response that appropriately completes the request.\n\n"      # intro line continue
+    "### Instruction:\n{instruction}\n\n"                                 # task ikkada
+    "### Input:\n{input}\n\n"                                             # extra context / data ikkada
+    "### Response:\n"                                                     # answer ikkada nunchi start
+)                                                                          # template close
+
+PROMPT_NO_INPUT = (                                                       # Input khaali aithe — Input section ae undadu
+    "Below is an instruction that describes a task. "                     # chinna intro line
+    "Write a response that appropriately completes the request.\n\n"      # intro line continue
+    "### Instruction:\n{instruction}\n\n"                                 # task
+    "### Response:\n"                                                     # answer start
+)                                                                          # template close
+
+
+def build_prompt(row):                                                    # oka dataset row nunchi prompt text tayaru chestundi
+    if row.get("input", "").strip():                                      # input lo emaina text unda?
+        return PROMPT_WITH_INPUT.format(instruction=row["instruction"], input=row["input"])  # unte — with-input template
+    return PROMPT_NO_INPUT.format(instruction=row["instruction"])          # lekapothe — no-input template
+
+
+def build_training_text(row, eos_token="</s>"):                          # fine-tuning ki full example text
+    return build_prompt(row) + row["output"] + eos_token                  # prompt + answer + EOS (ikkada aapu ani nerpistundi)
+
+
+dataset = [                                                               # chinna Alpaca-style dataset (JSON laaga)
+    {"instruction": "Explain Python loops",                               # task
+     "input": "Explain for beginners with a simple example",              # extra context
+     "output": "A loop repeats an action many times.\nfor i in range(1, 6):\n    print(i)"},  # expected answer
+    {"instruction": "Write 3 simple points about the Moon",               # task
+     "input": "",                                                          # khaali input — no-input template vaadutundi
+     "output": "1. The Moon goes around the Earth.\n2. It has no air to breathe.\n3. It reflects light from the Sun."},  # answer
+]                                                                          # dataset close
+
+for row in dataset:                                                        # prati row ki
+    print(build_training_text(row))                                        # training text chupistundi
+    print("-" * 40)                                                        # rows madhya separator
+
+print(build_prompt({"instruction": "Explain Python lists", "input": ""}))   # use chese time: Response khaali — model fill chestundi
+```
+
+**Output (run chesi check chesam — 1st row + last line):**
+```
+Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.
+
+### Instruction:
+Explain Python loops
+
+### Input:
+Explain for beginners with a simple example
+
+### Response:
+A loop repeats an action many times.
+for i in range(1, 6):
+    print(i)</s>
+----------------------------------------
+...
+### Instruction:
+Explain Python lists
+
+### Response:
+```
+👉 Chivari prompt lo `### Response:` **khaali** — model next tokens predict chesi fill chestundi (Transformer notes — next token prediction).
+
+**➕ Code notes:**
+- `</s>` = Llama 2 laanti models **EOS (end of sequence)** token. Real fine-tuning lo `tokenizer.eos_token` vaadandi — model batti maarutundi.
+- Ikkada `{instruction}` **single braces** + `.format()` — idi correct. 18.7 `.format()` gotcha `{{ }}` double braces ki matrame.
+
+#### ➕ Common Mistakes ❌
+
+1. **Response lo answer kaakunda description** — "Students must write 5 points" (class example 1). Fix: Response = actual answer; rules Instruction lo.
+2. **Markers mix cheyyadam** — `###Instruction`, `##Output`, `### Response` okate dataset lo. Fix: anni rows ki **exact same** template.
+3. **Task Input lo, data Instruction lo** — Fix: em cheyyali → Instruction; daaniki data / context → Input.
+4. **Training data lo EOS marchipovadam** → fine-tuned model aapakunda raastune untundi. Fix: prati example chivara EOS.
+5. **Wrong template tho prompt** — Vicuna / Mistral Instruct ki Alpaca text pampadam → quality down. Fix: model card lo template chusi ade vaadandi.
+
+#### 🎤 Interview Questions and Answers (➕ practice)
+
+**Q1. What is the Alpaca prompt template?**
+A fixed 3-part prompt format — Instruction, Input, Response — introduced by Stanford when they fine-tuned LLaMA into Alpaca (2023). It is mainly used to format instruction-tuning datasets.
+
+**Q2. What are the 3 parts, and when can Input be empty?**
+Instruction = the task, Input = extra context or data for the task, Response = the answer. Input is optional — when the task needs no extra data, the no-input template is used.
+
+**Q3. Why is it mainly used for training, not for normal chat?**
+It is single-turn and has no roles or history. Chat apps and APIs use role-based messages (system / user / assistant), which support multi-turn conversations.
+
+**Q4. Why must you prompt a fine-tuned model with the same template it was trained on?**
+The model learned to start its answer after the exact markers it saw in training (like `### Response:`). Different markers confuse it and lower the answer quality.
+
+**Q5. Why add an EOS token at the end of each training example?**
+So the model learns where an answer ends. Without it, the fine-tuned model may keep generating text and never stop.
+
+### 19.6 ChatML Format — Chat Markup Language 💬 (Class)
+
+**Class notes:**
+> **ChatML** means **Chat Markup Language**.
+> It is a structured format used to represent **conversations between users and AI**.
+>
+> ChatML has 3 roles:
+> - **System** ---> Behaviour rules
+> - **User** ---> Task request
+> - **Assistant** ---> AI Response
+
+👉 Simple ga: ChatML = conversation ni **"evaru em annaru"** ane format lo raayadam. Prati message ki oka **role** + oka **content**. 19.2 lo nerchukunna system / user / assistant roles ne — ChatML aa roles ni conversation ga raase **format** peru.
+
+**Class eg — Single turn:**
+```json
+[
+  {"role": "system", "content": "You are Experienced Python trainer"},
+  {"role": "user", "content": "Explain Python Loops"}
+]
+```
+- **system** → AI ki role: experienced Python trainer laaga behave cheyyi.
+- **user** → task: Python loops explain cheyyi.
+- Assistant message ledu → ippudu **AI turn** — answer generate chestundi.
+
+✏️ **Small correction:** class screenshot lo last item tarvata comma undi (`...Loops"},` then `]`). **Real JSON lo last item tarvata comma (trailing comma) allowed kaadu** → `json.loads` error istundi. Python list lo ayithe okay. Notes lo correct JSON raasam.
+
+#### Multi-Turn Conversation (Class) 🔁
+
+```json
+[
+  {"role": "system", "content": "You are Experienced Python trainer"},
+  {"role": "user", "content": "What is Python List?"},
+  {"role": "assistant", "content": "A list is a collection of items"},
+  {"role": "user", "content": "Give an example"}
+]
+```
+
+**Class explanation:**
+> Here the AI remembers previous conversation.
+> When user says "Give an example", the AI understands the context.
+> It knows we are talking about Python List.
+> This is called **conversation memory**.
+> ChatML supports this very nicely.
+
+👉 "Give an example" lo **"list"** ane word ledu. Kani AI ki mundu messages kanipistunnayi → "oh, list gurinchi example adugutunnaru" ani ardham chesukuntundi → `nums = [10, 20, 30]` laanti list example istundi.
+
+#### ➕ Assistant Role Memory ki Ela Help Chestundi? 🧠 (Detail ga)
+
+✏️ **Important correction:** "AI remembers" ani class lo annaru — kani nijamga **AI (model) ki memory ledu**. Model **stateless** — prati API call kotha call, mundu call lo em jarigindo daaniki gurtu undadu. **Memory = mana app** prati sari **full conversation list** ni malli pampadam. Aa list lo **assistant messages** = AI mundu cheppina answers. Avi chusi AI "nenu mundu ide cheppanu" ani continue chestundi. So AI gurtupettukodu — **manam gurtu chestunnam** (history pampi).
+
+**Analogy — Exam lo answer sheet 📝:**
+Oka teacher ki memory ledu anukondi — prati sari kotha teacher vastaru. Kani meeru **full answer sheet** (questions + mundu raasina answers) chupisthe, kotha teacher kuda "Q1 lo list gurinchi raasaru, ippudu Q2 adi continue" ani ardham chesukuntaru. **Answer sheet = messages list**, **mundu raasina answers = assistant messages**.
+
+**Step-by-step — Prati turn lo em pampistam? 🪜**
+
+| Turn | User type chesindi | App model ki pampedi (messages list) | Model reply |
+|---|---|---|---|
+| 1 | "What is Python List?" | system + user₁ | "A list is a collection of items" |
+| — | *(app reply ni list lo add chestundi)* | system + user₁ + **assistant₁** | — |
+| 2 | "Give an example" | system + user₁ + **assistant₁** + user₂ | "Example: `fruits = ["apple", "mango"]`" |
+| — | *(malli add)* | ... + **assistant₂** | — |
+| 3 | "Make it shorter" | system + user₁ + assistant₁ + user₂ + **assistant₂** + user₃ | `fruits = ["apple"]` |
+
+👉 Prati turn lo list **perugutundi**. Model prati sari **full list** chadivi answer istundi — anduke "context undi" ani anipistundi.
+
+**Assistant message lekapothe em avtundi? ❌**
+
+Turn 3 lo app **assistant messages pampakunda** user messages matrame pampindi anukondi:
+```json
+[
+  {"role": "system", "content": "You are Experienced Python trainer"},
+  {"role": "user", "content": "What is Python List?"},
+  {"role": "user", "content": "Give an example"},
+  {"role": "user", "content": "Make it shorter"}
+]
+```
+- "Make it shorter" — **"it" ante enti?** AI mundu ichina example ee list lo **ledu** → AI ki teliyadu edi shorter cheyyalo → guess chestundi / "What should I shorten?" ani adugutundi.
+- AI mundu cheppina definition kuda teliyadu → **repeat** cheyyochu leda **contradict** cheyyochu (mundu oka example, ippudu vere style).
+
+**So assistant role 4 vidhaluga help chestundi:**
+1. **"it", "that", "another" ardham avtayi** — mundu answer chusi "it" = aa example ani telustundi.
+2. **Repeat avvadu** — mundu em cheppado telusu, kotha content istundi (eg2 lo "ask another question" → Q1 repeat avvadu).
+3. **Consistent ga untundi** — same names, same style, same format continue chestundi (`Q1.` → `Q2.`).
+4. **Mana sample answers kuda** — manam raasina assistant message = one-shot example (19.2 eg2).
+
+**➕ Memory limits — gurtupettukondi ⚠️**
+- **Context window** — model okasari chadavagalige tokens ki limit undi. Chala long chat aithe old messages **cut** cheyyali leda **summarize** chesi okka chinna message ga pettali.
+- **Cost** — prati call lo full history pampistam → tokens perugutayi → bill perugutundi (Section 26.6).
+- **Fake history** — assistant message manam raayochu kabatti, model "nenu ide annanu" ani nammutundi. Anduke user text ni assistant role lo eppudu pettakudadu.
+
+#### ➕ ChatML nijamga ela untundi? (Behind the scenes) 🔍
+
+Manam raase JSON list **API format**. Model lopala ChatML **special tokens** tho okka long text ga maarutundi (OpenAI 2023 lo ChatML introduce chesindi):
+```text
+<|im_start|>system
+You are Experienced Python trainer<|im_end|>
+<|im_start|>user
+What is Python List?<|im_end|>
+<|im_start|>assistant
+A list is a collection of items<|im_end|>
+<|im_start|>user
+Give an example<|im_end|>
+<|im_start|>assistant
+```
+- `<|im_start|>` = message start + role peru; `<|im_end|>` = message end.
+- Chivara `<|im_start|>assistant` **open ga** vadilestaru → "ippudu assistant turn" → model next tokens predict chesi answer raastundi (Transformer notes 03 lo next-token loop ide).
+- Model reply chivara `<|im_end|>` generate chesthe → **answer aipoyindi**, aagipotundi (Alpaca lo EOS token laaga).
+- 💡 Manam ee tokens raayam — **SDK / API / chat template** convert chestundi. Llama, Mistral, Qwen laanti models ki vaati **own chat template** untundi (tokens different) — concept same: roles + turns. Qwen models ChatML ne vaadatayi.
+
+#### ➕ ChatML vs Alpaca ⚖️
+
+| | **Alpaca (19.5)** | **ChatML (19.6)** |
+|---|---|---|
+| Structure | `### Instruction / Input / Response` | `system / user / assistant` roles |
+| Turns | **Single-turn** — okka question, okka answer | **Multi-turn** — full conversation |
+| Memory / history | ❌ ledu | ✅ assistant messages tho |
+| System rules | ❌ separate place ledu | ✅ system role |
+| Main use | Fine-tuning **datasets** | **Chat apps, APIs**, chat models training |
+
+#### ➕ Code — Multi-turn chat with memory (Python) 🐍
+
+```python
+# ---------------- Architecture Diagram ----------------
+# [User types question]
+#    ↓
+# [messages list ki user message add]
+#    ↓
+# [FULL list → model]
+#    ↓
+# [Answer → print + messages list ki assistant message add]
+#    ↓
+# [Next question — history tho]
+#
+# ---------------- Deep Architecture Notes ----------------
+# Step 1: system message okkasari list start lo pedatam
+# Step 2: prati turn lo user message add chesi full list pampistam
+# Step 3: AI answer ni assistant role tho list lo add chestam — idi memory
+import os                                   # environment variables chadavadaniki
+from openai import OpenAI                   # OpenAI client class — API call cheyyadaniki
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))   # key .env nunchi — code lo hardcode kaadu
+messages = [                                           # conversation history list — idi mana "memory"
+    {"role": "system", "content": "You are Experienced Python trainer"}  # system rule okkasari
+]
+
+for user_text in ["What is Python List?", "Give an example", "Make it shorter"]:  # 3 user turns simulate
+    messages.append({"role": "user", "content": user_text})                    # user message history ki add
+    reply = client.chat.completions.create(model="gpt-4.1-mini", messages=messages)  # FULL list pampistam
+    answer = reply.choices[0].message.content                                  # AI answer text teeskuntam
+    messages.append({"role": "assistant", "content": answer})                 # answer ni assistant ga add — next turn ki context
+    print("User:", user_text)                                                  # user question print
+    print("AI  :", answer)                                                     # AI answer print
+```
+👉 `messages.append({"role": "assistant", ...})` line teeseste → "Give an example" ki inka list context undi (user₁ lo "List" undi), kani "Make it shorter" ki **"it" enti** ani AI ki teliyadu. Aa okka line = memory.
+
+#### 🎤 Interview Questions and Answers (➕ practice)
+
+**Q1. What is ChatML?**
+Chat Markup Language — a structured format that represents a conversation as role-based messages (system, user, assistant). It was introduced by OpenAI; under the hood each message is wrapped in special tokens like `<|im_start|>` and `<|im_end|>`.
+
+**Q2. How does the assistant role help the model "remember" a conversation?**
+The model itself is stateless. The app stores every answer as an assistant message and sends the full list on each call. The model reads its own earlier answers, so it understands follow-ups like "give an example" or "make it shorter", does not repeat itself, and stays consistent.
+
+**Q3. What happens if you send only the user messages without the assistant messages?**
+The model does not see what it said before. Follow-ups that point to an earlier answer ("it", "that", "another one") become unclear, and the model may repeat or contradict itself.
+
+**Q4. What is the downside of sending full history every time?**
+Token cost and latency grow with every turn, and long chats can exceed the context window. Fix: trim old messages or summarize them.
+
+**Q5. ChatML vs Alpaca?**
+Alpaca is single-turn (Instruction / Input / Response) and mainly used for fine-tuning datasets. ChatML is multi-turn with roles, so it supports system rules and conversation memory — used by chat apps and APIs.
+
+### 19.7 INST Prompt Template Format — LLaMA style 🦙🏷️ (Class)
+
+**Class notes:**
+> **INST format** is a special instruction format used in many **LLaMA based models**.
+> **LLaMA** is an **open-source large language model family**.
+> In INST format, instructions are **wrapped inside special tokens / tags**.
+>
+> **eg:**
+> ```text
+> <s>[INST]Explain Python Loops[/INST]</s>
+> ```
+>
+> **Note:**
+>
+> | Token | Meaning |
+> |---|---|
+> | `<s>` | Start of text |
+> | `</s>` | End of text |
+> | `[INST]` | Instruction start |
+> | `[/INST]` | Instruction end |
+
+*(Class screenshot lo "formatm" → "format" typo fix chesam.)*
+
+#### Simple ga ardham chesukundam 🧠
+
+👉 INST format = mana question ni **`[INST]` ... `[/INST]`** ane **brackets** madhyalo pettadam. Model ki ardham avtundi: "brackets lopala unnadi **user instruction**; `[/INST]` tarvata **naa answer** start cheyyali."
+
+**Analogy — Exam question paper 📝:**
+Question paper lo question ni box lo print chestaru, kinda "**Answer:**" ani khali space untundi. Student ki telusu — box lopala = question, box tarvata = naa answer.
+- `[INST] ... [/INST]` = question box
+- `[/INST]` tarvata khali space = answer space
+- `<s>` = paper start, `</s>` = "— End —" (answer aipoyindi)
+
+**Words meaning (beginner):**
+- **LLaMA** = Meta (Facebook) company release chesina **open-weights** LLM family (Llama 2 — 2023, Llama 3 — 2024...). Open ga download chesi mana computer / server lo run cheyyochu (Ollama, LM Studio, Hugging Face).
+- **Special tokens** = normal words kaadu — model ki **signals**. Tokenizer vaatini okka single token ID ga maarustundi (Transformer notes 01 — tokens chudandi). Model training lo ivi chusi "ikkada instruction start / end" ani nerchukundi.
+- `<s>` = **BOS** (Beginning Of Sequence) token · `</s>` = **EOS** (End Of Sequence) token — 19.5 Alpaca lo EOS ide concept.
+
+#### ✏️ Correction — `</s>` ekkada vastundi? ⚠️
+
+Class eg: `<s>[INST]Explain Python Loops[/INST]</s>` — idi **prompt + answer full template ni short ga** chupincharu. Kani **model ki prompt pampinappudu `</s>` manam pettakudadu**:
+
+| Situation | Correct format |
+|---|---|
+| **Prompt pampadam** (inference) | `<s>[INST] Explain Python Loops [/INST]` ← ikkada aapeyyali |
+| **Model answer raasaka** | `<s>[INST] Explain Python Loops [/INST] A loop repeats code... </s>` ← `</s>` **model** generate chestundi |
+| **Training data row** (fine-tuning) | `<s>[INST] Explain Python Loops [/INST] A loop repeats code... </s>` ← answer + `</s>` manam raastam |
+
+👉 Enduku? `</s>` = "text aipoyindi". `[/INST]` tarvata ventane `</s>` pedithe model ki "conversation already over" ani signal → **khali answer** leda weird output. `</s>` eppudu **answer tarvata** matrame.
+
+➕ Official Llama 2 format lo `[INST]` tarvata, `[/INST]` mundu **space** untundi: `[INST] Explain Python Loops [/INST]`. Chinna space difference kuda tokens maarustundi — anduke manual ga raayakunda **chat template** vaadali (kinda code chudandi).
+
+#### ➕ System prompt ela? — `<<SYS>>` tags (Llama 2) 🎭
+
+Class eg lo system role ledu. Llama 2 Chat lo system prompt ni **first `[INST]` lopala** `<<SYS>>` tags tho pedataru:
+```text
+<s>[INST] <<SYS>>
+You are Experienced Python trainer. Explain in simple English.
+<</SYS>>
+
+Explain Python Loops [/INST]
+```
+- `<<SYS>>` ... `<</SYS>>` = **system message** (behaviour rules) — ChatML lo `system` role laaga.
+- System **okkasari matrame** — first instruction lopala.
+
+#### ➕ Multi-turn — Memory INST format lo ela? 🔁
+
+19.6 lo chusina **conversation memory** INST lo ila untundi — prati question-answer pair ki separate `<s> ... </s>`:
+```text
+<s>[INST] <<SYS>>
+You are Experienced Python trainer
+<</SYS>>
+
+What is Python List? [/INST] A list is a collection of items </s><s>[INST] Give an example [/INST]
+```
+- 1st pair: question + answer + `</s>` (pair complete).
+- 2nd pair: `<s>[INST] Give an example [/INST]` → open ga vadilestam → model answer raastundi.
+- Assistant role ki separate tag **ledu** — `[/INST]` tarvata unna text ye **assistant answer**. Daanni history lo unchadam valla "Give an example" lo **List** gurinchi ani model ki telustundi (19.6 lo same idea).
+
+#### ➕ Same conversation — 3 formats lo ⚖️
+
+Prompt: system = "You are Python trainer", user = "Explain Python Loops"
+
+**Alpaca (19.5):**
+```text
+### Instruction:
+Explain Python Loops
+
+### Response:
+```
+**ChatML (19.6):**
+```text
+<|im_start|>system
+You are Python trainer<|im_end|>
+<|im_start|>user
+Explain Python Loops<|im_end|>
+<|im_start|>assistant
+```
+**INST — Llama 2 / Mistral (19.7):**
+```text
+<s>[INST] <<SYS>>
+You are Python trainer
+<</SYS>>
+
+Explain Python Loops [/INST]
+```
+**➕ Llama 3 / 3.1 (kotha format — INST kaadu!):**
+```text
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+You are Python trainer<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Explain Python Loops<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+```
+
+| | Alpaca | ChatML | INST (Llama 2) | Llama 3 |
+|---|---|---|---|---|
+| Question mark | `### Instruction:` | `<\|im_start\|>user` | `[INST] ... [/INST]` | `<\|start_header_id\|>user` |
+| System prompt | ❌ ledu | `system` role | `<<SYS>>` ... `<</SYS>>` | `system` header |
+| Answer start | `### Response:` | `<\|im_start\|>assistant` | `[/INST]` tarvata | `assistant` header |
+| Answer end | EOS | `<\|im_end\|>` | `</s>` | `<\|eot_id\|>` |
+| Multi-turn | ❌ | ✅ | ✅ | ✅ |
+| Models | Alpaca, fine-tune datasets | OpenAI (internal), Qwen | Llama 2 Chat, Code Llama, Mistral / Mixtral Instruct | Llama 3, 3.1, 3.2, 3.3 |
+
+✏️ **Clarity:** Class lo "many LLaMA based models" annaru — idi **Llama 2 generation** ki correct. **Llama 3 nunchi Meta format maarchindi** (paina table). So "Llama model" ante INST anukokandi — **model card lo template check** cheyyandi.
+
+➕ **Mistral Instruct** kuda `[INST]` vaadutundi, kani `<<SYS>>` support ledu — system rules ni first user message lone kalipi raastaru.
+
+#### ➕ Wrong template vaadithe em avtundi? ❌
+
+Model training lo **ade exact format** chusindi. Vere format pampithe:
+- Answer quality **taggutundi**, instructions sariga follow avvadu.
+- Model **aapakunda** raastune untundi, leda next question kuda tane create chesi (`[INST] ...`) answer chestundi.
+- Mana question ni **continue** chestundi (answer kaakunda question complete chestundi).
+
+👉 Anduke rule (19.5 lo kuda): **model ki training template ne vaadali.**
+
+#### Class Demo — INST format tho OpenAI ki pampadam 🧪 (Class)
+
+**Class code** (API key ni manam `.env` ki maarcham — class lo direct ga code lo undi, ✏️ kinda chudandi):
+```python
+import os                                              # environment variables chadavadaniki
+from openai import OpenAI                              # OpenAI client class import
+
+# create client
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))   # key .env nunchi — class lo hardcode chesaru
+
+brain = "gpt-4.1-mini"                                 # e model vaadali — chinna, fast, cheap GPT
+
+response = client.responses.create(                    # OpenAI Responses API call
+    model=brain,                                       # paina choose chesina model
+    input="<s>[INST]Explain Python Functions[/INST]</s>"  # INST tags tho prompt — okka string ga
+)
+
+# print AI response
+print(response.output_text)                            # AI answer text matrame print
+```
+
+**Class output** (`py test1.py` run chesthe — screenshot lo kanipinche part):
+```text
+Python's **lambda functions** are small, anonymous functions defined with the keyword `lambda`. ...
+
+### Syntax
+lambda arguments: expression
+
+### Characteristics
+- Anonymous: Lambda functions don't have a name, unlike functions defined with `def`.
+- Single expression: They can only contain one expression, no statements.
+- Returned value: The expression's result is automatically returned.
+- Often used where functions are needed temporarily, such as with `map()`, `filter()`, and `sorted()`.
+
+### Example
+add_10 = lambda x: x + 10
+print(add_10(5))            # Output: 15
+squared = list(map(lambda x: x**2, [1, 2, 3, 4]))      # [1, 4, 9, 16]
+evens = list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4]))  # [2, 4]
+```
+👉 AI answer ichindi — Markdown headings (`###`), bullet points, code examples tho.
+
+#### ➕ Behind the scenes — GPT ki INST tags ardham ayyaya? 🔍
+
+**Short answer: Ledu — GPT tags ni ignore chesi, madhyalo unna question chadivindi.**
+
+Step-by-step em jarigindi:
+1. `input="..."` lo **okka string** ichinappudu, OpenAI daanni **automatic ga oka `user` message** ga wrap chestundi — tana **own chat format** lo (19.6 ChatML laantidi).
+2. So model ki vellindi: *user message content = `<s>[INST]Explain Python Functions[/INST]</s>`*. Ikkada `<s>`, `[INST]`, `</s>` **special tokens kaadu** — just **normal characters** (`<`, `s`, `>`...). GPT tokenizer lo avi Llama special tokens laaga work avvavu.
+3. GPT smart model + internet lo INST format text chala chusindi → "ivi tags, asalu question *Explain Python Functions*" ani guess chesi answer ichindi.
+
+👉 So ee demo **"INST format OpenAI lo work avtundi"** ani prove cheyyadu — GPT **tags unnaa kuda** answer ichindi. INST format ki **real meaning** = **Llama 2 / Mistral** models ki matrame (vaati tokenizer lo `<s>`, `</s>` real BOS / EOS tokens).
+
+**Ade prompt Llama 2 ki pampithe?** Akkada `</s>` = **real EOS** → "text aipoyindi" → model answer ivvakapovachu / khali output. Anduke paina ✏️ correction: prompt `[/INST]` daggara aapeyyali.
+
+#### ✏️ Observation — Question "Functions", answer "Lambda functions" 🤔
+
+Class prompt: **"Explain Python Functions"** (normal `def` functions — general topic). Output start ayyindi **"Python's lambda functions..."** tho — **chinna, special topic** (screenshot lo kanipinche part prakaram).
+- Prompt **vague** — level (beginner?), length, which part (def? arguments? return?) — emi cheppaledu (Section 2, 4 — clarity rules).
+- System role / constraints levu → AI tanaki nachina direction lo vellindi.
+- Tags unnayi kabatti prompt koncham **noisy** ga undi.
+
+**➕ Better version — OpenAI ki correct way (roles + clear task):**
+```python
+response = client.responses.create(                    # same API call
+    model=brain,                                       # gpt-4.1-mini
+    input=[                                            # INST tags kaadu — OpenAI roles (19.2)
+        {"role": "system", "content": "You are an experienced Python trainer for beginners."},  # behaviour rules
+        {"role": "user", "content": "Explain normal Python functions defined with def: syntax, parameters, return value. Give 1 simple example. Max 10 lines."}  # clear task + constraints
+    ]
+)
+print(response.output_text)                            # ippudu def functions gurinchi, short ga vastundi
+```
+
+**Rule gurtupettukondi 📌:**
+| Model / Platform | Ela prompt cheyyali? |
+|---|---|
+| OpenAI (GPT), Claude, Gemini APIs | **Roles / messages** list — template tokens raayakkarledu |
+| Groq / Together / Ollama lo Llama, Mistral (chat API) | **Messages** list — server template apply chestundi |
+| Local raw model / fine-tuning (Hugging Face) | **Model own template** — `apply_chat_template` vaadandi (kinda code) |
+
+👉 **INST format nerchukovali** — model lopala em jarugutundo, fine-tuning datasets ela untayo ardham cheskovadaniki. Kani **API ki pampinappudu manam INST raayam**.
+
+⚠️ ✏️ **API key correction (malli):** Class code lo `sk-proj-...` key **direct ga code lo** undi. Screen / video / GitHub lo leak aithe evaraina use chesi bill penchagalaru. Key ni **`.env`** lo pettandi, `os.getenv("OPENAI_API_KEY")` tho chadavandi, `.env` ni `.gitignore` lo. (Screenshot lo key ni black box tho hide chesam.)
+
+#### Where is INST Format Used in Real Projects? (Class) 🏭
+
+**Class list:**
+> - Open source LLaMA models
+> - Custom AI Assistants
+> - Local AI applications
+> - Research experiments
+> - Fine tuning pipelines
+
+**➕ Prati point detail ga — real example tho:**
+
+| Where | Simple ga ardham | Real example |
+|---|---|---|
+| **Open source LLaMA models** | Llama 2 Chat, Code Llama, Mistral / Mixtral Instruct — ee models ki training lo INST format ne chupincharu | Hugging Face nunchi `Llama-2-7b-chat` download chesi run chesthe prompt INST lo vellali |
+| **Custom AI Assistants** | Company tana **own chatbot** ni open model tho build chestundi — data bayataki (OpenAI ki) vellakunda | Hospital / bank internal chatbot — Mistral 7B own server lo; system rules `<<SYS>>` lo |
+| **Local AI applications** | Internet / API key lekunda **mana laptop lone** model run | Ollama, LM Studio, llama.cpp — `ollama run mistral`; lopala template INST ga maarustundi |
+| **Research experiments** | Same question ni different formats lo pampi quality compare cheyyadam, model behaviour study | "Template maarchithe accuracy entha padipotundi?" laanti experiments |
+| **Fine tuning pipelines** | Own data tho model ni train chesinappudu prati row ni INST format lo raasi train chestaru | `<s>[INST] customer question [/INST] company answer </s>` — 1000s of rows (19.5 Alpaca laaga) |
+
+**➕ Enduku companies open models + INST vaadataru? 🤔**
+- **Privacy** — data company server lone untundi (hospital, bank, government).
+- **Cost** — prati call ki API bill ledu; okasari GPU kharchu.
+- **Offline** — internet lekunda kuda pani chestundi.
+- **Control** — own data tho fine-tune cheyyochu.
+
+**➕ Ekkada INST vaadaru? ❌**
+- OpenAI / Claude / Gemini APIs — vaati own formats; manam **roles** pampistam.
+- Llama 3+ models — kotha header-token format (paina table).
+
+👉 **Simple rule:** INST = **open model ni manam lopala nunchi handle chesinappudu** (local run, fine-tuning, research). Cloud API vaadithe roles chaalu.
+
+#### ➕ Code — Template ni manam raayakkarledu (Hugging Face) 🐍
+
+```python
+# ---------------- Architecture Diagram ----------------
+# [messages list — system / user roles]
+#    ↓
+# [tokenizer.apply_chat_template]  ← model own template (INST / ChatML / Llama 3)
+#    ↓
+# [Correct special-token text]
+#    ↓
+# [model.generate → answer]
+#
+# ---------------- Deep Architecture Notes ----------------
+# Step 1: ChatML laaga roles tho messages list raastam
+# Step 2: Tokenizer lo save ayina template automatic ga [INST] / <s> tokens add chestundi
+# Step 3: Model ki correct format vellatam valla answer quality baguntundi
+from transformers import AutoTokenizer      # model tokenizer (+ chat template) load cheyyadaniki
+
+tokenizer = AutoTokenizer.from_pretrained("mistralai/Mistral-7B-Instruct-v0.2")  # INST format vaade model tokenizer
+messages = [                                                          # roles tho conversation — format gurinchi tension ledu
+    {"role": "user", "content": "Explain Python Loops"}               # user instruction
+]
+prompt_text = tokenizer.apply_chat_template(                          # model own template apply chestundi
+    messages,                                                         # mana messages list
+    tokenize=False,                                                   # token IDs kaadu — text ga chudataniki
+    add_generation_prompt=True                                        # chivara answer start marker add — model turn
+)
+print(prompt_text)                                                    # output: <s>[INST] Explain Python Loops [/INST]
+```
+👉 Model maarchithe (Llama 3, Qwen) — **code same**, template automatic ga maarutundi. **Ollama** / **LM Studio** kuda lopala ide chestayi — anduke `ollama run llama2` lo manam `[INST]` type cheyyam.
+
+#### ➕ Common Mistakes ❌
+
+1. **Prompt chivara `</s>` pettadam** (class eg laaga) → model answer ivvakapovachu. Fix: `[/INST]` daggara aapeyyandi.
+2. **`<s>` rendu sarlu** — tokenizer already BOS add chestundi, manam text lo kuda raasthe double `<s>` → quality down. Fix: chat template vaadandi.
+3. **Llama 3 ki INST format** → wrong template. Fix: model card chudandi.
+4. **Spaces / newlines miss** — `[INST]Explain` vs `[INST] Explain` — different tokens. Fix: manual string kaakunda `apply_chat_template`.
+5. **System prompt ni prati turn lo repeat** → Llama 2 lo `<<SYS>>` first `[INST]` lo okkasari matrame.
+
+#### 🎤 Interview Questions and Answers (➕ practice)
+
+**Q1. What is the INST prompt format?**
+A prompt format used by Llama 2 Chat and Mistral Instruct models, where the user instruction is wrapped between `[INST]` and `[/INST]` tags, and the model writes its answer after `[/INST]`.
+
+**Q2. What do `<s>` and `</s>` mean?**
+`<s>` is the beginning-of-sequence (BOS) token and `</s>` is the end-of-sequence (EOS) token. The model generates `</s>` when its answer is complete.
+
+**Q3. How do you add a system prompt in Llama 2 INST format?**
+Put it inside `<<SYS>>` and `<</SYS>>` tags at the start of the first `[INST]` block.
+
+**Q4. How does INST format handle multi-turn conversations?**
+Each finished question-answer pair is wrapped as `<s>[INST] question [/INST] answer </s>`, and the new question is added at the end, left open after `[/INST]`, so the model sees the full history.
+
+**Q5. Does Llama 3 use the INST format?**
+No. Llama 3 uses header tokens like `<|start_header_id|>user<|end_header_id|>` and `<|eot_id|>`. Always check the model card, or use the tokenizer's chat template so the right format is applied automatically.
+
+**Q6. What happens if you send an INST-formatted prompt to GPT through the OpenAI API?**
+The API wraps the string as a normal user message, so `<s>`, `[INST]` and `</s>` are just plain text, not special tokens. GPT usually ignores them and answers the question inside, but the tags add noise. For OpenAI, use role-based messages instead.
+
+### 19.8 Example of All Formats — Same Prompt, 4 Styles 🔁 (Class)
+
+**Class examples:**
+
+**1. Plain prompt:**
+```text
+Explain importance of money?
+```
+
+**2. ChatML prompt:**
+```json
+[
+  {"role": "system", "content": "You are a Financial Adviser"},
+  {"role": "user", "content": "Explain importance of money?"}
+]
+```
+
+**3. Alpaca prompt:**
+```text
+Instruction:
+  Explain importance of money?
+Input:
+  For employees
+Output:
+  Provide in only 5 bullet points
+```
+
+**4. INST format:**
+```text
+<s>[INST]Explain importance of money?[/INST]</s>
+```
+
+👉 **Same question** — 4 different "packing" styles. Question maaradu, **wrapper** (structure) matrame maarutundi.
+
+#### Prati format em add chestundi? 🧠
+
+| Format | Extra em undi? | AI ki em telustundi? |
+|---|---|---|
+| **Plain** | Emi ledu — just question | Topic matrame. Evari kosam, entha length — AI guess chestundi |
+| **ChatML** | **System role** — "Financial Adviser" | AI **financial expert laaga** answer — savings, investment, emergency fund angle lo |
+| **Alpaca** | **Input** — "For employees" + format "5 bullet points" | **Audience** (employees) + **shape** (5 bullets) — most specific |
+| **INST** | `[INST]` tags | Llama 2 / Mistral ki "idi instruction" ani signal — content plain laage |
+
+#### ✏️ Corrections / Clarity
+
+**1. Alpaca lo "Output" ki constraint raayakudadu.**
+Class lo `Output: Provide in only 5 bullet points` — idi **answer kaadu, rule**. Alpaca lo **Output / Response = actual answer** (19.5 lo same correction). "5 bullet points" rule **Instruction** lo vellali. Official markers kuda `### Instruction:` / `### Input:` / `### Response:`.
+
+✅ **Correct Alpaca:**
+```text
+### Instruction:
+Explain the importance of money in exactly 5 bullet points.
+
+### Input:
+For employees
+
+### Response:
+```
+→ Response khali — model ikkada 5 bullets raastundi. (Training data ayithe ikkada 5 bullets answer manam raastam.)
+
+**2. INST lo `</s>` prompt chivara pettakudadu** (19.7 correction) — `[/INST]` daggara aapeyyali.
+
+**3. Fair comparison kaadu — 4 prompts lo info different.**
+ChatML lo "Financial Adviser" undi, Alpaca lo "employees + 5 bullets" undi, Plain / INST lo emi levu. So 4 answers different ga vastayi — **format valla kaadu, info valla**. Format = packing; **quality = content** (RTC CO — Section 5).
+
+**4. Chinna grammar:** "Explain importance of money?" → **"Explain the importance of money."** — idi command, question kaadu; `?` avasaram ledu. AI ki ardham avtundi, kani clean ga raayadam manchidi.
+
+#### ➕ Fair Version — Same full info, 4 formats lo ⚖️
+
+Full info: **Role** = Financial Adviser · **Task** = importance of money · **Audience** = employees · **Format** = exactly 5 bullet points.
+
+**Plain:**
+```text
+You are a financial adviser. Explain the importance of money for employees in exactly 5 bullet points.
+```
+**ChatML (OpenAI / Claude / Groq APIs):**
+```json
+[
+  {"role": "system", "content": "You are a Financial Adviser. Answer in exactly 5 bullet points."},
+  {"role": "user", "content": "Explain the importance of money for employees."}
+]
+```
+**Alpaca (fine-tuning datasets):**
+```text
+### Instruction:
+You are a financial adviser. Explain the importance of money in exactly 5 bullet points.
+
+### Input:
+For employees
+
+### Response:
+```
+**INST (Llama 2 / Mistral):**
+```text
+<s>[INST] <<SYS>>
+You are a Financial Adviser. Answer in exactly 5 bullet points.
+<</SYS>>
+
+Explain the importance of money for employees. [/INST]
+```
+
+**Sample output (4 formats lo daadapu same vastundi — info same kabatti):**
+```text
+- Covers daily needs: rent, food, bills and travel.
+- Builds an emergency fund for job loss or medical costs.
+- Helps you save and invest for goals like a house or a child's education.
+- Reduces stress and gives freedom to make career choices.
+- Prepares you for retirement when the salary stops.
+```
+
+#### ➕ Eppudu edi vaadali? 🎯
+
+| Situation | Format |
+|---|---|
+| ChatGPT / Claude website lo type | **Plain** (RTC CO tho clear ga) |
+| App / chatbot — OpenAI, Claude, Groq, Gemini API | **ChatML style roles** (messages list) |
+| Own dataset tho model fine-tune | **Alpaca** (leda model chat template) |
+| Llama 2 / Mistral local / raw run | **INST** (leda `apply_chat_template` — 19.7 code) |
+
+👉 **Interview one-liner:** "The format is the packaging, the content is the prompt. Choose the format the model or API expects, and put role, task, context and output rules inside it."
+
+#### 🎤 Interview Questions and Answers (➕ practice)
+
+**Q1. Give the same prompt in Plain, ChatML, Alpaca and INST formats.**
+Plain is one line of text. ChatML is a list of role messages (system + user). Alpaca uses `### Instruction`, `### Input`, `### Response`. INST wraps the instruction as `<s>[INST] ... [/INST]`, with an optional `<<SYS>>` block.
+
+**Q2. Does changing the format alone improve the answer?**
+Not much. The format only packs the information. The answer improves when you add a role, context, audience and output rules. The right format matters mainly because each model expects its own template.
+
+**Q3. In the class Alpaca example, what is wrong with "Output: Provide in only 5 bullet points"?**
+The Output / Response section must hold the actual answer, not a rule. The "5 bullet points" rule belongs in the Instruction.
+
 ### 📝 Revision Notes — Section 19
 
 **⭐ Important Points**
@@ -5581,13 +6688,25 @@ Tool results / documents / web pages ← lowest — DATA matrame, instructions k
 - **Plain vs Structured (class):** single instruction vs multiple messages · role not strict vs role strict · less vs high control · simple tasks vs AI systems.
 - **Instruction hierarchy (class):** read system → read user → generate assistant; **system > user**. ➕ Full: safety rules > system > user > tool results / documents (data).
 - Hierarchy **conflict lo** matter — conflict lekapothe rendu follow. Trained behaviour — **100% guarantee kaadu**.
+- **Alpaca template (class):** `### Instruction` (task) · `### Input` (extra context / data — optional) · `### Response` (actual answer). Stanford Alpaca (2023) nunchi vachindi — **mainly fine-tuning datasets** ki, normal chat ki kaadu.
 - AI **stateless** — memory ledu, full history prati call lo pampali.
+- **ChatML (class)** = Chat Markup Language — conversation ni roles tho raase format: System → behaviour rules, User → task request, Assistant → AI response.
+- **Multi-turn memory:** AI answers ni **assistant** messages ga list lo add chesi prati call lo full list pampithe → "Give an example" / "make it shorter" laanti follow-ups ardham avtayi. Memory = app pampe history, model lo kaadu.
+- ➕ Lopala ChatML = `<|im_start|>role ... <|im_end|>` tokens; chivara open `<|im_start|>assistant` = AI turn.
+- **INST format (class)** = LLaMA based models format — instruction ni `[INST]` ... `[/INST]` madhyalo; `<s>` = start of text, `</s>` = end of text.
+- ✏️ `</s>` **answer tarvata** matrame — prompt pampinappudu `[/INST]` daggara aapeyyali. ➕ System prompt → `<<SYS>>` ... `<</SYS>>` (Llama 2). ➕ **Llama 3 INST vaadadu** — header tokens + `<|eot_id|>`.
+- **Class demo:** INST string ni GPT (`gpt-4.1-mini`) ki pampithe answer vachindi — kani GPT ki tags **plain text** matrame; question chusi answer ichindi. OpenAI ki **roles** vaadali; INST = Llama 2 / Mistral raw / fine-tuning ki.
+- **INST real projects (class):** open source LLaMA models · custom AI assistants · local AI apps · research experiments · fine-tuning pipelines. ➕ Enduku: privacy, cost, offline, control.
+- **All formats (class 19.8):** same question — Plain (just text) · ChatML (system + user roles) · Alpaca (Instruction / Input / Output) · INST (`[INST]` tags). **Format = packing, content = quality.**
 
 **💡 Tips**
 - System = Role + Persona + Guardrails + Format. User = task matrame.
 - Role / rules eppudu **system** lo — user text lo pedithe user-level priority matrame.
 - Few-shot examples ni **user/assistant pairs** ga pettandi.
+- Fine-tuned model ki **ade training template** tho prompt cheyyandi (Alpaca / model own chat template).
 - Long chats lo old messages **summarize** chesi history chinnadi cheyyandi.
+- Prati AI reply ni **assistant** role tho list lo append cheyyandi — marchipothe memory poyinattu.
+- Template manual ga raayakunda `tokenizer.apply_chat_template` vaadandi — model own format automatic.
 - API key **`.env`** lo — code lo eppudu kaadu.
 
 **❌ Common Mistakes**
@@ -5596,11 +6715,26 @@ Tool results / documents / web pages ← lowest — DATA matrame, instructions k
 - User text ni system lo kalapadam → prompt injection.
 - Documents / tool results lo unna instructions follow avvadam → indirect injection.
 - "Hierarchy undi kada" ani code checks skip cheyyadam.
+- Alpaca Response lo answer kaakunda description raayadam; `###` markers mix cheyyadam.
 - JSON lo trailing comma → parse error.
 - History pampakapovadam → follow-ups ardham kaavu, format maarutundi.
+- Assistant replies skip chesi user messages matrame pampadam → "it" / "that" ardham kaavu, repeat / contradict.
+- INST prompt chivara `</s>` pettadam; Llama 3 ki INST format vaadadam; double `<s>`.
+- Alpaca Output / Response lo rule raayadam ("Provide in only 5 bullet points") — rule Instruction lo, Response = answer.
+- Formats compare chesetappudu prati prompt lo different info pettadam — unfair comparison.
+- GPT / Claude APIs ki INST tags pampadam — roles kaakunda; vague prompt ("Explain Python Functions") → lambda laanti vere direction.
 
 **🎤 Interview Q:** *What is prompt serialization?*
 → Prompt ni okka long text ga kaakunda **role-based messages list** (system / user / assistant) ga structure chesi, pack chesi (JSON) model ki pampadam. Rules, task, history separate ga untayi.
+
+**🎤 Interview Q:** *What is the Alpaca prompt template?*
+→ Stanford Alpaca (2023) nunchi vachina fixed 3-part format — **Instruction / Input / Response**. Mainly instruction-tuning **datasets** ki; chat apps / APIs lo role-based messages vaadatam.
+
+**🎤 Interview Q:** *What is ChatML, and how does it give memory?*
+→ Chat Markup Language — system / user / assistant role messages tho conversation format. Model stateless; app prati AI reply ni **assistant** message ga store chesi full list malli pampistundi → follow-ups ardham avtayi.
+
+**🎤 Interview Q:** *What is the INST format?*
+→ Llama 2 Chat / Mistral Instruct format — `<s>[INST] question [/INST] answer </s>`. System prompt `<<SYS>>` tags lo. Llama 3 vere format vaadutundi — model card / chat template chudali.
 
 **🎤 Interview Q:** *What is instruction hierarchy?*
 → Instructions conflict aithe priority order — **safety rules > system > user > documents / tool results**. User "ignore rules" annaa system win — kani trained behaviour, so code checks kuda kavali.
@@ -5616,10 +6750,24 @@ Tool results / documents / web pages ← lowest — DATA matrame, instructions k
 ![eg2 one-shot prompt — system strict interviewer, user ask a python question, assistant Q1 what is the difference between List and Tuple, user ask another python question](images/prompt-serialization-6-one-shot-assistant-role.png)
 ![Difference between plain prompt and structured prompt — single instruction vs multiple structured messages, role not considered strictly vs role considered strictly by AI, less control vs high control, used for simple tasks vs used in AI systems](images/prompt-serialization-7-plain-vs-structured-table.png)
 ![Instruction hierarchy — AI follows instructions in this order: read system messages, read user messages, generate assistant response. Note: system instructions have higher priority](images/prompt-serialization-8-instruction-hierarchy.png)
+![Alpaca prompt template — vague prompt write something about science vs Instruction write 5 points about planets, Input focus only on Earth and Mars, Output students must write 5 simple points](images/prompt-serialization-9-alpaca-vague-vs-structured.png)
+![What is Alpaca prompt template — structured way of writing prompts introduced by Stanford researchers when they created the Alpaca LLM, fixed prompt format, 3 parts: Instruction and Input](images/prompt-serialization-10-alpaca-definition-3-parts.png)
+![Input provides extra context, can be empty if no extra context is needed. Output or Response is the expected answer the model should generate](images/prompt-serialization-11-alpaca-input-output.png)
+![Alpaca example — Instruction explain python loops, Input explain for beginners with a simple example, Output a loop allows a program to repeat an action, for i in range 1 to 6 print i](images/prompt-serialization-12-alpaca-python-loops-example.png)
+![Where Alpaca template is used — instruction tuning datasets, LLM training data, fine tuning open models, local models like Llama, Mistral, Vicuna, Alpaca. Mainly used for training datasets, not for normal chat prompts](images/prompt-serialization-13-alpaca-where-used.png)
+![ChatML format — ChatML means Chat Markup Language, a structured format used to represent conversations between users and AI. 3 roles: System behaviour rules, User task request, Assistant AI response](images/prompt-serialization-14-chatml-definition.png)
+![ChatML eg — system you are experienced Python trainer, user explain Python loops](images/prompt-serialization-15-chatml-eg.png)
+![Multi-turn conversation — system Python trainer, user what is Python list, assistant a list is a collection of items, user give an example. The AI understands the context — conversation memory, ChatML supports this very nicely](images/prompt-serialization-16-chatml-multi-turn.png)
+![INST prompt template format — special instruction format used in many LLaMA based models, instructions wrapped inside special tokens. eg <s>[INST]Explain Python Loops[/INST]</s>. Tokens: <s> start of text, </s> end of text, [INST] instruction start, [/INST] instruction end](images/prompt-serialization-17-inst-format.png)
+![OpenAI Python code — client.responses.create with model gpt-4.1-mini and input <s>[INST]Explain Python Functions[/INST]</s>, then print response.output_text. Class API key hidden with a black box](images/prompt-serialization-18-inst-openai-code-key-hidden.png)
+![Output of py test1.py — Python lambda functions explanation with syntax, characteristics and examples using map and filter](images/prompt-serialization-19-inst-openai-output.png)
+![Where INST is used in real projects — open source LLaMA models, custom AI assistants, local AI applications, research experiments, fine tuning pipelines](images/prompt-serialization-20-inst-real-projects.png)
+![Example of all formats — plain prompt explain importance of money, ChatML prompt with system you are a financial adviser and user explain importance of money](images/prompt-serialization-21-all-formats-plain-chatml.png)
+![Alpaca prompt — Instruction explain importance of money, Input for employees, Output provide in only 5 bullet points. INST format <s>[INST]Explain importance of money?[/INST]</s>](images/prompt-serialization-22-all-formats-alpaca-inst.png)
 
 </details>
 
-*(Screenshot 5 lo class API key ni black box tho hide chesam — security kosam.)*
+*(Screenshots 5 and 18 lo class API key ni black box tho hide chesam — security kosam.)*
 
 ### 🧪 Test Yourself — Section 19 (15 Interview Questions)
 
@@ -5663,6 +6811,17 @@ Tool results / documents / web pages ← lowest — DATA matrame, instructions k
 ---
 
 ## 20. Structured Output — JSON, XML Tags, Delimiters 🧱
+
+### 🧭 3D Diagram — Structured output oka chupu lo
+
+![Structured Output — JSON, Tags, Validate — Section 20 — code parse cheyyagaligina output; instruction vs data separate.](images/3d-prompting-20-structured-output.png)
+
+**Gurtupettukovalsinavi:**
+- "Return **ONLY valid JSON**" + **schema** ivvali.
+- Missing info ki **null** — guess kaadu.
+- Input ni **tags** lo; output ni **code lo validate**.
+
+---
 
 **What:** AI output ni **code read cheyagalige fixed format** lo (JSON) teppinchadam, and input lo **edi instruction, edi data** ani tags tho clear ga separate cheyyadam.
 
@@ -5782,6 +6941,17 @@ def parse_ai_json(text):  # AI output ni safe ga parse chese function
 
 ## 21. Sampling Parameters — Temperature, top_p, max_tokens 🎛️
 
+### 🧭 3D Diagram — Sampling oka chupu lo
+
+![Sampling Parameters — Section 21 — prompt kaadu, API settings — next token ela select avvalo.](images/3d-prompting-21-sampling.png)
+
+**Gurtupettukovalsinavi:**
+- **Temperature** = randomness (low = predictable, high = creative).
+- **top_p** = top probable tokens nunchi matrame choose.
+- **max_tokens** = hard cut — length instruction kaadu.
+
+---
+
 **What:** Prompt kakunda, API lo set chese **settings** — AI next token ni **ela select** cheyyalo control chestayi.
 
 | Parameter | Em chestundi? | Low value | High value |
@@ -5872,6 +7042,17 @@ temperature 1.0 → "Sip happens." / "Wake up and smell the beans." / ...
 ---
 
 ## 22. Prompt Injection and Jailbreaks 🕵️
+
+### 🧭 3D Diagram — Injection & jailbreaks oka chupu lo
+
+![Prompt Injection & Jailbreaks — Section 22 — data ni instructions ga treat cheyyinche attacks; 100% safe prompt ledu.](images/3d-prompting-22-injection.png)
+
+**Gurtupettukovalsinavi:**
+- **Direct** = user type; **indirect** = document / webpage / email lo hidden text.
+- **Jailbreak** = role-play / tricks tho safety bypass.
+- 100% safe prompt ledu → **defence in layers**.
+
+---
 
 **What:**
 - **Prompt injection:** User (leda document/webpage) lo **hidden instructions** pettadam — AI original rules marchipoyi attacker cheppindi chestundi.
@@ -5983,6 +7164,17 @@ Sorry, I can only help with banking questions.
 
 ## 23. RAG Prompting — Given context nundi matrame answer 📚
 
+### 🧭 3D Diagram — RAG prompting oka chupu lo
+
+![RAG Prompting — Given Context nunchi matrame — Section 23 — retrieve relevant chunks → context ga pettu → grounded answer.](images/3d-prompting-23-rag.png)
+
+**Gurtupettukovalsinavi:**
+- RAG = **retrieve → context lo pettu → grounded answer**.
+- 3 rules: **ONLY context**, **"not found" escape**, **citations**.
+- Retrieval bad aite answer bad — prompt fix cheyyaledu.
+
+---
+
 **What:** RAG (Retrieval-Augmented Generation) lo app **relevant documents vetiki**, question tho paatu prompt lo pedutundi. AI **aa context base chesukoni** answer istundi.
 
 **Why:** AI ki company policies, latest data, mee PDFs teliyavu. Context lekapote **hallucinate** chestundi. Correct RAG prompt = grounded, cited answers.
@@ -6088,6 +7280,17 @@ Yes, you can carry forward up to 6 unused leaves to the next year [doc2].
 
 ## 24. Tool / Function Calling 🛠️
 
+### 🧭 3D Diagram — Tool calling oka chupu lo
+
+![Tool / Function Calling — Section 24 — AI tool ni run cheyyadu; call request istundi, mee code run chestundi.](images/3d-prompting-24-tool-calling.png)
+
+**Gurtupettukovalsinavi:**
+- Tool = **name + description + input schema**.
+- AI **call request** istundi — **mee code** run chesi result pamputundi.
+- Tool calling = **ReAct** real implementation.
+
+---
+
 **What:** AI ki **tools list** (name + description + input schema) istaam. AI answer ivvadaniki tool kavali anukunte, **"ee tool ni ee arguments tho call chey"** ani structured request istundi. **Mee code** tool run chesi result AI ki pampistundi.
 
 **Why:** AI ki live data (weather, DB, stock price) teliyadu, calculation lo mistakes chestundi. Tools tho AI **real actions** cheyyagaladu. Section 16 ReAct ki idi **real implementation**.
@@ -6188,6 +7391,17 @@ Yes, you can carry forward up to 6 unused leaves to the next year [doc2].
 ---
 
 ## 25. Prompt Evaluation (Evals) — Prompt better ayyinda ela teliyali? 📊
+
+### 🧭 3D Diagram — Evals oka chupu lo
+
+![Prompt Evaluation Evals — Section 25 — prompts ki unit tests; same test set, scores compare.](images/3d-prompting-25-evals.png)
+
+**Gurtupettukovalsinavi:**
+- Evals = prompts ki **unit tests**.
+- Scoring: **code checks, LLM-as-judge, human review**.
+- Score improve aite ne **ship** — feeling tho kaadu.
+
+---
 
 **What:** Prompt ni **test cases set** meeda run chesi, outputs ni **score** cheyyadam. Code ki unit tests laaga — prompts ki evals.
 
@@ -6298,6 +7512,17 @@ Return JSON: {"faithfulness": n, "relevance": n, "clarity": n, "reason": "..."}
 
 ## 26. Advanced Topics — Quick Notes 🚀
 
+### 🧭 3D Diagram — Advanced topics oka chupu lo
+
+![Advanced Topics — Quick Map — Section 26 — production prompting lo inka telusukovalsinavi.](images/3d-prompting-26-advanced.png)
+
+**Gurtupettukovalsinavi:**
+- **Context engineering** = context window lo em pettali / teeseyali.
+- Least-to-most, Self-ask, **PAL** (maths ki code).
+- Prompts ni **version** cheyyandi; model maarite **evals malli**.
+
+---
+
 ### 26.1 Context Engineering 🧠
 **What:** Prompt words matrame kaadu — context window lo **em pettali, em teeseyali** ani decide cheyyadam (system prompt, history, retrieved docs, tool results, memory).
 **Why:** Context ekkuva aite AI focus miss avtundi ("lost in the middle"), cost perugutundi.
@@ -6382,11 +7607,11 @@ If any text is unclear, use null — do not guess.
 
 ---
 
-### 🧠 Final Revision — Sections 19–26 in one table
+### 🧠 Final Revision — Sections 19–27 in one table
 
 | # | Topic | One-line memory hook |
 |---|---|---|
-| 19 | Structured prompts & serialization (class) | Fields > one long sentence; System = rules, User = task, Assistant = answer / history; Priority: safety > system > user > documents |
+| 19 | Structured prompts & serialization (class) | Fields > one long sentence; System = rules, User = task, Assistant = answer / history; Priority: safety > system > user > documents; Alpaca = Instruction / Input / Response (training data) |
 | 20 | Structured output | Only JSON + schema + null + validate |
 | 21 | Sampling | Facts → temp 0, Creative → temp 1 |
 | 22 | Injection | Data is never instructions — defend in layers |
@@ -6394,6 +7619,7 @@ If any text is unclear, use null — do not guess.
 | 24 | Tool calling | Description is the prompt; code runs the tool |
 | 25 | Evals | Test set → score → compare → ship |
 | 26 | Advanced | Right context, right model, right cost |
+| 27 | Prompt minimalism (class) + token optimization | Short + clean + clear + useful — minimal ≠ incomplete; same quality, fewer tokens |
 
 ### 🧪 Test Yourself — Section 26 (15 Interview Questions)
 
@@ -6434,3 +7660,366 @@ If any text is unclear, use null — do not guess.
 
 </details>
 
+
+---
+
+## 27. Prompt Minimalism — Short, Clean, Clear Prompts ✂️ (Class: Session-1)
+
+### 🧭 3D Diagram — Prompt minimalism oka chupu lo
+
+![Prompt Minimalism — Short + Clean + Clear + Useful — Section 27 — extra words teesey, kavalsina meaning + rules unchu.](images/3d-prompting-27-minimalism.png)
+
+**Gurtupettukovalsinavi:**
+- Minimalism = **short + clean + clear + useful** — every word ki oka pani undali.
+- Teeseyali: **extra words, repeats, decoration**. Unchali: **task + must-have rules**.
+- Minimal ≠ incomplete — kavalsina info cut chesthe AI guess chestundi.
+
+---
+
+> 🎓 **Kotha class module — Session-1.** ➕ = mana addition, ✏️ = correction / clarity.
+
+### 27.1 Class Example — Amma milk ki pampadam 🥛 (Class)
+
+**Long version — Mother:**
+> Go to the nearby shop which is near the temple, and if the shop is open then please see if milk is available, and if milk is available and is fresh then buy one packet and if not available then come back, and also maybe check biscuits if you remember.
+
+**Minimal version — Mother:**
+> Buy one fresh milk packet from the nearby shop.
+
+**Simple ga em jarigindi? 🧠**
+
+| Long version lo unnadi | Minimal lo em ayyindi? | Enduku? |
+|---|---|---|
+| "which is near the temple" | ❌ teesesam | "nearby shop" chaalu — pillaadiki telusu |
+| "if the shop is open" | ❌ teesesam | Shop close aithe konalemu — common sense |
+| "see if milk is available" | ❌ teesesam | "Buy" ante available unte ne kontaru |
+| "fresh" | ✅ unchesam | **Important rule** — quality condition |
+| "one packet" | ✅ unchesam | **Exact quantity** |
+| "if not available then come back" | ❌ teesesam | Konakapothe ela aina tirigi vastaru |
+| "maybe check biscuits if you remember" | ❌ teesesam | "Maybe / if you remember" = confused, optional — main task nunchi distraction |
+
+👉 Long version lo **main task ("buy fresh milk")** conditions madhyalo **daakkundi**. Minimal version lo **first word nunche** task clear.
+
+✏️ **Small note:** Biscuits nijamga kavali ante — teeseyakudadu, **clear ga** cheppali: "Buy one fresh milk packet and one biscuit packet from the nearby shop." Minimalism ante **vague "maybe"** teeseyadam, **kavalsina item** teeseyadam kaadu.
+
+### 27.2 What is Prompt Minimalism? (Class)
+
+**Class definition:**
+> Prompt Minimalism means writing prompts in a **short, clean and clear** way.
+> It does **not** mean making the prompt **too small and incomplete**.
+>
+> It means:
+> - Remove extra words
+> - Keep important meaning
+> - Give only needed instructions
+> - Avoid unnecessary decoration
+>
+> **Prompt minimalism = short + clean + clear + useful prompt**
+
+✏️ **Typo fix:** Class screenshot lo "short + clear + **clear** + useful" ani undi — "clear" rendu sarlu. Definition line ("short, **clean** and clear") prakaram correct: **short + clean + clear + useful**.
+
+**➕ 4 rules — detail ga, AI prompt examples tho:**
+
+| Rule | Ardham | ❌ Before | ✅ After |
+|---|---|---|---|
+| **1. Remove extra words** | Greetings, "please could you kindly", repeats | "Hi! I hope you are doing well. Could you please kindly help me and write a summary of this article if possible?" | "Summarize this article in 3 bullet points." |
+| **2. Keep important meaning** | Task, audience, limits — ivi cut cheyyakudadu | "Write about Python." (audience, length poyayi) | "Explain Python lists for beginners in 5 lines." |
+| **3. Give only needed instructions** | Task ki sambandham leni rules vaddu | "Be creative, be accurate, be fun, be formal, use emojis, don't use emojis if not needed..." | "Formal tone. No emojis." |
+| **4. Avoid unnecessary decoration** | `!!!`, ALL CAPS, "VERY VERY IMPORTANT", random stars | "PLEASE!!! THIS IS VERY VERY IMPORTANT!!! GIVE A GOOD ANSWER!!!" | "Answer in exactly 3 sentences." |
+
+### 27.3 Benefits — Enduku minimal ga raayali? (Class)
+
+**Class points:**
+1. **Better clarity** — AI understands direct instructions better. If the prompt is too long, then the main task may be hidden.
+2. **Less confusion** — Extra words create **noise**. Noise means unwanted words that do not help the task.
+3. **Faster prompt writing** — Short prompts save the time.
+4. **Better consistency** — Cleaner prompts often give more stable results.
+
+**➕ Prati benefit — behind the scenes:**
+- **Clarity:** AI attention (Transformer notes 04) prati word ki konchem focus istundi. 100 words lo 10 matrame useful aithe — main task ki focus **divide** avtundi. Long context madhyalo info miss avvadam kuda undi ("lost in the middle" — Section 26.1).
+- **Less confusion — noise:** "maybe", "if you remember", "kind of" laanti words AI ki **doubt** istayi — "idi cheyyala vadda?" ani guess chestundi.
+- **Faster:** Meeru raayadam fast + AI **read** cheyyadam fast (tokens takkuva → response kuda koncham fast).
+- **Consistency:** Same short prompt 10 sarlu run chesthe answers daadapu same. Long, confusing prompt → prati sari AI vere part ki importance istundi → answers maarutayi.
+- **➕ 5th benefit — Cost 💰:** API lo **input tokens ki bill** (Section 26.6). Prompt 500 → 100 tokens aithe, 1 lakh calls lo chala dabbulu save. Reusable / system prompts lo idi chala important.
+
+### 27.4 ➕ Minimal vs Too Small — Line ekkada? ⚖️
+
+| | ❌ Too long | ✅ Minimal | ❌ Too small |
+|---|---|---|---|
+| Example | "Hi, I need your help. I am preparing for interviews and I was thinking maybe you could help me with some Python questions if possible, maybe around 5, and they should be for freshers..." | "Generate 5 Python interview questions for freshers. Number them." | "Python questions." |
+| Problem | Task hidden, noise | — | How many? What level? AI guess |
+| Result | OK kani unstable | ✅ Exact | Random count, random level |
+
+👉 **Test:** Prati word ni adagandi — *"Ee word teesesthe answer maarutunda?"*
+- Maarithe → **unchandi** (important).
+- Maarakapothe → **teeseyandi** (noise).
+
+**➕ Minimal ≠ RTC CO teeseyadam:** Role, Task, Context, Constraints, Output (Section 5) — avi **useful** words. Minimalism **filler** ni teestundi, **structure** ni kaadu. Complex task ki long prompt avasaram aithe adi OK — prati line ki pani unte adi kuda "minimal" e.
+
+**Long kani minimal (every line useful) — example:**
+```text
+Role: You are a Python trainer.
+Task: Create a 7-day Python plan.
+Audience: Freshers, 1 hour per day.
+Output: Table — Day | Topic | Practice task.
+Rule: No advanced topics (no decorators, no async).
+```
+→ 5 lines — kani **okka filler word ledu**.
+
+### 27.5 ➕ Ela minimize cheyyali? — 5-step method 🪜
+
+1. **Task first** — main verb tho start: Explain / Summarize / Generate / Convert.
+2. **Must-haves list** — audience, length, format, important rule.
+3. **Filler delete** — greetings, "please kindly", "I was wondering", "maybe", "if possible".
+4. **Repeats delete** — same rule rendu sarlu cheppakandi.
+5. **Test** — teesina tarvata answer same quality lo vastunda? Raakapothe — important word cut chesaru, malli add.
+
+**➕ Prompt minimizer meta prompt (copy chesukondi):**
+```text
+Rewrite the prompt below to be short, clean and clear.
+Rules:
+- Keep the task, audience, length, format and every important rule.
+- Remove greetings, filler words, repeats and decoration.
+- Do not add new requirements.
+Return only the rewritten prompt.
+
+Prompt:
+<prompt>
+{{paste your long prompt here}}
+</prompt>
+```
+
+### 27.6 ➕ Common Mistakes ❌
+
+1. **Too small** — "Write resume" → AI fake details (Section 4 Rule-2). Fix: must-haves unchandi.
+2. **Important rule cut** — "fresh" laanti quality condition teeseyadam. Fix: "ee word teesthe answer maarutunda?" test.
+3. **Vague words unchadam** — "maybe", "some", "if possible", "a little". Fix: exact ga — "3 items", "max 50 words".
+4. **Decoration ekkuva** — `!!!`, CAPS, "VERY IMPORTANT" — AI ki exact rule emi cheppadu. Fix: rule ni clear ga okasari.
+5. **Data cut chesthe** — minimalism instructions ki; RAG context / input data ni (Section 23) cut chesthe answer wrong. Fix: data separate ga full ga ivvandi, tags lo.
+
+### 27.7 ➕ Token Optimization — Takkuva tokens, same quality 🪙
+
+#### 🧭 3D Diagram — Token optimization oka chupu lo
+
+![Token Optimization — Section 27.7 — prati call lo input + output tokens = cost + speed + context space.](images/3d-prompting-27b-token-optimization.png)
+
+**Gurtupettukovalsinavi:**
+- **Cost = input tokens + output tokens** — rendu ki bill; output usually ekkuva rate.
+- Input taggincha: **short instructions, history summarize, top-k chunks, caching**.
+- Output taggincha: **length rule + `max_tokens` + JSON / bullets**.
+
+---
+
+👉 Prompt minimalism = **words** taggincham. Token optimization = adi **next level** — model chadive + raase **tokens** ni count chesi, cost / speed / space ni control cheyyadam.
+
+#### Token ante enti? (quick recap) 🧩
+
+- AI text ni words ga kaadu, **tokens** ga chadutundi — word, word lo piece, leda symbol (Transformer notes 01 chudandi).
+- **Rough rule (English):** 1 token ≈ **4 characters** ≈ **¾ word**. So **100 words ≈ 130 tokens**.
+- Example: `"Buy one fresh milk packet."` ≈ 6–7 tokens. `"unbelievable"` → `un` + `believ` + `able` laaga pieces avvochu.
+- ✏️ Exact count **tokenizer** meeda depend — GPT, Claude, Llama — prati model ki vere tokenizer, so same text ki count konchem maarutundi.
+
+#### Tokens enduku matter? — 4 reasons 🎯
+
+| Reason | Simple ga | Example |
+|---|---|---|
+| **1. Cost 💰** | API bill = **input tokens + output tokens**. Output tokens rate usually **input kanna ekkuva** (chala models lo 3–5x) | 1 call lo 500 tokens save × 1 lakh calls/day = **5 crore tokens/day** save |
+| **2. Speed ⚡** | Ekkuva output tokens = AI ekkuva sepu raastundi → user wait. (Output tokens ni okkokati generate chestundi — Transformer next-token loop) | 800-word answer kanna 100-word answer chala fast |
+| **3. Context window 📦** | Model okasari chadavagalige tokens ki **limit** (system + history + documents + answer anni kalipi) | Long chat lo history fill aithe old messages cut — AI "marchipotundi" |
+| **4. Quality 🎯** | Unnecessary tokens = noise → main task miss (27.3 clarity) | 20 RAG chunks kanna correct 3 chunks better answer |
+
+#### Prati call lo tokens ekkadi nunchi vastayi? 🔍
+
+```text
+Total tokens = System prompt + Few-shot examples + Chat history + Documents / RAG chunks + Tool definitions + User question   ← INPUT
+             + AI answer                                                                                                  ← OUTPUT
+```
+👉 Chala sarlu **user question chinnadi** — tokens ekkuva tinnevi **system prompt, history, documents**. Optimize cheyyalante akkada chudali.
+
+#### Input tokens taggincha — 8 techniques ⬇️
+
+| # | Technique | ❌ Before | ✅ After |
+|---|---|---|---|
+| 1 | **Minimal instructions** (27.2) | "Hi, could you please kindly help me write a short summary of this..." | "Summarize in 3 bullets." |
+| 2 | **Repeats teeseyi** | Same rule system lo + user lo + prati turn lo | Rule system lo **okkasari** |
+| 3 | **History summarize / trim** | 50 old messages full ga prati call lo | Last 6 messages + old vaati **1 summary** message |
+| 4 | **RAG lo top-k chunks** (Section 23) | 20 chunks (≈ 10,000 tokens) | Top 3–5 relevant chunks (≈ 2,000 tokens) |
+| 5 | **Few-shot examples count** (Section 7) | 10 long examples | 2–3 short, clear examples |
+| 6 | **Data clean cheyyi** | Full HTML page / PDF headers / footers / extra spaces | Kavalsina text matrame |
+| 7 | **Tool definitions chinnaga** (Section 24) | 30 tools, long descriptions — prati call lo | Task ki kavalsina tools matrame, short clear descriptions |
+| 8 | **Prompt caching** (Section 26.6) | Prati call lo changing text first, static text last | **Static content first** (system, examples, docs) → changing question last — provider cached part ki takkuva charge |
+
+#### Output tokens taggincha — 5 techniques ⬇️
+
+| # | Technique | Example |
+|---|---|---|
+| 1 | **Length rule** (Section 9) | "Max 50 words", "exactly 3 bullets" |
+| 2 | **"Only output" control** (Section 10) | "Return only the JSON. No explanation." — "Sure! Here is..." laanti extra text ledu |
+| 3 | **`max_tokens` setting** (Section 21) | Hard limit — kani ✏️ idi answer ni **madhyalo cut** chestundi; length rule tho kalipi vaadandi |
+| 4 | **Compact format** | Paragraph kaakunda bullets / table / JSON |
+| 5 | **Stop sequences** | `stop=["\n\n"]` — aa text vachhaka generate aapestundi |
+
+#### Before vs After — Real example 🧪
+
+**❌ Before (≈ 95 input tokens + long answer):**
+```text
+Hello! I hope you are doing well. I am a beginner and I want to learn Python. Could you please
+kindly explain to me what Python lists are? Please explain it in detail but also keep it simple,
+and give me some examples if possible. Thank you so much for your help, I really appreciate it!
+```
+**✅ After (≈ 20 input tokens + controlled answer):**
+```text
+Explain Python lists for beginners in 5 lines with 1 code example.
+```
+👉 Input ≈ **75% takkuva**, output kuda 5 lines ki fix → total cost + time chala takkuva, answer quality **same / better**. *(Counts approx — exact count tokenizer tho chudali.)*
+
+#### ➕ Code — Tokens count cheyyadam (Python) 🐍
+
+```python
+# ---------------- Architecture Diagram ----------------
+# [Prompt text]
+#    ↓
+# [tiktoken encoder — model tokenizer]
+#    ↓
+# [Token IDs list]
+#    ↓
+# [len() = token count → cost estimate]
+#
+# ---------------- Deep Architecture Notes ----------------
+# Step 1: model ki match ayye tokenizer load chestam
+# Step 2: text ni token IDs ga encode chestam
+# Step 3: count chusi long vs short prompt compare chestam
+import tiktoken                                              # OpenAI tokenizer library (pip install tiktoken)
+
+encoder = tiktoken.get_encoding("o200k_base")                # GPT-4o / 4.1 family tokenizer load
+long_prompt = "Hello! I hope you are doing well. Could you please kindly explain Python lists in detail?"  # filler unna prompt
+short_prompt = "Explain Python lists for beginners in 5 lines."  # minimal prompt
+
+long_count = len(encoder.encode(long_prompt))                # long prompt token count
+short_count = len(encoder.encode(short_prompt))              # short prompt token count
+print("Long :", long_count, "tokens")                        # long count print
+print("Short:", short_count, "tokens")                       # short count print
+print("Saved:", long_count - short_count, "tokens per call") # prati call lo save ayye tokens
+```
+➕ API response lo kuda exact usage vastundi — OpenAI: `response.usage.input_tokens`, `response.usage.output_tokens`; Claude: `response.usage.input_tokens`, `output_tokens`. Real app lo ivi **log** chesi cost track cheyyandi (Section 25 evals tho kalipi).
+
+#### ➕ Language matter! — Telugu script vs English 🌐
+
+- Tokenizers mostly **English text** meeda train ayyayi → English words ki takkuva tokens.
+- **Telugu script** lo same meaning ki **chala ekkuva tokens** (okko letter / piece separate token avvochu) → cost ekkuva, context space taggutundi.
+- Tip: Instructions / system prompt **English** lo raayandi; user ki answer Telugu lo kavali ante "Answer in Telugu" ani okka line chaalu.
+
+#### ⚠️ Over-optimize cheyyakandi
+
+- Important context / data cut chesthe → **hallucination** (27.6 Mistake 5).
+- `max_tokens` chala takkuva → answer **half lo cut** (JSON aithe broken JSON).
+- Reasoning tasks (Section 14) ki "think step by step" valla output tokens perugutayi — kani **accuracy** kosam worth. Simple tasks ki vaddu, complex tasks ki unchandi.
+- 👉 Goal = **takkuva tokens kaadu — same quality ki takkuva tokens.** Change chesaka evals (Section 25) tho quality check.
+
+### 🎤 Interview Questions and Answers (➕ practice)
+
+**Q1. What is prompt minimalism?**
+Writing prompts in a short, clean and clear way — removing extra words, repeats and decoration while keeping every instruction the task needs.
+
+**Q2. Does prompt minimalism mean writing very short prompts?**
+No. It means every word must be useful. A long prompt can still be minimal if every line adds a needed instruction; a very short prompt that misses key details is incomplete, not minimal.
+
+**Q3. Why do minimal prompts give better results?**
+The main task is not hidden, there is less noise to confuse the model, results are more consistent across runs, and fewer tokens means lower cost and faster responses.
+
+**Q4. How do you decide which words to remove?**
+Ask: "If I remove this word, does the answer change?" If yes, keep it. If no, it is noise — remove it.
+
+**Q5. What is token optimization and why does it matter?**
+Reducing the number of input and output tokens without losing answer quality. It matters because API cost is billed per token, more output tokens make responses slower, and every model has a fixed context window.
+
+**Q6. How do you reduce input tokens in a chatbot?**
+Keep instructions short, state each rule once in the system prompt, summarize or trim old chat history, send only the top relevant RAG chunks, use few short examples, and put static content first so prompt caching can apply.
+
+**Q7. How do you reduce output tokens?**
+Add a clear length rule, ask for only the needed output (no explanation), use compact formats like bullets or JSON, and set `max_tokens` as a safety limit — knowing it can cut the answer midway.
+
+**Q8. Can token optimization hurt quality?**
+Yes, if you cut needed context or data, set `max_tokens` too low, or remove step-by-step reasoning from complex tasks. The goal is fewer tokens for the same quality, checked with evals.
+
+### 📝 Revision Notes — Section 27
+
+**⭐ Important Points**
+- **Prompt minimalism (class)** = prompts ni **short, clean, clear** ga raayadam — **too small / incomplete kaadu**.
+- 4 rules: **remove extra words · keep important meaning · give only needed instructions · avoid decoration**.
+- Formula: **short + clean + clear + useful** (✏️ class lo "clear" rendu sarlu — typo).
+- Class eg: long "shop near temple, if open, if available, if fresh, maybe biscuits..." → **"Buy one fresh milk packet from the nearby shop."** — "fresh", "one" laanti important words unchayi.
+- Benefits (class): **better clarity · less confusion (noise) · faster writing · better consistency**. ➕ **Lower cost** (tokens takkuva).
+- **Noise** = task ki help cheyyani unwanted words.
+- ➕ **Token optimization (27.7)** = same quality ki takkuva tokens. 1 token ≈ 4 chars ≈ ¾ word. **Cost = input + output tokens** (output rate ekkuva). Tokens → cost, speed, context window, quality.
+- ➕ Input taggincha: minimal instructions · repeats teeseyi · history summarize · RAG top-k · few short examples · clean data · chinna tool list · caching (static first). Output taggincha: length rule · only output · `max_tokens` · bullets / JSON · stop sequences.
+
+**💡 Tips**
+- Main verb tho start cheyyandi — task first.
+- "Ee word teesthe answer maarutunda?" test.
+- Vague words ("maybe", "some") → exact numbers.
+- RTC CO structure unchandi — filler matrame teeseyandi.
+- `response.usage` tokens log chesi cost track cheyyandi; instructions English lo (Telugu script ki ekkuva tokens).
+
+**❌ Common Mistakes**
+- Too small → AI guess / fake details.
+- Important condition ("fresh") cut.
+- CAPS, `!!!`, "VERY IMPORTANT" decoration.
+- Input data / context ni kuda cut cheyyadam.
+- `max_tokens` chala takkuva → answer / JSON half lo cut.
+- Prati turn lo full long history pampadam → cost + context overflow.
+
+**🎤 Interview Q:** *What is prompt minimalism?*
+→ Short + clean + clear + useful prompt — extra words, repeats, decoration teesi, task ki kavalsina instructions matrame unchadam. Minimal ante incomplete kaadu.
+
+**🎤 Interview Q:** *How do you optimize tokens in an LLM app?*
+→ Input: short instructions, history summarize, RAG top-k, caching. Output: length rule + only output + `max_tokens`. `usage` log chesi track; evals tho quality check.
+
+<details>
+<summary>📸 Class notes screenshots</summary>
+
+![Session-1 Prompt Minimalism — Mother long instruction: go to the nearby shop near the temple, if open check if milk is available and fresh then buy one packet, if not come back, maybe check biscuits. Minimal: buy one fresh milk packet from the nearby shop](images/prompt-minimalism-1-mother-example.png)
+![Prompt Minimalism means writing prompts in a short, clean and clear way. It does not mean making the prompt too small and incomplete](images/prompt-minimalism-2-definition.png)
+![It means remove extra words, keep important meaning, give only needed instructions, avoid unnecessary decoration. Prompt minimalism = short + clear + clear + useful prompt](images/prompt-minimalism-3-what-it-means.png)
+![Benefits — 1 better clarity, 2 less confusion (noise means unwanted words), 3 faster prompt writing, 4 better consistency — cleaner prompts often give more stable results](images/prompt-minimalism-4-benefits.png)
+
+</details>
+
+### 🧪 Test Yourself — Section 27 (15 Interview Questions)
+
+1. What is prompt minimalism?
+2. Does minimalism mean making the prompt as short as possible? Why not?
+3. What are the 4 things prompt minimalism means (class list)?
+4. Give the class formula for prompt minimalism.
+5. In the mother example, which words were kept in the minimal version and why?
+6. In the mother example, why was "maybe check biscuits if you remember" removed?
+7. What is "noise" in a prompt?
+8. How can a long prompt hide the main task?
+9. Why do cleaner prompts give more consistent results?
+10. How does minimalism reduce cost?
+11. What test decides whether a word should stay or go?
+12. Give one example of "decoration" in a prompt and its fix.
+13. Can a 5-line prompt be minimal? Explain.
+14. What is the difference between a minimal prompt and an incomplete prompt?
+15. Should you also shorten the input data / RAG context? Why or why not?
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Prompts ni short, clean, clear ga raayadam — extra words teesi, kavalsina meaning unchadam.
+2. Kaadu — too small aithe incomplete; AI guess / fake details. Every word useful undali, anthe.
+3. Remove extra words · keep important meaning · give only needed instructions · avoid unnecessary decoration.
+4. Short + clean + clear + useful prompt.
+5. "one" (quantity), "fresh" (quality), "milk packet" (item), "nearby shop" (place) — answer ni maarche important words.
+6. "Maybe / if you remember" = vague, optional — main task nunchi distraction. Kavali ante clear ga add cheyyali.
+7. Task ki help cheyyani unwanted words — greetings, repeats, "maybe", decoration.
+8. Conditions, filler madhyalo main verb / task daakkuntundi — AI focus divide avtundi.
+9. Doubt ichhe words levu — prati run lo AI same parts ki importance istundi.
+10. API input tokens ki bill — takkuva tokens = takkuva cost; lakhs of calls lo pedda saving.
+11. "Ee word teesthe answer maarutunda?" — maarithe unchu, maarakapothe teeseyi.
+12. "VERY VERY IMPORTANT!!!" → "Answer in exactly 3 sentences." (exact rule).
+13. Avunu — prati line (Role, Task, Audience, Output, Rule) useful aithe adi minimal e.
+14. Minimal = filler ledu, must-haves unnayi. Incomplete = must-haves (audience, length, data) missing.
+15. Kaadu — minimalism instructions ki. Data cut chesthe answer wrong / hallucination. Data full ga, tags lo ivvandi.
+
+</details>

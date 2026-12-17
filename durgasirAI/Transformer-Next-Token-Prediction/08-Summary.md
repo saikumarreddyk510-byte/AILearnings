@@ -1,5 +1,16 @@
 ## 8. Summary
 
+### 🧭 3D Diagram — Transformer summary oka chupu lo
+
+![Transformer Summary — Oka Chupu lo — Section 8 — motham Transformer notes 7 steps lo.](../images/3d-transformer-08-summary.png)
+
+**Gurtupettukovalsinavi:**
+- Text → tokens → numbers; **self-attention** → context; **softmax** → probabilities.
+- **Loop** = autoregressive; **`<END>`** vaste stop.
+- Memory ledu, facts lookup ledu → **hallucination** possible.
+
+---
+
 Oke line lo: **Transformer ante — ippati varaku unna tokens chusi, next token
 enti ani probability tho guess chese machine.** Antey, inkem ledu.
 

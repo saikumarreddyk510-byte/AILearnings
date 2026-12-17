@@ -1,5 +1,16 @@
 ## 5. Working Flow — complete run, start to end
 
+### 🧭 3D Diagram — Working flow oka chupu lo
+
+![Working Flow — Type chesina nunchi Screen varaku — Section 5 — oka complete run start to end; prathi loop lo vachedi okka token matrame.](../images/3d-transformer-05-working-flow.png)
+
+**Gurtupettukovalsinavi:**
+- Full trace: **type → tokenize → embed → position → blocks → scores → softmax → select → print → append → repeat**.
+- Prathi loop lo **okka token** — full word kaadu.
+- Stop: **`<END>`** leda **max token limit**.
+
+---
+
 User "Hi" ani type chesaru anukondi. Em jarugutundo full trace:
 
 ```text

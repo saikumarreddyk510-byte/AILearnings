@@ -1,5 +1,16 @@
 ## 3. Board meeda unna example — line by line
 
+### 🧭 3D Diagram — Board example (autoregressive loop) oka chupu lo
+
+![Board Example — Autoregressive Loop — Section 3 — prathi run lo input lo okka token extra mundu run output; <END> vaste aagutundi.](../images/3d-transformer-03-autoregressive-loop.png)
+
+**Gurtupettukovalsinavi:**
+- Prathi row = **separate run**; input lo **okka token extra** = mundu run output.
+- Idi **autoregressive loop** — model tana output ni malli tane input ga teeskuntundi.
+- `<END>` special token vaste loop **aagutundi**.
+
+---
+
 Durga Sir board meeda ichina example idi. Prathi row oka **separate run**.
 Prathi saari input peruguthundi, output oka kotha **token**.
 

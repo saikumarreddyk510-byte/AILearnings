@@ -1,5 +1,16 @@
 ## 6. Example — chinna code tho chusi ardham chesukondi
 
+### 🧭 3D Diagram — Code example oka chupu lo
+
+![Code Example — gpt2 tho Next Token — Section 6 — Hugging Face code lo prathi line em chestundi: "Hi How can I" ki top 5 next tokens.](../images/3d-transformer-06-code-flow.png)
+
+**Gurtupettukovalsinavi:**
+- `AutoTokenizer` = text ↔ IDs; `AutoModelForCausalLM` = next-token predict chese transformer.
+- `outputs.logits[0, -1, :]` = **chivari token** ki vocabulary scores → softmax → topk → decode.
+- **logits ≠ probabilities** — softmax taruvata ne probabilities.
+
+---
+
 Idi nijam ga ela untundo, oka simple Python example:
 
 ```python

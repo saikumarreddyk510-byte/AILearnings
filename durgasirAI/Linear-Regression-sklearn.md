@@ -6,6 +6,17 @@
 
 ---
 
+## 🧭 3D Diagram — Linear Regression oka chupu lo
+
+![Linear Regression — Study Hours → Marks — Data nunchi best straight line nerchukoni, kotha input ki number predict cheyyadam sklearn class example.](images/3d-linear-regression.png)
+
+**Gurtupettukovalsinavi:**
+- **fit = nerchukovadam, predict = vaadadam** — ee 2 steps prathi sklearn model lo same.
+- Learned line: **marks = 10 × hours + 22** → 6 hours ki 82 marks.
+- X **2D** (`[[1],[2]]`), y **1D** (`[35, 40]`) — idi common error point.
+
+---
+
 ## Architecture Diagram
 
 ```text

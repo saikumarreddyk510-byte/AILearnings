@@ -4,6 +4,17 @@
 
 ## 1. AI Agents Mastery Program — AI Agent ante enti? 🤖
 
+### 🧭 3D Diagram — AI Agent parts oka chupu lo
+
+![AI Agent — 4 Parts — n8n Section 1 — AI Agent = tasks automatic ga chese digital assistant human laaga, kani faster.](../images/3d-n8n-01-agent-parts.png)
+
+**Gurtupettukovalsinavi:**
+- Agent = **Trigger + Brain (LLM) + Tools + Memory**.
+- **Chatbot** talks, **Automation** fixed rules, **Agent** thinks + acts.
+- **n8n** = node-based, low-code — apps connect + AI agents build.
+
+---
+
 > **Goal of this program:** AI systems ni **automatic ga work chese laaga** ela build cheyyalo nerchukovadam.
 
 ### 1.1 Real-life Problem — Small Business Inbox 📥
@@ -217,6 +228,17 @@ Oka **small business** ki roju **chala emails** vastayi:
 ---
 
 ## 2. What is an AI Agent? — 4 Abilities, Flow, Use Cases 🛠️
+
+### 🧭 3D Diagram — Agent flow oka chupu lo
+
+![AI Agent Flow — 5 Steps — n8n Section 2 — agent answer matrame kaadu, action chestundi customer support email example.](../images/3d-n8n-02-agent-flow.png)
+
+**Gurtupettukovalsinavi:**
+- Flow: **Receive → Understand → Select tool → Execute → Return result**.
+- Agent **action** chestundi — answer matrame kaadu.
+- Mistakes: chatbot = agent anukovadam, tools lekunda agent anukovadam.
+
+---
 
 ### 2.1 Class Definition — 4 things an agent can do
 
@@ -439,6 +461,17 @@ An AI Agent is a system that can:
 
 ## 3. AI Agent vs AI Agency — Okkadu vs Team 👤➡️👥
 
+### 🧭 3D Diagram — Agent vs Agency oka chupu lo
+
+![AI Agent vs AI Agency — n8n Section 3 — okka digital worker vs team of agents multi-agent system — customer support example.](../images/3d-n8n-03-agent-vs-agency.png)
+
+**Gurtupettukovalsinavi:**
+- **AI Agent** = oka digital worker; **AI Agency** = agents team = **multi-agent system**.
+- Customer support agency: **email + chatbot + ticket** agents.
+- Panulu ekkuva aithe (DURGASOFT example) — **agency** better.
+
+---
+
 ### 3.1 AI Agent — oka digital worker 🤖
 
 > **AI Agent: It is a system that can:**
@@ -628,6 +661,17 @@ Oka training institute ki prathi roju vache pani — chala types, chala channels
 ---
 
 ## 4. AI Agent Architecture — 4 Main Parts 🏗️
+
+### 🧭 3D Diagram — Agent architecture oka chupu lo
+
+![AI Agent Architecture — 4 Main Parts — n8n Section 4 — example: "cheapest flight HYD → BLR tomorrow".](../images/3d-n8n-04-architecture.png)
+
+**Gurtupettukovalsinavi:**
+- 4 parts: **Input → Model → Tools → Action**.
+- **Model** lo reasoning; **Tools** = APIs, databases, search — avasaram aite matrame.
+- **Action** = report, email, meeting booking laanti real pani.
+
+---
 
 > **An AI agent has 4 main parts:**
 > 1. **Input**
@@ -838,6 +882,17 @@ Model  : Result chusi → cheapest = Akasa ₹2,950
 ---
 
 ## 5. Memory in AI Agents — Agent ki "gurtu" 🧠💾
+
+### 🧭 3D Diagram — Agent memory oka chupu lo
+
+![Memory in AI Agents — n8n Section 5 — LLM stateless; memory agent system lo untundi, prathi saari past messages malli pamputundi.](../images/3d-n8n-05-memory.png)
+
+**Gurtupettukovalsinavi:**
+- Memory = past conversations + preferences gurtupettukoni **better decisions**.
+- **LLM stateless** — memory system lo; prathi call ki past messages malli vellatayi.
+- n8n: **Simple Memory** (testing), **Postgres / Redis** (real projects); **Session ID** tho user wise.
+
+---
 
 ### 5.1 What is Memory? — Class Definition
 
@@ -1053,6 +1108,17 @@ Simple Memory lo **2 important settings**:
 ---
 
 ## 6. Practical Thinking — AI Agent Builder Mindset 🧠🔍
+
+### 🧭 3D Diagram — Builder mindset oka chupu lo
+
+![AI Agent Builder Mindset — Problem nunchi Agent varaku — n8n Section 6 — daily work chusi, ye tasks automate cheyyochu ani gurthinchadam.](../images/3d-n8n-06-builder-mindset.png)
+
+**Gurtupettukovalsinavi:**
+- 4 steps: **Observe → Find repetitive → Check tool → Design workflow** (➕ start small → test → improve).
+- Best tasks: **repetitive, rule-based, time consuming**.
+- **First problem, then tool** — tool nunchi start cheyyakandi.
+
+---
 
 ### 6.1 Class Definition — Builder Mindset
 
@@ -1362,6 +1428,616 @@ Same 4 steps ni **mee daily life** ki apply cheyyandi:
 ![Practical thinking while building AI agents — looking at daily work and identify which tasks can be automated. This is the mindset of real AI agent builder. Step 1: Observe daily tasks](../images/n8n-practical-thinking-1-mindset.png)
 ![Step 1: observe daily tasks — which tasks are repeated again and again. Step 2: find repetitive tasks — same type of emails, summaries, reports. Step 3: check if a tool can help — email system, spreadsheets, calendar, internet search, API, databases](../images/n8n-practical-thinking-2-steps-1-to-3.png)
 ![Step 4: design agent workflow — Input, AI thinking, Tools usage, Action. Mistake 1: trying to automate everything — best tasks are repetitive, rule-based, time consuming. Mistake 3: starting from tools instead of problem — first problem, then tool](../images/n8n-practical-thinking-3-step4-mistakes.png)
+
+</details>
+
+---
+
+## 7. Automation Flow — Coding vs Platform Automation ⚙️🔗 (Class)
+
+### 🧭 3D Diagram — Automation flow oka chupu lo
+
+![Platform Automation — n8n Workflow Flow — n8n Section 7 — different systems ni nodes tho connect chesi, pani automatic ga.](../images/3d-n8n-07-automation-flow.png)
+
+**Gurtupettukovalsinavi:**
+- **Coding automation** = Python script / cron; **Platform automation** = n8n, Zapier, Make — visual nodes.
+- Prati workflow: **Trigger** (eppudu start) → **Actions** (em cheyyali).
+- Platform coding taggistundi — **logic understanding** ippatiki kavali.
+
+---
+
+> 🎓 **Class topic — Automation Flow.** ➕ = mana addition, ✏️ = correction / clarity.
+
+### 7.1 What is the meaning of Automation? 🤖
+
+**Class:** Automation 2 types:
+> 1. **Coding Automation**
+> 2. **Platform Automation**
+
+➕ **Automation ante simple ga:** manishi **malli malli** chese pani ni, oka **system automatic ga** cheyyadam — manam okasari set chesthe chaalu, tarvata adi tane run avutundi.
+
+**Real-life example — Washing machine 🧺:** Bucket lo chetitho utakadam = **manual**. Washing machine lo program set chesi button nokkithe — water fill, wash, rinse, spin anni **automatic**. Mana pani: okasari setting (program) choose cheyyadam matrame.
+
+#### ➕ 1. Coding Automation 💻 (class lo detail cheppaledu — mana addition)
+
+Automation ni **code raasi** cheyyadam — Python, JavaScript script.
+- Example: Prati roju 9 AM ki sales report email cheyyadaniki Python script raasi, **cron job** / Windows Task Scheduler tho schedule cheyyadam.
+- Tools: Python (`requests`, `smtplib`, `pandas`), Selenium / Playwright (browser automation), cron.
+- ✅ Full control, any logic, free.
+- ❌ Coding raavali, API docs chadavali, errors / server / maintenance anni manave.
+
+**Small example — coding automation:**
+```python
+# ---------------- Architecture Diagram ----------------
+# [Schedule — every day 9 AM (cron)]
+#    ↓
+# [Python script — data read]
+#    ↓
+# [Email send]
+#
+# ---------------- Deep Architecture Notes ----------------
+# Step 1: cron / Task Scheduler script ni roju run chestundi
+# Step 2: script sales file chadivi total calculate chestundi
+# Step 3: total ni print / email chestundi — manishi lekunda
+import csv                                          # CSV file chadavadaniki
+
+total_sales = 0                                     # total ni 0 tho start
+with open("sales.csv", encoding="utf-8") as sales_file:   # roju sales file open
+    for row in csv.DictReader(sales_file):          # prati row ni dict ga chaduvutundi
+        total_sales += float(row["amount"])         # amount ni total ki add
+print("Today's total sales:", total_sales)          # real script lo ikkada email pampistam
+```
+👉 Ide pani n8n lo: **Schedule Trigger → Google Sheets node → Gmail node** — okka line code lekunda.
+
+### 7.2 Platform Automation 🔗 (Class)
+
+**Class definition:**
+> An **automation platform** is a tool that allows us to **automate tasks by connecting different systems**.
+> It helps us to create **workflows** that perform **actions automatically**.
+>
+> **Examples of automation platforms:** n8n, Zapier, Make
+
+*(Class screenshot typos fix chesam: "taks" → "tasks", "differnt" → "different", "help" → "helps".)*
+
+**Simple ga ardham — words:**
+
+| Word | Simple meaning | Example |
+|---|---|---|
+| **System** | Oka app / software / service | Gmail, Google Sheets, WhatsApp, Slack, CRM |
+| **Connecting systems** | Okka app nunchi data teesi vere app ki pampadam | Gmail email → Sheets row |
+| **Workflow** | Pani ye order lo jarugutundo aa steps chain | Email vachindi → details teesko → sheet lo save → team ki msg |
+| **Action** | Workflow chese real pani | Email send, row add, message post |
+| **Node** (n8n) | Workflow lo okka step / box | Gmail node, IF node, AI Agent node |
+
+**Analogy — Electrician wiring 🔌:** Ellu lo switch, fan, light anni separate. Electrician **wires tho connect** chesthe — switch nokkithe fan tirugutundi. Automation platform = electrician; apps = switch, fan, light; **workflow = wiring**. Code raayakunda **drag-and-drop** tho wire chestam.
+
+**➕ Real example — Website lead → Sheet → WhatsApp:**
+```text
+[Form Trigger: website lo kotha enquiry]
+     ↓
+[Google Sheets node: name, phone, course save]
+     ↓
+[IF node: course == "AI"?]
+     ↓ yes                         ↓ no
+[WhatsApp node: AI counsellor ki msg]   [Email node: general team ki]
+```
+👉 Manishi sheet lo type cheyyakkarledu, forward cheyyakkarledu — 24x7 automatic.
+
+#### ➕ Coding vs Platform Automation — Comparison ⚖️
+
+| | **Coding Automation** | **Platform Automation** |
+|---|---|---|
+| Ela build | Code raasi (Python / JS) | Visual nodes drag & drop |
+| Skill | Programming kavali | Logic chaalu, coding takkuva |
+| Speed | Slow to build | Fast — minutes / hours lo |
+| Connectors | API docs chadivi manave raayali | 400+ ready-made integrations (n8n) |
+| Flexibility | Unlimited | Platform limits (n8n lo **Code node** tho extend cheyyochu) |
+| Maintenance | Mana responsibility | Platform chusukuntundi (cloud) |
+| Best for | Complex, custom, heavy data logic | Apps connect, business workflows, AI agents |
+
+👉 Real projects lo **rendu kalipi** — n8n workflow lo complex part ki **Code node** (JavaScript / Python).
+
+#### ➕ n8n vs Zapier vs Make — quick recap
+
+Section 1.5 lo detail ga undi. Short ga: **n8n** = open-source (fair-code), self-host free, strong AI Agent nodes, Code node · **Zapier** = chala easy, paid, cloud-only · **Make** = visual, Zapier kanna cheap, cloud-only.
+
+### 7.3 n8n Name Meaning — NodemationN 🔤 (Class)
+
+**Class:**
+> **N8N ==> NodemationN (Node Based Automation)**
+
+✏️ **Clarity:** n8n = **"nodemation"** (node + automation) ki short form — **numeronym**:
+- **n** + **8 letters** (o-d-e-m-a-t-i-o) + **n** = n**8**n
+- Same idea: "internationalization" = **i18n** (i + 18 letters + n).
+- Pronunciation: **"n-eight-n"**. Writing: small letters lo **n8n** (official). Class lo "NodemationN" ani last N highlight cheyyadaniki raasaru — correct spelling **nodemation**.
+
+👉 Meaning: **Node Based Automation** — workflow lo prati step oka **node** (box), nodes ni **lines tho connect** chesthe workflow.
+
+### 7.4 Common Beginner Mistakes ❌ (Class)
+
+**Mistake 1 — Thinking automation platforms remove programming completely.**
+> They **reduce coding**, but **understanding logic is still important**.
+
+👉 Drag-and-drop unna, **IF conditions, loops, data format (JSON), API errors** ardham kaakapothe workflow break avtundi.
+➕ Example: Sheet lo phone number column empty unte WhatsApp node fail — "empty aithe skip" ane **IF logic** manam alochinchali. Platform alochinchadu.
+
+**Mistake 2 — Trying to automate everything immediately.**
+> Start with **small repetitive tasks**.
+
+👉 First day ne 20-node "full company automation" try chesthe → errors ekkada vastunnayo teliyadu, give up. Okka chinna task (e.g., form → sheet) tho start, work aithe next step add. (Section 6.3, 6.4 lo same lesson.)
+
+**Mistake 3 — Ignoring workflow design.**
+> Automation works only when the **workflow is clear**.
+
+👉 n8n open chese mundu **paper meeda** steps raayandi: *Trigger enti? Ye data kavali? Ye decision? Final action enti?* Manual process ye clear ga lekapothe, automation kuda confused ga untundi — **"garbage process in → garbage automation out"**.
+
+**Mistake 4 — Not understanding triggers and actions.**
+*(Class screenshot lo title matrame kanipinchindi — ➕ explanation mana addition.)*
+
+- **Trigger** = workflow ni **start** chese event — *"eppudu run avvali?"*
+  - Examples: new email (Gmail Trigger), every day 9 AM (Schedule Trigger), form submit (Form Trigger), webhook call, chat message (Chat Trigger).
+- **Action** = trigger tarvata jarige **pani** — *"em cheyyali?"*
+  - Examples: send email, add sheet row, post Slack message, call AI model.
+- **Rule:** prati workflow ki **okka trigger tho start**; tarvata enni actions aina.
+- ❌ Common confusions:
+  - Trigger lekunda workflow build chesi "automatic ga run avvaledu enti?" — manual "Test workflow" button tho matrame run avutundi.
+  - Workflow ni **Activate / Publish** cheyyakapovadam → trigger listen cheyyadu.
+  - Wrong trigger — "kotha email" kavali, kani Schedule trigger pettadam → late / duplicate processing.
+  - Polling vs instant: Gmail Trigger **interval lo check** chestundi (e.g., every minute) — instant kaadu; instant kavali ante **Webhook**.
+
+| | **Trigger** | **Action** |
+|---|---|---|
+| Question | Eppudu start? | Em cheyyali? |
+| Position | Workflow **first** node | Trigger **tarvata** nodes |
+| Count | Usually 1 | Many |
+| Example | "New Gmail email" | "Save to Sheets", "Reply with AI" |
+
+#### ➕ More beginner mistakes (mana addition)
+
+5. **Testing lekunda live** — real customers ki pampe mundu test data tho run cheyyandi.
+6. **Error handling ledu** — API fail aithe workflow silent ga aagipotundi. Fix: n8n **Error Trigger** workflow / retry settings.
+7. **Credentials hardcode** — API keys ni node text lo kaakunda n8n **Credentials** lo save cheyyandi.
+
+### 7.5 Interview Questions (Class) 🎤
+
+**Question 1 — What is an automation platform?**
+> **Answer:** An automation platform is a tool that connects systems and automates tasks using workflows.
+
+➕ **Detail ga:** "Systems" = Gmail, Sheets, Slack, CRM laanti apps. Platform vaatini **nodes** tho connect chesi, **trigger** vachinappudu **actions** automatic ga run chestundi.
+➕ **Interview lo better answer:** *"An automation platform is a tool that connects different apps and services through workflows. A trigger starts the workflow, and the platform runs the actions automatically — like saving every new form entry to Google Sheets and notifying the team."*
+
+**Question 2 — Give examples of automation platforms.**
+> **Answer:** Examples include n8n, Zapier, and Make.
+
+➕ **Extra points cheppochu:**
+- **n8n** — open-source (fair-code), self-host free, strong AI Agent nodes, Code node.
+- **Zapier** — chala easy, paid, cloud-only.
+- **Make** — visual, Zapier kanna cheap, cloud-only.
+- ➕ Others (peru telisthe chaalu): Microsoft **Power Automate** (Office 365 companies), **IFTTT** (simple personal automations).
+
+**Question 3 — What is the difference between coding automation and platform automation?**
+> **Answer:** Coding automation requires writing programs. Platform automation allows visual workflow creation with minimal coding.
+
+➕ **Example tho cheppandi (interviewer ki clear ga untundi):**
+- Coding: Python script + cron tho roju 9 AM sales report email.
+- Platform: n8n lo **Schedule Trigger → Google Sheets → Gmail** — drag-and-drop.
+- ➕ Trade-off: coding = full control, slow to build; platform = fast, ready connectors, platform limits (n8n **Code node** tho extend). Comparison table — 7.2 chudandi.
+
+**Question 4 — Why do companies use automation platforms?**
+> **Answer:** To reduce repetitive work and improve efficiency.
+
+➕ **More reasons (strong answer kosam):**
+| Reason | Simple ga | Example |
+|---|---|---|
+| **Save time** | Manual pani hours → seconds | 200 emails roju sort cheyyadam |
+| **Fewer errors** | Copy-paste mistakes undavu | Form data → sheet typo lekunda |
+| **24x7** | Night / holidays lo kuda run | Midnight order ki instant confirmation |
+| **Fast building** | Developers lekunda business team kuda build | HR team onboarding workflow |
+| **Lower cost** | Takkuva developer time, ready connectors | Custom integration code raayakkarledu |
+| **Scale** | 10 → 10,000 tasks same workflow | Festival sale lo orders |
+| **AI agents** | LLM + tools + memory nodes ready | n8n AI Agent node (Section 4, 5) |
+
+👉 **Interview one-liner:** *"Companies use automation platforms to save time on repetitive work, reduce manual errors, run processes 24x7, and build integrations quickly without heavy coding."*
+
+#### ➕ Practice Questions (mana addition — answers tho)
+
+**Q5. What is a workflow?**
+A sequence of connected steps that runs automatically — it starts with a trigger and then performs one or more actions.
+
+**Q6. What is the difference between a trigger and an action?**
+A trigger is the event that starts the workflow, like a new email or a schedule. An action is the task done after it, like saving a row or sending a message.
+
+**Q7. Does using n8n mean you don't need programming knowledge?**
+No. It reduces coding, but you still need logic — conditions, data formats like JSON, and error handling.
+
+**Q8. What does n8n stand for?**
+Nodemation — node-based automation. The 8 stands for the eight letters between the first and last "n".
+
+### 7.6 What is n8n? — Nodes & Node Types 🧩 (Class)
+
+#### 🧭 3D Diagram — n8n node types oka chupu lo
+
+![n8n Node Types — Each Node Performs a Task — n8n Section 7.6 — workflow = nodes connected; prati node ki oka pani.](../images/3d-n8n-07b-node-types.png)
+
+**Gurtupettukovalsinavi:**
+- Workflow = **nodes** connect chesina chain; **prati node = okka task**.
+- 6 families: **Trigger · App / Action · HTTP Request · Data / Logic · Code · AI**.
+- Prati workflow **Trigger node tho start** avutundi.
+
+---
+
+**Class notes:**
+> **What is n8n?**
+> n8n is an **automation platform** that helps **connect applications** and **automate workflows**.
+> It allows you to create workflows using **nodes**.
+> **Each node performs a task.**
+>
+> **Example tasks:**
+> - sending email
+> - calling APIs
+> - processing data
+> - triggering workflows
+
+#### Node ante enti? — Simple ga 🧱
+
+👉 **Node** = workflow canvas meeda oka **box**. Prati box **okka pani** chestundi. Boxes ni **lines (connections)** tho join chesthe — data okka box nunchi next box ki flow avutundi.
+
+**Analogy — Factory assembly line 🏭:** Oka biscuit factory lo — 1st machine pindi kalupu, 2nd machine shape, 3rd machine bake, 4th machine pack. Prati machine **okka pani**; conveyor belt tho connected. n8n lo **machine = node**, **conveyor belt = connection**, **biscuit = data**.
+
+**Class example tasks → ye node chestundi?**
+| Class task | n8n lo ye node? | Example |
+|---|---|---|
+| **Sending email** | App node — **Gmail** / **Send Email** (SMTP) | Customer ki confirmation mail |
+| **Calling APIs** | **HTTP Request** node | Weather API nunchi temperature teeskovadam |
+| **Processing data** | **Edit Fields (Set)**, **IF**, **Filter**, **Code** nodes | Name capital letters ga, empty rows teeseyadam |
+| **Triggering workflows** | **Trigger** nodes — Schedule, Webhook, Gmail Trigger | Prati roju 9 AM ki start |
+
+#### ➕ Node anatomy — Prati node lopala em untundi? 🔍
+
+```text
+        ┌──────────────── NODE ────────────────┐
+INPUT → │ Parameters (settings) + Credentials   │ → OUTPUT
+(data)  │ e.g., Gmail: To, Subject, Message     │   (data, next node ki)
+        └───────────────────────────────────────┘
+```
+- **Input** — mundu node nunchi vachina data.
+- **Parameters** — ee node em cheyyali ane settings (e.g., Sheets: *which sheet, append row*).
+- **Credentials** — app login / API key — n8n **Credentials** lo safe ga save (node text lo kaadu).
+- **Output** — result data → next node ki.
+- **Settings** — *Retry On Fail*, *Continue On Fail (On Error)*, *Always Output Data* — errors handle cheyyadaniki.
+
+➕ **Data ela travel avutundi?** n8n lo data = **items** list — prati item oka **JSON object**:
+```json
+[
+  {"json": {"name": "Ravi", "email": "ravi@example.com", "course": "AI"}},
+  {"json": {"name": "Sita", "email": "sita@example.com", "course": "Java"}}
+]
+```
+- Chala nodes **prati item ki okasari** run avutayi → 2 items vasthe Gmail node 2 emails pampistundi.
+- Mundu node data ni vaadataniki **expressions**: `{{ $json.name }}`, `{{ $json.email }}` — "Hi {{ $json.name }}" → "Hi Ravi".
+
+#### ➕ n8n Node Types — Detail ga (6 families) 📚
+
+**1. Trigger Nodes ⏰ — Workflow ni START chestayi**
+"Eppudu run avvali?" ane question ki answer. Prati workflow **okka trigger tho start** (canvas lo ⚡ icon).
+
+| Trigger | Eppudu fire? | Example use |
+|---|---|---|
+| **Manual Trigger** ("When clicking Test workflow") | Manam button click chesinappudu | Testing / building time lo |
+| **Schedule Trigger** | Fixed time / interval (every day 9 AM, every 15 min) | Daily report, job alerts |
+| **Webhook** | Vere app / website URL ki data pampinappudu — **instant** | Website form, payment success |
+| **App triggers** — Gmail, Telegram, Google Sheets, Slack Trigger | App lo kotha event — new email, new message, new row | Email vachindi → AI reply |
+| **Form Trigger** | n8n hosted form submit | Enquiry / feedback form |
+| **Chat Trigger** | Chat message vachinappudu | AI chatbot (Section 4 Input) |
+| **Error Trigger** | Vere workflow fail ayinappudu | Admin ki alert email |
+| **Execute Workflow Trigger** ("When executed by another workflow") | Vere workflow call chesinappudu | Sub-workflows (reusable parts) |
+
+💡 **Polling vs instant:** Gmail Trigger laantivi **every X minutes check** (polling) — konchem delay. Webhook = **instant**.
+
+**2. App / Action Nodes 📲 — Apps lo PANI chestayi**
+n8n lo **400+ app integrations** (ready connectors). Prati app node lo **Resource + Operation** choose chestam.
+| Node | Operations (examples) |
+|---|---|
+| **Gmail** | Send, Reply, Get many, Add label |
+| **Google Sheets** | Append row, Read rows, Update row, Delete |
+| **Slack / Telegram / WhatsApp** | Send message, Send file |
+| **Google Calendar** | Create event, Get availability |
+| **Notion / Airtable / Postgres / MySQL** | Create / read / update records |
+👉 Class task **"sending email"** = ee family. Credentials okasari connect chesthe chaalu.
+
+**3. HTTP Request Node 🌐 — Ye API aina call cheyyochu**
+- App ki ready node **lekapothe** — ee node tho direct ga API call: **Method** (GET / POST), **URL**, **Headers**, **Body**.
+- Example: `GET https://api.example.com/weather?city=Hyderabad` → temperature JSON vastundi → next node lo vaadatam.
+- 💡 API documentation lo **cURL command** unte — n8n lo **Import cURL** tho direct ga node ready.
+👉 Class task **"calling APIs"** = ee node.
+
+**4. Data / Logic Nodes 🔀 — Data PROCESS + DECIDE**
+Class task **"processing data"** = ee family. Code lekunda data maarchadam, decisions teeskovadam.
+| Node | Pani | Example |
+|---|---|---|
+| **Edit Fields (Set)** | Fields add / rename / change | `fullName` = first + last name |
+| **IF** | Condition → **true / false** 2 paths | amount > 5000 ? manager approval : auto-approve |
+| **Switch** | Many paths (case wise) | course = AI / Java / Python → different teams |
+| **Filter** | Condition match ayye items matrame pass | Empty email unna rows drop |
+| **Merge** | 2 branches data ni kalapadam | Sheet data + API data join |
+| **Split Out / Aggregate** | List ni separate items ga / items ni okka list ga | Order lo products separate |
+| **Sort / Limit / Remove Duplicates** | Order, top N, duplicates teeseyadam | Top 5 leads |
+| **Loop Over Items** | Items ni batches lo (e.g., 10 at a time) | API rate limit kosam |
+| **Wait** | Konchem sepu aagu / approval kosam | 1 day tarvata follow-up mail |
+| **Date & Time** | Dates format / add days | "2026-12-16" → "16 Dec 2026" |
+| **Execute Workflow** | Vere workflow ni call (sub-workflow) | Common "send notification" workflow reuse |
+| **Respond to Webhook** | Webhook caller ki reply | Website ki "Thanks, received" |
+
+**5. Code Node 💻 — Custom logic**
+- Ready nodes tho kaani pani ki **JavaScript** leda **Python** raayochu.
+- Example — prati item lo name ni capital letters ga:
+```javascript
+// Code node — "Run Once for All Items" mode
+for (const item of $input.all()) {          // prati item ni loop chestundi
+  item.json.name = item.json.name.toUpperCase();  // name ni capital letters ga maarustundi
+}
+return $input.all();                         // maarina items ni next node ki pampistundi
+```
+👉 Mistake 1 (7.4) gurtundaa? **Platform coding taggistundi, kani logic kavali** — Code node daaniki proof.
+
+**6. AI Nodes 🧠 — AI Agents (Cluster nodes)**
+AI nodes **root node + sub-nodes** ga connect avutayi (cluster):
+| Part | Nodes | Pani | Architecture lo (Section 4) |
+|---|---|---|---|
+| **Root node** | **AI Agent**, Basic LLM Chain, Summarization Chain, Question & Answer Chain | Main AI pani | Agent |
+| **Chat Model** (sub-node) | OpenAI, Anthropic (Claude), Groq, Google Gemini, Ollama | LLM brain | Model 🧠 |
+| **Memory** (sub-node) | Simple Memory, Postgres / Redis Chat Memory | Previous chat gurtu | Memory (Section 5) |
+| **Tools** (sub-node) | HTTP Request Tool, Calculator, Wikipedia, SerpAPI, Gmail / Sheets tools, Call n8n Workflow Tool | Agent use chese hands | Tools 🛠️ |
+| **Output Parser** (sub-node) | Structured Output Parser | AI output ni fixed JSON ga | Prompting Section 20 |
+| **RAG parts** | Vector Store (Pinecone, Qdrant, Supabase), Embeddings, Document Loader, Text Splitter | Documents nunchi answer | Prompting Section 23 |
+
+#### ➕ Anni types kalipi — Real workflow example 🔗
+
+**Problem:** Website enquiry vachinappudu — AI tho reply draft, sheet lo save, AI course aithe team ki Telegram alert.
+```text
+[1. Webhook — TRIGGER]  website form data vastundi
+        ↓
+[2. Edit Fields — DATA]  name, email, course, message clean
+        ↓
+[3. AI Agent + Chat Model — AI]  personalized reply draft
+        ↓
+[4. Google Sheets: Append row — APP]  lead save
+        ↓
+[5. IF: course == "AI" — LOGIC]
+     ↓ true                              ↓ false
+[6a. Telegram: Send message — APP]   [6b. Gmail: Send — APP]
+     AI team ki alert                     customer ki reply
+        ↓
+[7. Respond to Webhook — DATA]  website ki "Thanks!"
+```
+👉 Ikkada **Trigger + Data + AI + App + Logic** anni families vacchayi. Prati node okka task — kalisi full automation.
+
+#### ➕ Node Beginner Tips 💡
+
+1. **Prati node ni separate ga test** — node open chesi **Execute step** → output chusi next node.
+2. **Pin data** — trigger output ni pin chesthe prati test ki malli email pampakkarledu.
+3. **Node ki clear names** — "Gmail" kaakunda "Send reply to customer".
+4. **Sticky notes** — canvas meeda workflow explanation raayandi.
+5. **Workflow Activate** — trigger auto-run ki activate / publish marchipokandi (7.4 Mistake 4).
+
+#### 🎤 Interview Questions and Answers (➕ practice)
+
+**Q1. What is a node in n8n?**
+A node is a single step in a workflow that performs one task — like a trigger, sending an email, calling an API, or transforming data. Nodes are connected so data flows from one to the next.
+
+**Q2. What are the main types of nodes in n8n?**
+Trigger nodes (start the workflow), app/action nodes (work inside apps like Gmail or Sheets), the HTTP Request node (call any API), data and logic nodes (Edit Fields, IF, Switch, Merge), the Code node (custom JavaScript or Python), and AI nodes (AI Agent with chat model, memory and tools).
+
+**Q3. When do you use the HTTP Request node instead of an app node?**
+When n8n has no ready-made node for the service, or the app node does not support the operation you need. You call the API directly with the method, URL, headers and body.
+
+**Q4. What is the difference between IF and Switch nodes?**
+IF splits data into two paths (true or false). Switch can route data into many paths based on a value, like a course name.
+
+**Q5. How does data move between nodes?**
+As a list of items, each a JSON object. Most nodes run once per item, and later nodes read earlier data with expressions like `{{ $json.email }}`.
+
+### 7.7 Self-Hosted vs Cloud Version ☁️🖥️ (Class)
+
+#### 🧭 3D Diagram — Cloud vs self-hosted oka chupu lo
+
+![n8n — Cloud vs Self-Hosted — n8n Section 7.7 — n8n ni 2 vidhaluga run cheyyochu: n8n servers meeda leda mana server meeda.](../images/3d-n8n-07c-cloud-vs-self-hosted.png)
+
+**Gurtupettukovalsinavi:**
+- **Cloud** = n8n company servers — account create, no install, beginners ki easy, monthly paid.
+- **Self-hosted** = mana laptop / server — Docker tho install, full control, maintenance mana pani.
+- Companies self-host enduku: **data privacy, cost at scale, custom control**.
+
+---
+
+**Class notes:**
+> n8n can run in **two ways**.
+>
+> **Cloud Version:**
+> - The cloud version runs on **servers managed by n8n**.
+> - You simply **create an account** and start using the platform.
+> - **No installation** required.
+> - This is **easier for beginners**.
+>
+> **Self-Hosted Version:**
+> - The self-hosted version runs on **your own server or computer**.
+> - Developers install n8n using tools like **Docker**.
+> - This version provides **more control**.
+> - Companies often use self-hosted versions.
+
+#### Simple ga ardham — Analogy 🏠
+
+| | **Cloud** | **Self-hosted** |
+|---|---|---|
+| Analogy | **Furnished flat rent** ki teeskovadam — key teeskoni ventane undochu; repairs owner chusukuntadu; prati month rent | **Own house** — konadam / kattadam mana pani; repairs, security, cleaning mana pani; kani interior anni mana ishtam |
+| n8n lo | n8n.io lo sign up → browser lo workflows build | Mana laptop / VPS lo n8n install → `http://localhost:5678` leda mana domain |
+
+#### ➕ Words — simple meaning
+
+| Word | Meaning |
+|---|---|
+| **Server** | 24x7 on lo unde computer — internet lo apps run chestundi |
+| **Cloud** | Vere company servers — manam rent ki vaadatam |
+| **Self-hosted** | Software ni **mana** computer / server meeda manam install chesi run cheyyadam |
+| **Docker** | Software ni **container** (ready box) lo pack chesi, ye computer lo aina same ga run chese tool — "install problems" taggistundi |
+| **VPS** | Virtual Private Server — cloud lo rent ki teeskune chinna server (DigitalOcean, AWS, Hostinger, Hetzner) |
+
+#### ➕ Detailed Comparison ⚖️
+
+| Point | ☁️ Cloud | 🖥️ Self-hosted |
+|---|---|---|
+| **Setup** | Minutes — sign up chaalu | Docker / server knowledge kavali |
+| **Cost** | Monthly plan (executions limit tho); free trial undi | Software **free** (Community edition) — server cost matrame |
+| **Maintenance / updates** | n8n team chestundi | **Mana pani** — updates, backups, security |
+| **Data privacy** | Data n8n servers meeda | Data **mana server lone** — hospitals, banks, govt ki important |
+| **Scaling** | Plan upgrade | Mana server size penchali (queue mode, workers) |
+| **Limits** | Plan prakaram executions / active workflows | Server capacity varaku, plan limits levu |
+| **Custom / community nodes** | Limited (verified ones) | Anni install cheyyochu, env settings full control |
+| **Local AI (Ollama)** | Mana laptop Ollama ki direct ga reach avvadu | Same machine / network lo Ollama tho easy |
+| **Webhooks / Google login** | Public URL + Google OAuth ready, easy | Public URL / tunnel kavali; Google OAuth ki mana own Google Cloud app setup |
+| **Best for** | Beginners, quick start, small teams | Companies, privacy, heavy usage, developers, learning internals |
+
+#### ➕ Self-host ela cheyyali? — 3 ways 🛠️
+
+**1. npx (fastest try — Node.js install unte):**
+```bash
+npx n8n          # n8n download chesi ventane start chestundi — browser lo http://localhost:5678
+```
+
+**2. Docker (recommended — official way):**
+```bash
+docker volume create n8n_data                                  # workflows / credentials save ayye storage — container delete ayina data safe
+docker run -it --rm --name n8n -p 5678:5678 \
+  -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n          # n8n container start — port 5678 open, data volume attach
+```
+→ Browser: `http://localhost:5678` → owner account create → workflows build.
+
+**3. Production server (company setup):**
+- **VPS** + **Docker Compose** + **Postgres** database (default SQLite kanna strong) + **HTTPS** (domain + SSL, e.g., Caddy / Nginx reverse proxy).
+- Heavy load ki **queue mode** (Redis + worker containers).
+
+#### ➕ Self-host chesthe gurtupettukovalsinavi ⚠️
+
+1. **Laptop off = workflows off** — Schedule / Webhook triggers 24x7 kavali ante **server** (VPS) lo run cheyyali.
+2. **Webhooks ki public URL** — bayati apps (Telegram, website) `localhost` ni reach cheyyalevu. Testing ki tunnel (`n8n start --tunnel`, ngrok); production lo domain + `WEBHOOK_URL` env variable.
+3. **Backups** — `n8n_data` volume / Postgres DB regular backup. Lekapothe workflows anni pothayi.
+4. **Encryption key** — credentials **`N8N_ENCRYPTION_KEY`** tho encrypt avutayi; ee key pothe saved credentials open avvavu — safe ga store.
+5. **Updates** — security fixes kosam n8n version regular ga update (Docker image pull).
+6. **Security** — HTTPS, strong owner password, server firewall; n8n ni internet ki open ga pettakandi without login.
+
+#### ✏️ Clarity — "Companies often use self-hosted"
+
+- Correct — **privacy, cost at high volume, control** kosam chala companies self-host chestayi.
+- Kani **anni companies kaadu** — DevOps team leni small companies / startups **Cloud** ne choose chestayi (maintenance tension ledu).
+- ➕ **License note:** n8n self-hosted Community edition **free**, kani "**fair-code**" (Sustainable Use License) — company **internal** use ki free; n8n ni **hosted service ga resell** cheyyalemu. SSO, advanced permissions laanti features ki paid **Enterprise** license.
+
+#### ➕ Eppudu edi choose cheyyali? 🎯
+
+| Situation | Choice |
+|---|---|
+| Just learning, first workflows | **Cloud trial** (zero setup) leda **Docker on laptop** (free) |
+| Local AI models (Ollama) tho practice | **Self-hosted on laptop** |
+| Small business, tech team ledu | **Cloud** |
+| Hospital / bank / sensitive data | **Self-hosted** (own server) |
+| Lakhs of executions per month | **Self-hosted** (cost) |
+| Client projects, quick demo | **Cloud** |
+
+#### 🎤 Interview Questions and Answers (➕ practice)
+
+**Q1. What is the difference between n8n Cloud and self-hosted n8n?**
+n8n Cloud runs on servers managed by n8n — you create an account and start, with no installation, and pay a monthly plan. Self-hosted n8n runs on your own computer or server, usually with Docker; it gives full control and keeps data with you, but you handle updates, backups and security.
+
+**Q2. Why do companies prefer self-hosting?**
+Data privacy (data stays on their servers), lower cost at high volume, no plan limits, and full control over settings, custom nodes and integrations like local AI models.
+
+**Q3. How do you run n8n locally?**
+With Docker: create a volume for data and run the official n8n image on port 5678, then open `http://localhost:5678`. For a quick try, `npx n8n` also works if Node.js is installed.
+
+**Q4. Your self-hosted n8n webhook works in testing but Telegram cannot reach it. Why?**
+`localhost` is not reachable from the internet. You need a public URL — a tunnel for testing, or a server with a domain and HTTPS, with `WEBHOOK_URL` set.
+
+**Q5. What must you back up in a self-hosted n8n?**
+The n8n data (volume or Postgres database) and the encryption key — without the key, saved credentials cannot be decrypted.
+
+### 📝 Revision Notes — Section 7
+
+**⭐ Important Points**
+- Automation 2 types: **Coding automation** (script raasi) · **Platform automation** (n8n, Zapier, Make — visual).
+- **Automation platform** = different systems ni connect chesi tasks automate chese tool; **workflows** tho actions automatic.
+- **n8n = nodemation = Node Based Automation** — n + 8 letters + n (numeronym, i18n laaga).
+- Workflow = **Trigger → nodes → Action**.
+- Beginner mistakes (class): platforms programming ni **remove cheyyavu** (logic kavali) · anni okesari automate · workflow design ignore · triggers & actions ardham kaakapovadam.
+- **What is n8n (class):** automation platform — applications connect + workflows automate; workflows **nodes** tho; **each node performs a task** (sending email, calling APIs, processing data, triggering workflows).
+- ➕ **Node types:** Trigger (Schedule, Webhook, Gmail / Chat / Form) · App / Action (Gmail, Sheets, Slack) · HTTP Request (any API) · Data / Logic (Edit Fields, IF, Switch, Filter, Merge) · Code (JS / Python) · AI (AI Agent + Chat Model + Memory + Tools). Data = **items** (JSON), expressions `{{ $json.field }}`.
+- **Cloud vs self-hosted (class):** Cloud = n8n managed servers, account create, no install, beginners ki easy · Self-hosted = own server / computer, **Docker** tho install, more control, companies use. ➕ Self-host: free software, data privacy, kani updates / backups / security mana pani; webhooks ki public URL.
+- Interview (class): platform = systems connect + workflows tho tasks automate · eg n8n, Zapier, Make · coding = programs raayali, platform = visual + minimal coding · companies use: **repetitive work tagginchadam + efficiency**. ➕ 24x7, fewer errors, scale.
+
+**💡 Tips**
+- Chinna repetitive task tho start.
+- n8n open chese mundu paper meeda flow raayandi.
+- Complex logic ki n8n **Code node**.
+- Workflow **Activate** cheyyadam marchipokandi.
+- Prati node ni **Execute step** tho separate ga test; trigger data **pin** cheyyandi.
+- Ready node lekapothe **HTTP Request**; custom logic ki **Code node**.
+
+**❌ Common Mistakes**
+- "No-code = no logic" anukovadam.
+- Trigger lekunda / activate cheyyakunda "auto run avvaledu" ani confuse.
+- Error handling, testing skip.
+- API keys node text lo pettadam.
+- Self-hosted lo backups / encryption key marchipovadam; laptop lo run chesi 24x7 triggers expect cheyyadam.
+
+**🎤 Interview Q:** *What is the difference between a trigger and an action?*
+→ Trigger = workflow ni start chese event (new email, schedule, webhook). Action = tarvata jarige pani (send email, save row). Workflow okka trigger tho start, tarvata enni actions aina.
+
+<details>
+<summary>📸 Class notes screenshots</summary>
+
+![Automation flow — meaning of automation: 1 coding automation, 2 platform automation. Platform automation — an automation platform is a tool that allows us to automate tasks by connecting different systems. It helps to create workflows that perform actions automatically. Examples n8n, Zapier, Make](../images/n8n-automation-flow-1-platform-automation.png)
+![N8N = NodemationN — Node Based Automation](../images/n8n-automation-flow-2-n8n-name.png)
+![Common beginner mistakes — 1 thinking automation platforms remove programming completely, they reduce coding but understanding logic is still important. 2 trying to automate everything immediately, start with small repetitive tasks. 3 ignoring workflow design, automation works only when the workflow is clear. 4 not understanding triggers and actions](../images/n8n-automation-flow-3-beginner-mistakes.png)
+![Interview questions — what is an automation platform, examples n8n Zapier Make, difference between coding automation and platform automation, why do companies use automation platforms — to reduce repetitive work and improve efficiency](../images/n8n-automation-flow-4-interview-questions.png)
+![What is n8n — automation platform that helps connect applications and automate workflows, create workflows using nodes, each node performs a task. Example tasks sending email, calling APIs, processing data, triggering workflows](../images/n8n-automation-flow-5-what-is-n8n-nodes.png)
+![Self-hosted vs cloud version — n8n can run in two ways. Cloud version runs on servers managed by n8n, create an account, no installation, easier for beginners. Self-hosted version runs on your own server or computer, developers install using Docker, more control, companies often use self-hosted versions](../images/n8n-automation-flow-6-self-hosted-vs-cloud.png)
+
+</details>
+
+### 🧪 Test Yourself — Section 7 (15 Interview Questions)
+
+1. What is automation? Give a real-life example.
+2. What are the 2 types of automation from class?
+3. What is coding automation? Give one example.
+4. What is an automation platform (class definition)?
+5. Name 3 automation platforms.
+6. What is a workflow?
+7. What does n8n stand for, and why "8"?
+8. Give 3 differences between coding and platform automation.
+9. Do automation platforms remove programming completely? Explain.
+10. Why should beginners start with small repetitive tasks?
+11. Why is workflow design important before building?
+12. What is a trigger? Give 3 examples.
+13. What is an action? Give 3 examples.
+14. Your workflow works with "Test workflow" but never runs by itself — what could be wrong?
+15. When would you add a Code node in n8n?
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Malli malli chese pani ni system automatic ga cheyyadam — washing machine.
+2. Coding automation, platform automation.
+3. Code raasi automate — Python script + cron tho roju 9 AM report.
+4. Different systems ni connect chesi tasks automate chese tool; workflows tho actions automatic ga.
+5. n8n, Zapier, Make.
+6. Pani ye order lo jarugutundo aa steps chain — trigger → nodes → action.
+7. Nodemation (node based automation); n + 8 letters (odematio) + n — numeronym.
+8. Code vs visual nodes; programming vs logic chaalu; slow vs fast build; unlimited vs platform limits.
+9. Kaadu — coding taggistayi, kani IF logic, data format, errors ardham cheskovali.
+10. Easy ga test, errors find, confidence — tarvata step-by-step grow.
+11. Manual process clear lekapothe automation kuda confused — steps, data, decisions mundu raayali.
+12. Workflow start chese event — new email, schedule 9 AM, form submit / webhook.
+13. Trigger tarvata pani — send email, add sheet row, post Slack message.
+14. Workflow Activate / Publish cheyyaledu, leda trigger node ledu / wrong trigger.
+15. Ready-made node lo leni custom logic / data transformation kavalsinappudu.
 
 </details>
 

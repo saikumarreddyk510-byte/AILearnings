@@ -1,5 +1,16 @@
 ## 7. Gurthu Pettukovalsina Points (gotchas)
 
+### 🧭 3D Diagram — Gotchas map oka chupu lo
+
+![Gotchas — Gurtupettukovalsina 10 Points — Section 7 — memory, context window, hallucination, temperature, strengths, limits, web search, fine-tuning, RAG.](../images/3d-transformer-07-gotchas-map.png)
+
+**Gurtupettukovalsinavi:**
+- Model ki **memory ledu** — prathi call lo full history; **context window** daatite old tokens drop.
+- **Hallucination** = likely text predict chestundi, facts lookup kaadu.
+- Facts kavali → **RAG** (weights maaravu); permanent style/task → **fine-tuning** (weights update).
+
+---
+
 ### 7.1 Model ki "memory" ledu
 
 Prathi run lo **motham conversation** malli pampali. Model ki mundu em

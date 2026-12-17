@@ -1,5 +1,23 @@
 ## 4. Transformer box lopala em jarugutundi?
 
+### 🧭 3D Diagrams — GPT pipeline + Attention oka chupu lo
+
+![Inside GPT — Full Pipeline — Section 4.3 — tokenizer nunchi next token select varaku; masked attention + KV cache tho token by token.](../images/3d-transformer-04a-gpt-pipeline.png)
+
+**Gurtupettukovalsinavi:**
+- Pipeline: **tokenizer → embedding → position → N blocks → linear → softmax → select → loop**.
+- **Masked (causal) attention** — future tokens chudadu; **KV cache** — past K/V reuse, generation fast.
+- **Prefill** (prompt chadavadam, parallel) vs **Decode** (okko token rayadam).
+
+![Self-Attention — Query, Key, Value — Section 4.1 — prathi token migatha tokens ni chusi context teeskuntundi.  Formula: softmaxQKᵀ / √d · V](../images/3d-transformer-04b-attention-qkv.png)
+
+**Gurtupettukovalsinavi:**
+- **Q / K / V:** Query = nenu em vetukutunna, Key = naa daggara em undi, Value = actual info.
+- Formula **softmax(QKᵀ/√d)·V** — scores → weights → weighted sum.
+- **Multi-head** = chala heads parallel ga different angles (grammar, meaning, reference).
+
+---
+
 Ippati varaku box ni **black box** la chusam. Ippudu lopaliki veldham.
 
 ```text
