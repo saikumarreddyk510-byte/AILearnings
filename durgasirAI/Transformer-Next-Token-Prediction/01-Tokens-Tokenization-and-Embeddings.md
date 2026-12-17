@@ -887,6 +887,56 @@ kotha words ❌               kotha words ✅                 kotha words ✅
 ```
 
 - `ChatGPTPro` lantivi kotha words vachina — subword tokenizer `Chat` + `G` + `PT` + `Pro` laaga **telisina pieces** tho handle chestundi. Word tokenizer ki idi **unknown**.
+
+  **➕ Mari ee "telisina pieces" (vocabulary) evaru create chestaru? 🏗️**
+
+  👉 **Model build chese company** — training start avvadaniki **mundu**. Kani manishi words list type cheyyadu — oka **program (algorithm)** huge text nunchi **automatic ga nerchukuntundi** (GPT ki **BPE**).
+
+  | Company | Model | Tokenizer / vocabulary |
+  |---|---|---|
+  | **OpenAI** | GPT-3.5, GPT-4 / GPT-4o | `cl100k_base` (~1 lakh) / `o200k_base` (~2 lakh) |
+  | **Meta** | Llama | Own tokenizer |
+  | **Google** | Gemini | Own tokenizer |
+  | **Anthropic** | Claude | Own tokenizer |
+
+  Prati company **own vocabulary** — anduke same text ki vere models lo **token count different** (Section 1.3 lo gpt-4o vs gpt-3.5-turbo chusam).
+
+  **BPE ela vocabulary build chestundi? — Step by step 🪜**
+  1. **Text collect** — training data nunchi huge sample (websites, books, code, languages).
+  2. **Chinnaga start** — modatlo vocabulary lo **single characters / bytes** matrame: `h`, `e`, `l`, `o`, `t` ...
+  3. **Pairs count** — motham text lo **pakka pakkana ekkuva sarlu** vache 2 pieces ye? (e.g., `t` + `h`)
+  4. **Merge** — aa pair ni **okka kotha token** ga kalipi (`th`) vocabulary lo add.
+  5. **Repeat** — `th` + `e` → `the`, `i` + `ng` → `ing`, `Ch` + `at` → `Chat` ... prati merge = okka kotha token.
+  6. **Stop** — engineers mundu decide chesina **size** (1 lakh / 2 lakh) reach ayyaka aapestaru.
+
+  **Chinna worked example — 3 words nunchi:**
+  ```text
+  Text (counts):  "chat" ×10, "chatbot" ×5, "chart" ×3
+
+  Start vocab:    c h a t b o r
+  Merge 1:  c + h   → "ch"     (18 sarlu kalisi vachayi — top pair)
+  Merge 2:  ch + a  → "cha"    (18)
+  Merge 3:  cha + t → "chat"   (15 — "chat", "chatbot" lo)
+  Merge 4:  b + o   → "bo" ... → "bot"
+
+  Final:  "chat"    → [chat]            1 token
+          "chatbot" → [chat] [bot]      2 tokens
+          "chart"   → [cha] [r] [t]     3 tokens  (takkuva vachindi — merge avvaledu)
+  ```
+  👉 **Ekkuva vache words → okka token**; **rare / kotha words → telisina pieces**. `ChatGPTPro` → `Chat` + `G` + `PT` + `Pro` ide reason.
+
+  **Evaru em decide chestaru?**
+  | Engineers (manushulu) decide | Algorithm (BPE) decide |
+  |---|---|
+  | Vocabulary **size** (1 lakh, 2 lakh) | **Ye pieces** tokens avvali |
+  | **Ye text** tho build (English, Telugu, code — entha) | Merges **order** |
+  | **Special tokens** — `<s>`, `</s>`, `<\|im_start\|>`, `[INST]` | Token → **ID** mapping |
+
+  **3 important points:**
+  - **Vocabulary fix ayyaka maarchalemu** — model prati token ID ki **embedding vector** nerchukuntundi (Section 1.6, 1.7). Vocabulary maaristhe model malli **train** cheyyali.
+  - **Ye text tho build chesaro adi cost ni decide chestundi** — mostly English text kabatti English words takkuva tokens; **Telugu script** chala ekkuva pieces ga split → ekkuva tokens, ekkuva cost (Prompting Section 27.7).
+  - **Special tokens manushule add chestaru** — `<s>`, `</s>`, `<|im_start|>` (Prompting 19.6, 19.7) BPE nerchukodu; engineers purpose tho add chestaru — anduke vaati IDs chala pedda numbers (200264+, paina chusam).
+
 - Character tokens laaga sequence **19 tokens** avvadu — **5–6 tokens** tho ayipotundi → context window (Section 7.2) save, speed ekkuva.
 - GPT vaade subword method peru **BPE (Byte Pair Encoding)** — tarachuga kalise letters ni kalipi tokens ga nerchukuntundi.
 
@@ -1497,14 +1547,6 @@ cos(apple, car)   ≈ -0.63   → sambandham ledu / opposite
 
 Transformer lopala attention **dot product** (Q·K — Section 4.1.1) vaadutundi — same idea, normalize cheyyakunda.
 
-##### 4. Common misunderstandings
-
-| Misunderstanding | Nijam |
-|---|---|
-| *"Dimension 3 = fruitness"* ani labels untayi | **Labels levu** — meaning anni numbers lo **spread** ayyi untundi. Kaani konni **directions** concepts tho match avutayi — famous example: **`king − man + woman ≈ queen`** |
-| Daggara vectors = **same meaning** | Eppudu kaadu — `hot`, `cold` kuda daggara ga untayi (*"the tea is ___"* — same sentences lo vastayi). Embeddings **usage** ni capture chestayi — mostly meaning, kaani exact ga kaadu |
-| Idi GPT kotha trick | **Word2Vec (2013)** lo famous ga chupincharu — pakka words predict chese chinna network tho similar words cluster ayyayi. GPT embedding table kuda **ade vidhanga** training lo nerchukuntundi |
-| Embedding okkasari vasthe fixed meaning | **Starting embedding** matrame fixed — attention tarvata **context** tho maarutundi ("bank" example — Add & Norm section) |
 
 > **Oka line lo:** Embeddings **random ga start**. Similar contexts lo vache words ki next-token training lo **similar corrections** vachi vaati vectors
 > **daggaraki jarugutayi** — category evaru define cheyyaru. Closeness ni **cosine similarity / dot product** tho measure chestaru.

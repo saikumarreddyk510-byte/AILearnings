@@ -41,7 +41,7 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 | Day | Date | Topics | Where (file : lines) | Load |
 |---|---|---|---|---|
 | 1 | Wed 16 Dec | Linear Regression · Transformer README · Tokens §1.1–1.8 | LR 1–242 · T/README 1–82 · T/01 1–780 | ~1,070 lines · 2.5 h |
-| 2 | Thu 17 Dec | Tokens §1.9 — token types, Token ID vs Embedding, semantic search | T/01 782–1993 | ~1,210 · 3 h |
+| 2 | Thu 17 Dec | Tokens §1.9 — token types, Token ID vs Embedding, semantic search | T/01 782–2043 | ~1,260 · 3 h |
 | 3 | Fri 18 Dec | Transformer job · Whiteboard example · Attention, QKV, Softmax | T/02 1–426 · T/03 1–120 · T/04 1–451 | ~960 · 2.5 h |
 | 4 | Sat 19 Dec | GPT pipeline, GPU/TPU, Encoder side | T/04 453–1545 | ~1,090 · 2.5–3 h |
 | 5 | Sun 20 Dec | Decoder side + GPT connection | T/04 1547–2668 | ~1,120 · 2.5–3 h |
@@ -84,7 +84,7 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 **🔁 Warm-up:** [LR §5 Gurthu Pettukovalsina Points · L230 → L237](Linear-Regression-sklearn.md#L230)
 
 **📖 Read**
-- [ ] [01-Tokens-Tokenization-and-Embeddings.md](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L782) · **L782 → L1993** · §1.9 full class notes + Revision Notes
+- [ ] [01-Tokens-Tokenization-and-Embeddings.md](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L782) · **L782 → L2043** · §1.9 full class notes + Revision Notes
 
 **🎯 Focus**
 - Tokenization enduku; token types — word / character / subword; word-based ni LLMs enduku vaadavu
@@ -93,12 +93,12 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 - Semantic search; internal vs external embeddings; tokenizer case-sensitive aa?
 
 **✍️ Practice**
-- [ ] 🧪 Test Yourself — Section 1 → [01 · L1952 → L1989](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L1952)
+- [ ] 🧪 Test Yourself — Section 1 → [01 · L2002 → L2039](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L2002)
 - [ ] Tiktokenizer lo oka spelling mistake word type chesi split chudandi
 
 ### Day 3 · Fri 18 Dec — Transformer job + Attention 🎯
 
-**🔁 Warm-up:** [01 Revision Notes · L1930 → L1950](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L1930) + Day 2 weak Qs
+**🔁 Warm-up:** [01 Revision Notes · L1980 → L2000](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L1980) + Day 2 weak Qs
 
 **📖 Read**
 - [ ] [02-What-Transformer-Does-and-Why.md](Transformer-Next-Token-Prediction/02-What-Transformer-Does-and-Why.md#L1) · **L1 → L426** · full
