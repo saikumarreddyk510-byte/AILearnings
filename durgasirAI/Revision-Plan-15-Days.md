@@ -41,7 +41,7 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 | Day | Date | Topics | Where (file : lines) | Load |
 |---|---|---|---|---|
 | 1 | Wed 16 Dec | Linear Regression · Transformer README · Tokens §1.1–1.8 | LR 1–242 · T/README 1–82 · T/01 1–780 | ~1,070 lines · 2.5 h |
-| 2 | Thu 17 Dec | Tokens §1.9 — token types, Token ID vs Embedding, semantic search | T/01 782–2043 | ~1,260 · 3 h |
+| 2 | Thu 17 Dec | Tokens §1.9 — token types, Token ID vs Embedding, semantic search | T/01 782–2035 | ~1,250 · 3 h |
 | 3 | Fri 18 Dec | Transformer job · Whiteboard example · Attention, QKV, Softmax | T/02 1–426 · T/03 1–120 · T/04 1–451 | ~960 · 2.5 h |
 | 4 | Sat 19 Dec | GPT pipeline, GPU/TPU, Encoder side | T/04 453–1545 | ~1,090 · 2.5–3 h |
 | 5 | Sun 20 Dec | Decoder side + GPT connection | T/04 1547–2668 | ~1,120 · 2.5–3 h |
@@ -54,7 +54,7 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 | 12 | Sun 27 Dec | §18.4–18.7 — resume demo, branching, controlled chaining, variable injection | P 4039–5254 | ~1,220 · 3 h |
 | 13 | Mon 28 Dec | §19–24 — roles & serialization, Alpaca, ChatML, INST templates, structured output, sampling, injection, RAG prompting, tool calling | P 5258–7389 | ~2,130 · 4.5–5 h |
 | 14 | Tue 29 Dec | §25–27 ✅ (evals, advanced, prompt minimalism, token optimization) · n8n §1–4 — agents, agent vs agency, architecture | P 7393–8025 · N 1–880 | ~1,440 · 3.5 h |
-| 15 | Wed 30 Dec | n8n §5–7 — memory, builder mindset, automation flow ✅ · **Final review + mock interview** | N 884–2042 | ~1,150 + review · 4–4.5 h |
+| 15 | Wed 30 Dec | n8n §5–8 — memory, builder mindset, automation flow, dashboard ✅ · **Final review + mock interview** | N 884–2529 | ~1,650 + review · 5–5.5 h |
 
 **Total:** ~15,000 lines · ~38–40 hours (≈ 2.5 hrs/day).
 
@@ -84,7 +84,7 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 **🔁 Warm-up:** [LR §5 Gurthu Pettukovalsina Points · L230 → L237](Linear-Regression-sklearn.md#L230)
 
 **📖 Read**
-- [ ] [01-Tokens-Tokenization-and-Embeddings.md](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L782) · **L782 → L2043** · §1.9 full class notes + Revision Notes
+- [ ] [01-Tokens-Tokenization-and-Embeddings.md](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L782) · **L782 → L2035** · §1.9 full class notes + Revision Notes
 
 **🎯 Focus**
 - Tokenization enduku; token types — word / character / subword; word-based ni LLMs enduku vaadavu
@@ -93,12 +93,12 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 - Semantic search; internal vs external embeddings; tokenizer case-sensitive aa?
 
 **✍️ Practice**
-- [ ] 🧪 Test Yourself — Section 1 → [01 · L2002 → L2039](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L2002)
+- [ ] 🧪 Test Yourself — Section 1 → [01 · L1994 → L2031](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L1994)
 - [ ] Tiktokenizer lo oka spelling mistake word type chesi split chudandi
 
 ### Day 3 · Fri 18 Dec — Transformer job + Attention 🎯
 
-**🔁 Warm-up:** [01 Revision Notes · L1980 → L2000](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L1980) + Day 2 weak Qs
+**🔁 Warm-up:** [01 Revision Notes · L1972 → L1992](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L1972) + Day 2 weak Qs
 
 **📖 Read**
 - [ ] [02-What-Transformer-Does-and-Why.md](Transformer-Next-Token-Prediction/02-What-Transformer-Does-and-Why.md#L1) · **L1 → L426** · full
@@ -323,21 +323,23 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 - [ ] 🧪 Test Yourself — n8n → §1 [L179–216](n8n-automation/n8n-Automation.md#L179) · §2 [L410–447](n8n-automation/n8n-Automation.md#L410) · §3 [L613–650](n8n-automation/n8n-Automation.md#L613) · §4 [L834–871](n8n-automation/n8n-Automation.md#L834)
 - [ ] Small business inbox ki agent sketch cheyyandi: Input → Model → Tools → Action → [n8n §1.1 · L20 → L52](n8n-automation/n8n-Automation.md#L20)
 
-### Day 15 · Wed 30 Dec — Memory, Mindset, Automation Flow + FINAL REVIEW 🏁
+### Day 15 · Wed 30 Dec — Memory, Mindset, Automation Flow, Dashboard + FINAL REVIEW 🏁
 
 **🔁 Warm-up:** n8n Revision Notes → §1 [L160–177](n8n-automation/n8n-Automation.md#L160) · §2 [L390–408](n8n-automation/n8n-Automation.md#L390) · §3 [L595–611](n8n-automation/n8n-Automation.md#L595) · §4 [L815–832](n8n-automation/n8n-Automation.md#L815)
 
 **📖 Read**
 - [ ] [n8n-Automation.md](n8n-automation/n8n-Automation.md#L884) · **L884 → L1432** · §5 Memory, §6 Builder Mindset
 - [ ] [n8n-Automation.md](n8n-automation/n8n-Automation.md#L1436) · **L1436 → L2042** · §7 Automation Flow — coding vs platform, n8n name, beginner mistakes, interview Qs ([7.5 · L1601 → L1654](n8n-automation/n8n-Automation.md#L1601)), **node types** ([7.6 · L1656 → L1838](n8n-automation/n8n-Automation.md#L1656)), **cloud vs self-hosted** ([7.7 · L1840 → L1960](n8n-automation/n8n-Automation.md#L1840))
+- [ ] [n8n-Automation.md](n8n-automation/n8n-Automation.md#L2046) · **L2046 → L2529** · §8 Dashboard Mastery — workflow canvas, nodes, **node configuration panel** ([8.3 · L2158 → L2204](n8n-automation/n8n-Automation.md#L2158)), **execution logs / debugging** ([8.4 · L2206 → L2243](n8n-automation/n8n-Automation.md#L2206)), manual vs production, hands-on build, **class interview Qs** — multiple agents / LLMs, 1 canvas = 1 workflow, connecting workflows ([8.9 · L2316 → L2453](n8n-automation/n8n-Automation.md#L2316))
 
 **🎯 Focus**
 - Memory — LLM stateless; short-term vs long-term; n8n memory (Session ID, context window length)
 - Builder mindset — observe → repetitive → tools → workflow; common mistakes
 - Automation flow — coding vs platform automation; n8n = nodemation; **trigger vs action**; 4 beginner mistakes; **6 node families** (Trigger, App, HTTP, Data/Logic, Code, AI) + items / expressions; **cloud vs self-hosted** (Docker, privacy, maintenance)
+- Dashboard — canvas (drawing board, JSON behind) · nodes = steps (trigger / action / logic) · config panel (INPUT · Parameters + Settings · OUTPUT, fixed vs expression, credentials) · **Executions** for debugging · manual test vs active / production · agents tarvata actions, multiple agents / LLMs, **Execute Workflow** node (sub-workflows)
 
 **✍️ Practice**
-- [ ] 🧪 Test Yourself — n8n → §5 [L1062–1099](n8n-automation/n8n-Automation.md#L1062) · §6 [L1386–1423](n8n-automation/n8n-Automation.md#L1386) · §7 [L2005–2042](n8n-automation/n8n-Automation.md#L2005)
+- [ ] 🧪 Test Yourself — n8n → §5 [L1062–1099](n8n-automation/n8n-Automation.md#L1062) · §6 [L1386–1423](n8n-automation/n8n-Automation.md#L1386) · §7 [L2005–2042](n8n-automation/n8n-Automation.md#L2005) · §8 [L2492–2529](n8n-automation/n8n-Automation.md#L2492)
 
 **🏁 Final Review (~1.5 hrs)**
 - [ ] **Weak Topics Tracker** lo unna prati topic malli chadavandi (30 min)

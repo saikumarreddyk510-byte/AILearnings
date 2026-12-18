@@ -2042,3 +2042,488 @@ The n8n data (volume or Postgres database) and the encryption key — without th
 </details>
 
 ---
+
+## 8. n8n Dashboard Mastery — Editor lo 4 Main Parts 🖥️🧭 (Class)
+
+### 🧭 3D Diagram — Dashboard oka chupu lo
+
+![n8n Dashboard — Build → Configure → Run → Check — n8n Section 8 — editor lo 4 main parts: Canvas, Nodes, Config Panel, Execution Logs.](../images/3d-n8n-08-dashboard.png)
+
+**Gurtupettukovalsinavi:**
+- **Canvas** = drawing board — nodes ni drag chesi connect chestam.
+- **Node** = oka pani (task) · **Config Panel** = aa pani settings · **Execution Logs** = run lo em jarigindo record.
+- Build order: **Canvas lo nodes pettu → prati node configure → execute → logs check**.
+
+---
+
+> 🎓 **Class topic — n8n Dashboard Mastery.** n8n open chesthe kanipinche screen lo **4 important parts** nerchukuntam. ➕ = mana addition, ✏️ = correction / clarity.
+
+**Simple analogy 🏗️:** n8n dashboard ni oka **kitchen** laaga anukondi:
+
+| Dashboard part | Kitchen lo | Pani |
+|---|---|---|
+| **Workflow Canvas** | Kitchen counter (table) | Anni items ikkade pettukoni pani chestam |
+| **Nodes** | Okko vessel / appliance (mixer, stove, oven) | Prati okati oka pani chestundi |
+| **Node Configuration Panel** | Appliance knobs (temperature, time) | Aa appliance ela pani cheyyalo set chestam |
+| **Execution Logs** | CCTV recording | Vanta lo em jarigindo, ekkada maadipoyindo chudochu |
+
+### 8.1 Workflow Canvas 🎨 (Class)
+
+**Class notes:**
+- The workflow canvas is the **main workspace**.
+- This is where we **build automation workflows**.
+- Think of it like a **drawing board**.
+- You **drag nodes and connect** them here.
+- This area **shows how automation flows**.
+
+**Tenglish lo:** n8n lo kotha workflow open chesthe madhyalo kanipinche **pedda khaali area** ne canvas. Ikkade nodes pettukoni, vaati madhya **lines (connections)** geesi, data ye order lo vellalo chupistam. Canvas chusthe chaalu — workflow **left nundi right ki** ela flow avutundo ardham avutundi.
+
+```text
+[Gmail Trigger] ──▶ [IF: subject lo "invoice"?] ──true──▶ [Google Sheets: add row]
+                                               └─false─▶ [Do nothing]
+```
+
+👉 Ee picture laage canvas meeda boxes (nodes) + arrows (connections) kanipistayi.
+
+**➕ Canvas lo em em untayi (behind the scenes):**
+
+| Canvas feature | Em chestundi |
+|---|---|
+| **"+" button / `Tab` key** | **Nodes panel** open avutundi — node search chesi add cheyyochu |
+| **Connection dots** | Node ki **left dot = input**, **right dot = output**. Output dot nundi next node input dot ki drag chesthe connection |
+| **Multiple outputs** | IF node ki **true / false** 2 outputs, Switch ki ekkuva — branching ikkade kanipistundi |
+| **Zoom / Fit view** | Pedda workflow lo zoom in / out, "fit to view" tho mottam okesari |
+| **Sticky notes** | Canvas meeda notes raasukovachu — "ee part emi chestundi" ani team ki explain |
+| **Execute workflow button** | Canvas kinda — mottam workflow ni manual ga test run (paatha versions lo "Test workflow") |
+| **Node status** | Run tarvata node meeda **green tick + item count** (success) leda **red warning** (error) |
+
+**➕ Behind the scenes:** Canvas meeda manam chusedi drawing maatrame. Save chesthe n8n aa workflow ni **JSON** ga store chestundi — `nodes` list (prati node type, parameters, position) + `connections` (ye node output ye node input ki). Andukane workflow ni **copy (Ctrl+C) chesi vere workflow lo paste** cheyyochu, leda JSON file ga **download / import** cheyyochu — team tho share cheyyadaniki useful.
+
+```json
+{
+  "nodes": [
+    { "name": "Gmail Trigger", "type": "n8n-nodes-base.gmailTrigger", "position": [0, 0] },
+    { "name": "IF", "type": "n8n-nodes-base.if", "position": [220, 0] }
+  ],
+  "connections": {
+    "Gmail Trigger": { "main": [[{ "node": "IF", "type": "main", "index": 0 }]] }
+  }
+}
+```
+
+👉 Simplified example — real JSON lo parameters, ids kuda untayi. Point: **canvas = ee JSON ki visual picture**.
+
+**➕ Canvas tips:**
+- Nodes ni **left → right** order lo pettandi — chadavadaniki easy.
+- Node ki clear peru pettandi (F2 / double-click rename): "IF" kaadu, **"Is it an invoice?"**.
+- Pedda workflows lo **sticky notes** tho sections ki labels.
+
+### 8.2 Nodes 🧩 (Class)
+
+**Class notes:**
+- Nodes are the **building blocks** of workflows.
+- **Each node performs a task.**
+- Examples: sending email · calling API · processing data · triggering workflows.
+- In simple words: **Nodes = actions in automation.**
+
+**Tenglish lo:** LEGO blocks laaga — okko block chinnadi, kani vaati ni join chesthe pedda building. n8n lo kuda okko node **oka chinna pani** chestundi; nodes ni connect chesthe **pedda automation**.
+
+✏️ **Correction / clarity:** "Nodes = actions" ani class lo simple ga cheppaaru, kani **anni nodes actions kaadu**. Class example list lone "triggering workflows" undi — trigger node action kaadu, **start** chestundi. Correct ga:
+
+| Node role | Pani | Example |
+|---|---|---|
+| **Trigger node** | Workflow ni **start** chestundi (prati workflow lo first) | Schedule Trigger, Gmail Trigger, Webhook |
+| **Action node** | Bayati app lo **real pani** chestundi | Send email (Gmail), add row (Sheets), Slack message |
+| **Logic / Data node** | **Decide** chestundi leda data **marchutundi** | IF, Switch, Edit Fields, Merge, Code |
+
+👉 Better one-liner: **"Nodes = steps in automation"** — prati step oka pani.
+
+**Class examples ni node tho map chesthe:**
+
+| Class example | n8n node |
+|---|---|
+| Sending email | **Gmail / Send Email** node |
+| Calling API | **HTTP Request** node |
+| Processing data | **Edit Fields (Set)**, **Code**, **Filter** nodes |
+| Triggering workflows | **Schedule / Webhook / app Trigger** nodes |
+
+👉 Node families detail ga already [7.6 lo](#76-what-is-n8n--nodes--node-types--class) chusam — ikkada dashboard lo **vaati ni ela vaadalo** focus.
+
+**➕ Node ki 3 states (canvas meeda kanipistayi):**
+- **Normal** — inka run avvaledu.
+- **Success ✅** — green tick + "**3 items**" laaga output count.
+- **Error ❌** — red; click chesthe error message.
+- ➕ **Deactivated** — node select chesi `D` press chesthe disable (grey) — aa step skip chesi test cheyyadaniki.
+
+### 8.3 Node Configuration Panel ⚙️ (Class)
+
+**Class notes:**
+- When you **click a node**, you will see configuration settings.
+- This panel allows you to define: **inputs · parameters · settings**.
+- For example, in an **email node** you will configure: **recipient email · subject · message**.
+
+**Tenglish lo:** Canvas meeda node ni **double-click** chesthe pedda window open avutundi — idi **node configuration panel** (n8n docs lo "**Node Details View**"). Ikkade aa node **exact ga em cheyyalo** cheptam.
+
+**➕ Panel layout — 3 columns (idi chala important):**
+
+```text
+┌──────────────┬───────────────────────────┬──────────────┐
+│   INPUT      │   PARAMETERS | SETTINGS   │   OUTPUT     │
+│ (previous    │  Credential: my Gmail     │ (ee node     │
+│  node data)  │  To:      {{ $json.email }}│  run ayyaka  │
+│  name: Ravi  │  Subject: Welcome!        │  result)     │
+│  email: r@.. │  Message: Hi {{ $json.name }}│ id: 18f..   │
+│              │  [ Execute step ]         │ status: sent │
+└──────────────┴───────────────────────────┴──────────────┘
+```
+
+| Column | Em untundi |
+|---|---|
+| **INPUT (left)** | Mundu node nundi vachina data — Table / JSON / Schema views lo chudochu |
+| **Middle — Parameters tab** | Node pani details: credential, operation, fields (To, Subject, Message) |
+| **Middle — Settings tab** | Node behaviour: Retry On Fail, On Error (stop / continue), Always Output Data, Execute Once, Notes |
+| **OUTPUT (right)** | "Execute step" click chesaka ee node ichina result |
+
+✏️ **Clarity — "inputs define chestam" ante:** Input data ni manam type cheyyam — adi **mundu node nundi automatic ga vastundi**. Manam chesedi: input lo unna field ni **use / map** cheyyadam — INPUT side nundi field ni parameter box loki **drag & drop** chesthe n8n automatic ga `{{ $json.email }}` laanti **expression** pedutundi. Kaabatti correct ga: **"input data ni map chestam, parameters + settings define chestam."**
+
+**Class example — Email node configure:**
+
+| Field | Fixed value (same for all) | Expression (prati item ki different) |
+|---|---|---|
+| **Recipient email (To)** | `hr@company.com` | `{{ $json.email }}` — form lo vachina email |
+| **Subject** | `New application received` | `Application from {{ $json.name }}` |
+| **Message** | `Please check the sheet.` | `Hi {{ $json.name }}, thanks for applying!` |
+
+👉 **Fixed vs Expression:** parameter box lo **Fixed** ante same text prati saari; **Expression** ante data nundi dynamic value. 100 mandi form fill chesthe, expression tho 100 different personalised emails velthayi.
+
+**➕ Credentials — panel lo first step:** Gmail, Sheets laanti nodes ki mundu **credential** select / create cheyyali (Google login / API key). n8n daanni **encrypted** ga save chestundi — API key ni Message / URL field lo direct ga **eppudu type cheyyakandi**.
+
+**➕ Panel tips:**
+- Prati node configure chesaka **"Execute step"** (paatha peru "Test step") click — OUTPUT correct aa ani check, tarvata next node.
+- Trigger output ni **pin** (`P`) cheyyandi — malli malli real email pampakunda same test data tho pani.
+- Field peru marchipothe **Schema view** lo chusi drag cheyyandi — spelling mistakes undavu.
+
+### 8.4 Execution Logs 📜 (Class)
+
+**Class notes:**
+- Execution logs show **what happened during workflow execution**.
+- They help you understand: **which step ran successfully · which step failed · what data was processed**.
+- This is very useful for **debugging workflows**.
+
+**Tenglish lo:** Workflow okasari run avvadam = **oka execution**. Prati execution ki n8n **record** pettukuntundi — eppudu run ayyindi, entha time, success aa fail aa, prati node lo ye data vachindi, ye data bayataki vellindi. Idi **flight black box** laantidi — problem vachinappudu "em jarigindi?" ani tarvata chusukovachu.
+
+✏️ **Clarity — n8n UI lo peru:** n8n lo idi **"Executions"** ani untundi — (1) workflow top lo **Editor | Executions** tab, (2) left sidebar lo **Executions** (anni workflows vi okesari). Text lines "log file" laaga kaadu — **prati node data saved** untundi; execution open chesthe canvas laage kanipistundi, prati node click chesi aa roju data chudochu.
+
+**➕ Executions list lo em kanipistundi:**
+
+| Column | Ardham |
+|---|---|
+| **Status** | ✅ Success · ❌ Error · ⏳ Running · ⏸️ Waiting (Wait node) |
+| **Started at** | Eppudu run ayyindi |
+| **Run time** | Entha time pattindi |
+| **Mode / ID** | Manual (test) aa, trigger (production) aa · execution number |
+
+**➕ Debugging example — step by step:**
+
+> Workflow: **Form Trigger → Edit Fields → Gmail (send email)**. Customer form fill chesaru, kani email raaledu.
+
+1. **Executions** tab open → latest execution **❌ Error** ani undi.
+2. Click chesthe canvas — **Form Trigger ✅, Edit Fields ✅, Gmail ❌ (red)**.
+3. Gmail node click → error: `Invalid To header` laantidi.
+4. Gmail INPUT chusthe `email: ""` — **form lo email field khaali**!
+5. Fix: Form lo email ni **required** cheyyadam + Gmail mundu **IF node** (email empty kaadu ani check).
+6. ➕ **"Debug in editor"** / copy to editor — aa failed run data ni editor loki techi, fix chesi, same data tho malli test.
+
+👉 Logs lekapothe "email raaledu" ani maatrame telustundi; logs tho **ekkada (Gmail node), enduku (empty email)** exact ga telustundi.
+
+**➕ Production lo important points:**
+- **Error Workflow:** workflow settings lo oka separate "error workflow" set cheyyochu — **Error Trigger** node tho start ayyi, fail ayinappudu Slack / email alert pampistundi. Manam executions list roju chudakkarledu.
+- **Retry On Fail:** API temporary ga down aithe node Settings lo retry on — 2–3 saarlu automatic try.
+- **Saved executions limit:** executions data space teeskuntundi — n8n paatha executions ni konni rojula tarvata **auto-delete (prune)** chestundi; workflow settings lo successful / failed / manual executions save cheyyala vadda ani choose cheyyochu.
+- **Privacy:** executions lo **real customer data** (emails, phone numbers) save avutundi — evaru access chestaro jagratta.
+
+### 8.5 ➕ Dashboard lo Migatha Parts — Full Map 🗺️
+
+Class lo 4 main parts chusam. n8n open chesthe inka ivi kuda kanipistayi:
+
+| Part | Ekkada | Em chestundi |
+|---|---|---|
+| **Overview / Workflows list** | Left sidebar | Anni workflows list — create, search, open |
+| **Credentials** | Left sidebar | Saved logins / API keys — okasari create, anni workflows lo reuse |
+| **Executions** | Left sidebar | Anni workflows execution history okka chota |
+| **Templates** | Left sidebar | Ready-made workflows — import chesi modify (beginners ki best start) |
+| **Workflow name + tags** | Top bar | Peru, tags (eg `hr`, `marketing`) — organise cheyyadaniki |
+| **Save** | Top bar | `Ctrl+S` — save cheyyakapothe changes pothayi |
+| **Active / Publish toggle** | Top right | Idi on chesthe ne **trigger automatic ga** pani chestundi (kotha versions lo "Publish") |
+| **Editor ⇄ Executions tabs** | Top center | Build view ⇄ ee workflow run history |
+| **Settings (workflow)** | Top "…" menu | Timezone, error workflow, execution save options |
+
+**➕ Manual test vs Production run — beginners ki biggest confusion:**
+
+| | Manual (test) | Production (active) |
+|---|---|---|
+| Ela start | "Execute workflow" / "Execute step" button | Trigger event (new email, schedule) automatic ga |
+| Workflow active kavala? | Kaadu | **Avunu** — Active / Publish on |
+| Ekkada chudali | Canvas meeda direct ga node output | **Executions** tab |
+| Webhook URL | **Test URL** | **Production URL** |
+
+### 8.6 ➕ Hands-on — 4 Parts Kalipi Oka Workflow Build 🛠️
+
+**Goal:** Website "Contact us" form fill chesthe → sales team ki email.
+
+| Step | Dashboard part | Em chestam |
+|---|---|---|
+| 1 | **Canvas** | Kotha workflow → "+" → **n8n Form Trigger** add. Fields: name, email, message |
+| 2 | **Nodes** | Form Trigger output dot nundi drag → **Gmail** node → operation **Send** |
+| 3 | **Config Panel** | Gmail lo credential select · To: `sales@company.com` · Subject: `New lead: {{ $json.name }}` · Message: `{{ $json.message }}` |
+| 4 | **Execute** | Form trigger ni test chesi sample form fill → Gmail **Execute step** → OUTPUT lo email sent ✅ |
+| 5 | **Activate** | Save + **Active / Publish** on — ippudu real form submissions ki automatic |
+| 6 | **Execution Logs** | Repu **Executions** tab lo chusi anni runs ✅ aa ani check |
+
+👉 Ee 6 steps ne **prati n8n workflow** ki pattern: **Canvas → Nodes → Configure → Test → Activate → Monitor**.
+
+### 8.7 ➕ Beginner Mistakes — Dashboard lo ❌
+
+| Mistake | Em avutundi | Fix |
+|---|---|---|
+| Save cheyyakunda tab close | Mottam pani pothundi | `Ctrl+S` alavatu |
+| Active / Publish cheyyaledu | Test lo pani chesindi, real ga run avvadu | Top right toggle on |
+| Anni nodes okesari add chesi tarvata test | Error ekkada undo telidu | **Prati node add chesaka Execute step** |
+| Field peru type chesi (`emial`) | Empty value, silent fail | INPUT nundi **drag & drop** |
+| Executions chudakunda "pani cheyyatledu" | Guessing | **Executions tab** lo red node chudandi |
+| API key Message / URL lo type | Executions lo, JSON export lo key leak | **Credentials** lo matrame |
+
+### 8.8 ➕ Interview Questions 🎤
+
+**Q1. What is the workflow canvas in n8n?**
+The main workspace where you build workflows — you add nodes, connect them, and see how data flows from the trigger to the final action. Saved as workflow JSON behind the scenes.
+
+**Q2. What is a node? Are all nodes actions?**
+A node is a building block that performs one task. Not all are actions: trigger nodes start the workflow, action nodes do work in apps, and logic / data nodes decide or transform data.
+
+**Q3. What can you configure in a node's configuration panel?**
+Credentials, parameters (for example To, Subject, Message in an email node), and settings like retry on fail and error behaviour. The panel also shows input data from the previous node and the node's output after you execute it.
+
+**Q4. What is the difference between a fixed value and an expression in a node parameter?**
+A fixed value is the same for every run. An expression like `{{ $json.email }}` takes the value from the incoming data, so it changes per item.
+
+**Q5. How do you debug a failed n8n workflow?**
+Open the Executions tab, open the failed execution, find the red node, read its error and check its input data. Fix the cause, test with the same data (pin or debug in editor), and add an error workflow or retries for production.
+
+**Q6. Your workflow works when you click "Execute workflow" but not automatically. Why?**
+It is probably not active / published, or it uses the test webhook URL instead of the production one.
+
+### 8.9 Interview Questions (Class) 🎤
+
+#### 🧭 3D Diagram — Oka workflow lo em em pettochu?
+
+![n8n — What Can One Workflow Hold? — n8n Section 8.9 — class interview Qs: agents, LLMs, workflows ela combine cheyyochu.](../images/3d-n8n-08b-workflow-combinations.png)
+
+**Gurtupettukovalsinavi:**
+- Agent tarvata **action nodes** · **multiple agents** · **multiple LLMs** — anni **YES** (prati okati separate node).
+- **1 canvas = 1 workflow** — okka canvas lo 2 workflows **NO**.
+- Workflows ni **connect** cheyyochu — **Execute Workflow** node (parent → sub-workflow).
+
+> 🎓 Class lo cheppina interview questions. (Question 1–3 ee screenshot lo levu — Question 4 nundi start.) Prati question ki class answer + ➕ detailed explanation.
+
+---
+
+**Question 4 — Why is the configuration panel important?**
+
+**Class answer:** It allows users to **configure node parameters** and **define workflow behavior**.
+
+**➕ Detailed ga:** Node ni canvas meeda pettadam = "email pampu" ani cheppadam matrame. **Evariki, em subject, em message** — ivanni config panel lone cheptam. Panel lekapothe node ki em cheyyalo teliyadu. 3 reasons:
+
+| Reason | Example |
+|---|---|
+| **Node exact pani set chestundi** (parameters) | Gmail: To, Subject, Message · Sheets: which sheet, which columns |
+| **Workflow behaviour control** (settings) | Retry On Fail, On Error → stop / continue, Execute Once |
+| **Data connect chestundi** (input → expressions) | `{{ $json.email }}` — mundu node data ni ee node lo vaadadam |
+| ➕ **Test + debug ikkade** | INPUT / OUTPUT side-by-side, **Execute step** — ee node correct aa ani ventane check |
+
+**🎤 Interview lo ela cheppali:** *"The configuration panel is where a node becomes useful. It sets the node's parameters and credentials, maps data from previous nodes using expressions, controls behaviour like retries and error handling, and shows input and output so each step can be tested."*
+
+---
+
+**Q — Can we add more action nodes after an AI agent?**
+
+**Class answer:** **Yes.**
+
+```text
+Chat Trigger ──▶ AI Agent ──▶ Google Sheets (Save data) ──▶ WhatsApp (Send Message)
+```
+
+**➕ Ela pani chestundi (behind the scenes):**
+1. **Chat Trigger** — user message vastundi (eg *"I want to book a demo, my number 98xxxxxx"*).
+2. **AI Agent** — LLM message ardham chesukoni reply / details create chestundi. Agent output **`output`** ane field lo untundi.
+3. **Google Sheets** — config panel lo column ki `{{ $json.output }}` (leda extracted name, phone) map chesi **row save**.
+4. **WhatsApp** — `{{ $('When chat message received').item.json.chatInput }}` laanti expressions tho mundu nodes data teeskoni **message send**.
+
+👉 Agent **brain**, tarvata nodes **hands** — agent decide chesindi, migatha nodes aa decision ni real world lo chestayi.
+
+**➕ Important design choice — "after the agent" vs "agent tools":**
+
+| | Agent **tarvata** nodes (class flow) | Agent ki **tools** ga ivvadam |
+|---|---|---|
+| Ela connect | Agent output → next node (main line) | Agent kinda **Tool** slot lo Sheets / WhatsApp tool |
+| Eppudu run | **Prati saari** — fixed order | Agent **avasaram ani decide** chesinappude |
+| Use when | Prati chat ni save cheyyali (logging) | "Booking unte matrame sheet lo raayi" — decision kavali |
+
+**➕ Real-world cautions:**
+- n8n lo **WhatsApp Business Cloud** node — Meta business account + approved number kavali; personal WhatsApp tho kaadu.
+- Agent output **free text** — Sheets lo clean columns kavali ante agent ki **structured output (JSON)** adagandi, leda madhyalo **Edit Fields** node.
+- Chat Trigger lo reply "last node finish" ayyaka ichhe setting unte, chat lo **last node (WhatsApp) output** kanipistundi, agent reply kaadu — chat reply kavali ante response setting / node order jagratta ga set cheyyandi.
+
+---
+
+**Q — Can we take multiple AI agents in a single workflow?**
+
+**Class answer:** **Yes.**
+
+**➕ 3 common patterns:**
+
+| Pattern | Flow | Real example |
+|---|---|---|
+| **Sequential (chain)** | Agent 1 → Agent 2 | **Researcher agent** info collect → **Writer agent** blog raastundi |
+| **Router (specialists)** | Trigger → Switch / classifier → Agent A **or** Agent B | Support: **billing agent**, **technical agent**, **sales agent** — question type batti |
+| **Agent as a tool** | Main agent → (tool) sub-agent | **Manager agent** avasaram aithe "research agent" ni tool laaga call |
+
+**➕ Enduku multiple agents?** Okka pedda agent ki 20 tools + pedda prompt isthe confuse avutundi. Chinna, **focused agents** (okko daniki oka role + konni tools) — **accurate, test cheyyadaniki easy, cheap models vaadochu**. Idi Prompt decomposition idea ne ([Prompting](../Prompting.md) lo chusam) — pedda pani ni chinna parts ga.
+
+**⚠️ Caution:** prati agent = extra LLM calls → **cost + time** perugutayi. Okka agent tho ayye pani ki 3 agents pettakandi.
+
+---
+
+**Q — Can we use multiple LLMs in a single workflow?**
+
+**Class answer:** **Yes (of course, in different nodes).**
+
+**➕ Ela:** n8n lo prati **AI Agent / Basic LLM Chain** node ki kinda **Chat Model** sub-node connect chestam. Kaabatti:
+
+```text
+Chat Trigger ──▶ AI Agent 1 (Chat Model: Groq Llama — fast, cheap: classify)
+             ──▶ AI Agent 2 (Chat Model: OpenAI GPT — detailed reply)
+```
+
+| Enduku different LLMs? | Example |
+|---|---|
+| **Cost** | Easy classification ki cheap / fast model, final answer ki strong model |
+| **Speed** | Groq laanti fast model — quick steps ki |
+| **Strength** | Code ki okati, long writing ki okati, Telugu / multilingual ki inkokati |
+| **Privacy** | Sensitive data ki self-hosted model (Ollama), migatha vaatiki cloud |
+
+✏️ **Clarity:** "different nodes lo" ane point important — **okka agent node ki okka main Chat Model** connect avutundi. Multiple LLMs kavali ante **multiple agent / chain nodes**. (➕ Kotha n8n versions lo agent ki **fallback model** option kuda undi — main model fail aithe backup model — kani adi kuda okasari okka model ye answer istundi.)
+
+---
+
+**Q — Is it possible to define multiple workflows in the same canvas?**
+
+**Class answer:** **No.**
+
+**➕ Enduku:** n8n lo **1 canvas = 1 workflow**. Prati workflow ki own **name, save, Active / Publish toggle, settings, execution history** untayi — ivi canvas level lo ne. Kotha workflow kavali ante **new workflow** create (kotha canvas).
+
+✏️ **Clarity (tricky interview point):** Technically okka canvas lo **2 separate, connect avvani chains** pettochu (2 trigger nodes kuda) — kani n8n daanni **2 workflows ga kaadu, okka workflow ga** ne treat chestundi: okkate save, okkate activate, executions kalisipotayi. Andukane **recommend cheyyaru** — separate workflows ga cheyyandi.
+
+---
+
+**Q — Is it possible to connect two workflows?**
+
+**Class answer:** **Yes.**
+
+**➕ Ela — 3 ways:**
+
+| Way | Ela | Use |
+|---|---|---|
+| **Execute Workflow node** (main way) | Parent lo **Execute Workflow** node → child workflow **"When Executed by Another Workflow"** trigger tho start | Reusable sub-workflows |
+| **Webhook + HTTP Request** | Child lo **Webhook** trigger, parent lo **HTTP Request** aa URL ki | Vere n8n server / external system nundi kuda call |
+| **Agent tool** | AI Agent ki **Call n8n Workflow Tool** — agent avasaram aithe sub-workflow run | Agent ki custom tool |
+
+```text
+Parent: Form Trigger ──▶ Edit Fields ──▶ Execute Workflow ("Send Welcome Kit") ──▶ Slack
+Child  ("Send Welcome Kit"): When Executed by Another Workflow ──▶ Gmail ──▶ Sheets
+```
+
+**➕ Data ela velthundi:** Parent nundi **items** child ki input ga velthayi; child **last node output** parent ki return avutundi (wait option on unte). Wait off chesthe parent aagakunda munduku velthundi (fire-and-forget).
+
+**➕ Enduku connect cheyyali (real projects):**
+- **Reuse** — "send email + log to sheet" logic ni 10 workflows lo copy cheyyakunda okka sub-workflow.
+- **Chinna, clean workflows** — 80 nodes okka canvas lo kanna, 4 workflows × 20 nodes — chadavadaniki, debug cheyyadaniki easy.
+- **Error handling** — oka workflow fail aithe **Error Trigger** workflow automatic ga run (8.4 lo chusam) — idi kuda workflows connect avvadame.
+
+**🎤 Interview lo ela cheppali:** *"One canvas holds one workflow, but workflows can call each other. The usual way is the Execute Workflow node in the parent and the 'When Executed by Another Workflow' trigger in the child. This lets you build reusable sub-workflows, keep each workflow small, and give AI agents workflows as tools."*
+
+### 📝 Revision Notes — Section 8
+
+**⭐ Important Points**
+- **Workflow Canvas (class):** main workspace · workflows build chese chota · **drawing board** · nodes drag + connect · automation flow chupistundi. ➕ Behind the scenes = workflow **JSON** (nodes + connections).
+- **Nodes (class):** workflows ki **building blocks** · **each node performs a task** — sending email, calling API, processing data, triggering workflows. ✏️ "Nodes = actions" kaadu — **Trigger / Action / Logic** 3 roles; better: **nodes = steps**.
+- **Node Configuration Panel (class):** node click → settings · inputs, parameters, settings · email node: recipient, subject, message. ➕ Layout = **INPUT | Parameters + Settings | OUTPUT**. ✏️ Input data mundu node nundi vastundi — manam **map** chestam (drag → `{{ $json.field }}`).
+- **Execution Logs (class):** execution lo em jarigindo chupistundi · success step, failed step, processed data · **debugging** ki. ➕ UI lo peru **Executions**; error workflow, retry on fail, data pruning, privacy.
+- ➕ Manual test (button, test URL) vs Production (active / publish, trigger, production URL).
+- **Class interview Qs (8.9):** config panel = node parameters + workflow behaviour · agent tarvata action nodes **YES** (Chat Trigger → AI Agent → Sheets → WhatsApp) · multiple agents **YES** · multiple LLMs **YES** (different nodes) · multiple workflows in same canvas **NO** (1 canvas = 1 workflow) · connect two workflows **YES** — ➕ **Execute Workflow** node + "When Executed by Another Workflow" trigger.
+
+**💡 Tips**
+- Left → right layout, clear node names, sticky notes.
+- Prati node tarvata **Execute step**; trigger data **pin**.
+- Fields ni type cheyyakunda **drag & drop**.
+- Templates nundi start chesi modify — fast learning.
+
+**❌ Common Mistakes**
+- Save / Activate marchipovadam.
+- Mottam build chesi chivarlo okesari test.
+- API keys parameters lo type cheyyadam — **Credentials** vaadandi.
+- Failures ki Executions chudakunda guess cheyyadam.
+
+**🎤 Interview Q:** *What are the main parts of the n8n editor?*
+→ Workflow canvas (build + connect nodes), nodes (each performs a task), node configuration panel (input, parameters / settings, output), and executions (history of runs — which step succeeded, which failed, what data — used for debugging).
+
+<details>
+<summary>📸 Class notes screenshots</summary>
+
+![n8n Dashboard Mastery — 1. Workflow Canvas: the workflow canvas is the main workspace. This is where we build automation workflows. Think of it like a drawing board. You drag nodes and connect them here. This area shows how automation flows](../images/n8n-dashboard-1-workflow-canvas.png)
+![2. Nodes: nodes are the building blocks of workflows. Each node performs a task. Examples — sending email, calling API, processing data, triggering workflows. In simple words: Nodes = actions in automation](../images/n8n-dashboard-2-nodes.png)
+![3. Node Configuration Panel: when you click a node, you will see configuration settings. This panel allows you to define inputs, parameters, settings. For example, in an email node you will configure recipient email, subject, message](../images/n8n-dashboard-3-node-config-panel.png)
+![4. Execution Logs: execution logs show what happened during workflow execution. They help you understand which step ran successfully, which step failed, what data was processed. This is very useful for debugging workflows](../images/n8n-dashboard-4-execution-logs.png)
+![Question 4 — why is the configuration panel important? It allows users to configure node parameters and define workflow behavior. Can we add more action nodes after AI agent? Yes — chat trigger → AI agent → Google Sheets (save data) → WhatsApp (send message). Can we take multiple AI agents in a single workflow? Yes. Can we use multiple LLMs in a single workflow? Yes, of course in different nodes](../images/n8n-dashboard-5-interview-questions.png)
+![Is it possible to define multiple workflows in the same canvas? No. Is it possible to connect two workflows? Yes](../images/n8n-dashboard-6-workflows-canvas-connect.png)
+
+</details>
+
+### 🧪 Test Yourself — Section 8 (15 Interview Questions)
+
+1. What is the workflow canvas? Give the class analogy.
+2. How do you connect two nodes on the canvas?
+3. How is a workflow stored behind the scenes?
+4. What is a node? Give 4 class examples of tasks.
+5. Why is "Nodes = actions" not fully correct?
+6. Name the 3 roles a node can have, with one example each.
+7. How do you open a node's configuration panel, and what are its 3 columns?
+8. What is the difference between the Parameters tab and the Settings tab?
+9. In an email node, which 3 fields do you configure (class)?
+10. Fixed value vs expression — explain with an example.
+11. Where should API keys go in n8n, and why?
+12. What is an execution? What do execution logs tell you?
+13. Walk through how you would debug a workflow where the email was not sent.
+14. Manual test run vs production run — 3 differences.
+15. What is an error workflow and when would you use it?
+
+<details>
+<summary>✅ Answers (first try yourself, then open)</summary>
+
+1. Workflows build chese main workspace — **drawing board** laaga; nodes drag + connect.
+2. Mundu node **right (output) dot** nundi next node **left (input) dot** ki drag.
+3. **JSON** ga — nodes list (type, parameters, position) + connections.
+4. Workflow lo oka pani chese building block — sending email, calling API, processing data, triggering workflows.
+5. Trigger nodes **start** chestayi, logic nodes **decide** chestayi — anni actions kaadu; nodes = steps.
+6. Trigger (Schedule Trigger) · Action (Gmail send) · Logic / Data (IF, Edit Fields).
+7. Node **double-click** → INPUT | Parameters + Settings | OUTPUT.
+8. Parameters = node **em** cheyyali (To, Subject); Settings = **ela** behave (retry, on error, execute once).
+9. Recipient email, subject, message.
+10. Fixed = prati saari same (`hr@company.com`); expression = data nundi (`{{ $json.email }}`) — prati item ki different.
+11. **Credentials** lo — encrypted ga save, reuse, executions / export lo leak avvadu.
+12. Workflow okka run = execution; ye step success, ye step fail, ye data process ayyindo.
+13. Executions → failed run → red node → error + INPUT data chudu → cause fix → same data tho re-test → IF check / retry add.
+14. Button vs trigger · inactive OK vs active / publish kavali · test URL vs production URL (results canvas lo vs Executions tab lo).
+15. **Error Trigger** tho start ayye separate workflow — vere workflow fail ayinappudu alert (Slack / email) pampistundi; production lo.
+
+</details>
