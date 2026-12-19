@@ -1576,17 +1576,9 @@ User query: **`"I forgot my login PIN"`**
 
 ##### Semantic search — step by step
 
-```text
-        ─── OKKA SAARI (indexing) ───                      ─── PRATHI QUERY KI (search) ───
+![Semantic Search — step by step: OKKA SAARI indexing — Documents → 1 Chunking → 2 Embedding model (all-MiniLM-L6-v2, 384 numbers) → 3 Vector Database (Chroma / FAISS / Pinecone). PRATHI QUERY KI search — User query "I forgot my login PIN" → 4 SAME embedding model → Query vector → 5 Similarity search (cosine, stored chunk vectors tho compare) → 6 Top-k results (Doc 1, Doc 3) → user ki / LLM ki (RAG)](../images/3d-tokens-semantic-search-flow.png)
 
-[Documents]                                           [User query: "I forgot my login PIN"]
-    ↓ 1. Chunking (chinna pieces)                          ↓ 4. SAME embedding model
-[Chunks]                                              [Query vector: 384 numbers]
-    ↓ 2. Embedding model                                   ↓ 5. Similarity search (cosine)
-[Prathi chunk ki oka vector — 384 numbers]  ←──────── compare ────────┘
-    ↓ 3. Store                                             ↓ 6. Top-k results
-[Vector Database (Chroma / FAISS / Pinecone)]         [Doc 1, Doc 3]  → user ki / LLM ki (RAG)
-```
+> 👆 **Paina row** (Steps 1–3) = documents ni **okka saari** ready cheyyadam · **Kinda row** (Steps 4–6) = **prathi query ki** jarigedi · Blue curved arrow = query vector ni **stored chunk vectors** tho compare.
 
 **Step 1 — Chunking:** Peddha documents ni chinna pieces (chunks) ga — paragraph laaga (mee `RAG/chunking/` folder lo chusina splitters).
 
