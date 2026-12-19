@@ -40,8 +40,8 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 
 | Day | Date | Topics | Where (file : lines) | Load |
 |---|---|---|---|---|
-| 1 | Wed 16 Dec | Linear Regression · Transformer README · Tokens §1.1–1.8 | LR 1–242 · T/README 1–82 · T/01 1–780 + Q bank 2040–2590 | ~1,070 lines + 240 Qs · 3–3.5 h |
-| 2 | Thu 17 Dec | Tokens §1.9 — token types, Token ID vs Embedding, semantic search | T/01 782–2031 + Q bank 2592–2659 | ~1,250 + 30 Qs · 3–3.5 h |
+| 1 | Wed 16 Dec | Linear Regression · Transformer README · Tokens §1.1–1.8 | LR 1–242 · T/README 1–82 · T/01 1–780 + Q bank 2041–2591 | ~1,070 lines + 240 Qs · 3–3.5 h |
+| 2 | Thu 17 Dec | Tokens §1.9 — token types, Token ID vs Embedding, semantic search | T/01 782–2031 + Q bank 2593–2660 | ~1,250 + 30 Qs · 3–3.5 h |
 | 3 | Fri 18 Dec | Transformer job · Whiteboard example · Attention, QKV, Softmax | T/02 1–426 · T/03 1–120 · T/04 1–451 | ~960 · 2.5 h |
 | 4 | Sat 19 Dec | GPT pipeline, GPU/TPU, Encoder side | T/04 453–1545 | ~1,090 · 2.5–3 h |
 | 5 | Sun 20 Dec | Decoder side + GPT connection | T/04 1547–2668 | ~1,120 · 2.5–3 h |
@@ -78,7 +78,7 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 **✍️ Practice**
 - [ ] LR class code — hours maarchi marks predict cheyyandi → [LR §3 · L136 → L211](Linear-Regression-sklearn.md#L136)
 - [ ] tiktoken tho mee peru / oka sentence encode → decode → [01 §1.5 · L314 → L414](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L314) · [01 §1.8 · L656 → L780](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L656)
-- [ ] 🎤 Interview Question Bank — §1.1 → §1.8 (30 Qs each, 240 total) → [01 · L2040 → L2590](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L2040)
+- [ ] 🎤 Interview Question Bank — §1.1 → §1.8 (30 Qs each, 240 total) → [01 · L2041 → L2591](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L2041)
 
 ### Day 2 · Thu 17 Dec — Tokens & Embeddings deep 🔤
 
@@ -95,7 +95,7 @@ Linear Regression  →  Transformers  →  Prompting  →  n8n AI Agents  →  F
 
 **✍️ Practice**
 - [ ] 🧪 Test Yourself — Section 1 → [01 · L1994 → L2031](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L1994)
-- [ ] 🎤 Interview Question Bank — §1.9 (30 Qs) → [01 · L2592 → L2659](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L2592)
+- [ ] 🎤 Interview Question Bank — §1.9 (30 Qs) → [01 · L2593 → L2660](Transformer-Next-Token-Prediction/01-Tokens-Tokenization-and-Embeddings.md#L2593)
 - [ ] Tiktokenizer lo oka spelling mistake word type chesi split chudandi
 
 ### Day 3 · Fri 18 Dec — Transformer job + Attention 🎯
