@@ -1580,6 +1580,21 @@ User query: **`"I forgot my login PIN"`**
 
 > 👆 **Paina row** (Steps 1–3) = documents ni **okka saari** ready cheyyadam · **Kinda row** (Steps 4–6) = **prathi query ki** jarigedi · Blue curved arrow = query vector ni **stored chunk vectors** tho compare.
 
+> ➕ **Doubt: RAG lo store chesetappudu, retrieve chesetappudu same model vaadala?**
+>
+> RAG lo **2 different models** untayi — kalapakandi:
+>
+> | Model | Pani | Same undala? |
+> |---|---|---|
+> | **Embedding model** (eg `all-MiniLM-L6-v2`) | Text → vector — docs store (Steps 1–3) + query (Step 4) | ✅ **Must be same** — store ki, search ki okate |
+> | **LLM** (eg GPT, Claude, Groq Llama) | Retrieved chunks chadivi **answer raastundi** | ❌ **Any LLM** — free choice |
+>
+> - **Embedding enduku same?** Prathi embedding model ki **own "meaning map"** — model A vector ni model B tho compare = Hyderabad map coordinates ni Chennai map lo chudadam. Dimensions veru aithe (384 vs 1536) **error**; same aithe error raadu kani **results silently wrong** — idi inka danger.
+> - **LLM enduku free?** LLM ki **vectors pampam** — retrieve ayina chunks **plain text** ga velthayi (`Context: ... Question: ...`). Kaabatti GPT nundi Claude ki maarchina DB re-build avasaram ledu.
+> - ⚠️ **Embedding model maarchithe** (kotha version aina) — **anni docs malli embed chesi** DB rebuild. Model peru DB metadata / config lo save cheyyandi.
+>
+> **One-liner:** *Embedding model = store lo, search lo same (same map). LLM = edaina — adi text matrame chaduvutundi.*
+
 **Step 1 — Chunking:** Peddha documents ni chinna pieces (chunks) ga — paragraph laaga (mee `RAG/chunking/` folder lo chusina splitters).
 
 **Step 2 — Embedding:** Prathi chunk ni **embedding model** ki isthe — **motham sentence ki okka vector** vastundi.
@@ -1746,16 +1761,9 @@ d2_big  = [1.0, 9.0, 0.0]        (d2 × 10 — refund doc, chala peddadi — mea
 | **Plain dot product** (ekkuva = daggara) | 1.44 | 2.88 | 0.18 | **1.80** | Peddha irrelevant doc (refund, 1.80) correct doc (1.44) ni **beat** chestundi ❌ |
 | **Cosine similarity** (ekkuva = daggara) | **0.99** | **0.99** | 0.16 | **0.16** | Length maarina score maaradu — meaning matrame ✅ |
 
-```text
-           security/password ↑
-                             │      • d1_long  (peddadi, kaani SAME direction)
-                             │    ↗
-                             │  • d1
-                             │↗  • q      ← q, d1, d1_long — chinna angle (θ ≈ 8°) → cos ≈ 0.99
-                             │↗
-                             └───────────────────→ login/account
-   (d2 "money" direction lo — q tho peddha angle → cos ≈ 0.16)
-```
+![Cosine similarity 3D — toy vectors on axes login/account, money/payment, security/password. q "forgot my login PIN", d1 password reset and d1_long (2x longer, same direction) point almost the same way — angle about 8 degrees, cosine 0.99 for both. d2 refund policy points toward money — angle about 81 degrees, cosine 0.16](../images/3d-tokens-cosine-angle.png)
+
+> 👆 **q, d1, d1_long** — okate direction (θ ≈ 8°) → cosine **0.99** · d1_long 2x podavu unna score maaradu · **d2** money vaipu (θ ≈ 81°) → **0.16**.
 
 **Oka line lo:** Euclidean / dot product **length** ki mosapotayi; cosine **angle** matrame chustundi — angle = meaning.
 
@@ -2019,6 +2027,634 @@ Anni lowercase chesthe — ee info **pothundi**, model **correct code** kaani, *
 13. Rendu vectors madhya angle — direction similarity; meaning similarity measure.
 14. Different models different vector spaces — compare cheyyalem.
 15. GPT/Claude/Llama cased — "Hello" vs "hello" veru tokens; meaning (Apple vs apple) preserve.
+
+</details>
+
+---
+
+## 🎤 Interview Question Bank — Section 1.1 to 1.9 (30 Qs each)
+
+> **Ela vaadali:** Prathi section ki 30 questions. Modata **answer chudakunda** aloud (English lo) cheppandi, tarvata **✅ Answers** open chesi check cheyyandi. Miss ayinavi Revision Plan lo **Weak Topics Tracker** lo raayandi.
+> Questions interview style lo **English**; answers short **Tenglish** lo.
+
+### 1.1 Token vs Word — 30 Questions
+
+1. What is a token in an LLM?
+2. Why can't a model work directly with raw text?
+3. Does an LLM generate text word by word? Explain.
+4. How many forward passes does the model need to write "unbelievable" as `un` + `believ` + `able`?
+5. Why does generated text appear word by word on screen?
+6. What is the rough rule for tokens vs words in English?
+7. About how many tokens are 100 English words?
+8. Is "Hyderabad" one token? What does that mean for cost?
+9. Why do frequent English words usually become a single token?
+10. Which kinds of text usually split into many tokens?
+11. Why is Telugu / Hindi text slower and costlier for an LLM?
+12. Are `" help"` and `"help"` the same token? Why?
+13. What is the "strawberry problem"?
+14. Why does an LLM struggle to count letters in a word?
+15. What does "tokens per second" measure?
+16. How is API billing calculated?
+17. Why did Durga Sir's board example (`Hi How can I Help you`) show tokens equal to words?
+18. Is a token always smaller than a word?
+19. Can one token contain a space? Give an example.
+20. Is the unit of generation a word or a token?
+21. What is the first thing a model does with your text?
+22. What comes after tokenization — before the model sees anything?
+23. Give an example of a word that becomes 3 tokens.
+24. How does tokenization affect the context window?
+25. If a prompt has 750 English words, about how many tokens should you expect?
+26. Why should a developer care about token count?
+27. What is one softmax pick per token?
+28. Why does speed differ between English and Telugu output?
+29. Explain "Model generates one token at a time" in one line.
+30. What is the one-line summary of Section 1.1?
+
+<details>
+<summary>✅ Answers — 1.1</summary>
+
+1. AI chadive **smallest text unit** — full word, word piece, space+word, punctuation edaina avvochu.
+2. Model ki **numbers matrame** telusu — text ni tokens → IDs ga marchali.
+3. **Kaadu** — token by token; oka word chala tokens avvochu.
+4. **3** — prathi token ki oka run (forward pass + softmax pick).
+5. Tokens chala fast ga okkokati vastayi kabatti word laaga kanipistundi.
+6. **1 token ≈ 0.75 word** (English).
+7. **~130 tokens**.
+8. Kaadu — `Hyder` + `abad` = **2 tokens**, rendintiki charge.
+9. Training text lo chala saarlu vachayi — vocabulary lo **full ga** unnayi.
+10. Rare words, names, numbers, Telugu/Hindi text, code symbols.
+11. Oke word ki **4–5 tokens** — ekkuva steps, ekkuva cost.
+12. **Kaadu** — space kuda token lo bhaagam, **veru IDs**.
+13. `strawberry` lo `r` count LLM thappu cheptundi — letters chudadu, `str|aw|berry` chunks matrame.
+14. Model **tokens** chustundi, individual letters kaadu.
+15. Model okka second lo enni **tokens** generate chestundo (words kaadu).
+16. **Tokens** meeda — input + output tokens.
+17. Avi anni **common** words — okko word oke token (lucky case, teaching kosam).
+18. Kaadu — common word aithe **token = full word** kuda.
+19. Avunu — `" How"`, `" are"` (mundu space tho).
+20. **Token**.
+21. **Tokenize** — text ni tokens ga kosadam.
+22. Prathi token ki **token ID** (number).
+23. `unbelievable` → `un` + `believ` + `able`.
+24. Context window **tokens** lo kolustaru — ekkuva tokens = ekkuva space.
+25. **~1,000 tokens** (750 ÷ 0.75).
+26. Cost, speed, context limit — anni token count meeda.
+27. Prathi step lo model vocabulary lo prathi token ki probability ichhi **okka token** select chestundi.
+28. Telugu ki ekkuva tokens per word — ekkuva generation steps.
+29. LLM output **okko token** ga — prathi token ki oka full model run.
+30. **Unit = token, word kaadu** — speed, cost, spaces, letter-counting anni deeni meeda depend.
+
+</details>
+
+### 1.2 Tiktokenizer Demo — 30 Questions
+
+1. What is Tiktokenizer?
+2. What is the difference between Tiktokenizer and tiktoken?
+3. What is a tokenizer?
+4. Why do you select a model (gpt-4o) in Tiktokenizer?
+5. What is a token ID? Give the gpt-4o ID of `Hi`.
+6. What is the token count used for?
+7. What are roles in a chat message?
+8. In the demo, the system message was "Hi How are you" and user was empty. What token count came?
+9. Only 4 words were typed — where did the other 11 tokens come from?
+10. What are special tokens?
+11. What does `<|im_start|>` mean?
+12. What does `<|im_sep|>` do?
+13. What does `<|im_end|>` mean?
+14. What does "im" stand for?
+15. What is ChatML?
+16. Write the full chat-format text the model actually receives in the demo.
+17. Break the 15 tokens into content, role and special tokens.
+18. Why did `<|im_start|>` get the same ID (200264) three times?
+19. Why are special token IDs so large (200264+)?
+20. Why do `How` and `" How"` have different IDs?
+21. Do hidden special tokens count toward billing?
+22. Do they count toward the context window?
+23. Why does the prompt end with `<|im_start|>assistant<|im_sep|>`?
+24. How does the model know when to stop answering?
+25. What does the model actually "see" — text or numbers?
+26. What is the ID of `assistant` in gpt-4o?
+27. If the user message is empty, why is there still `<|im_start|>user<|im_sep|><|im_end|>`?
+28. What would happen to the token count if you add a user message "OK"?
+29. Why is this demo useful for a developer?
+30. One-line summary of 1.2?
+
+<details>
+<summary>✅ Answers — 1.2</summary>
+
+1. Free website (`tiktokenizer.vercel.app`) — text enni tokens, ye IDs ga marutundo chupistundi.
+2. Website = chudadaniki; **tiktoken** = OpenAI Python library (website lopala deene vaadutundi).
+3. Text ni tokens ga kosi prathi token ki ID ichhe tool.
+4. Prathi model ki **sontha tokenizer** — IDs, count model batti maarutayi.
+5. Vocabulary lo token ki fixed number — `Hi` → **12194**.
+6. API billing + context window limit.
+7. Message evaru pamparu — **System, User, Assistant**.
+8. **15 tokens**.
+9. Role names (3) + special tokens (8) — chat format wrap.
+10. Normal words kaadu — message start / end / separator chupinche hidden markers.
+11. "Kotha message start".
+12. Role peru ayipoyindi, ikkada nundi content.
+13. "Ee message ayipoyindi".
+14. **Input Message** (common explanation).
+15. **Chat Markup Language** — OpenAI chat format.
+16. `<|im_start|>system<|im_sep|>Hi How are you<|im_end|><|im_start|>user<|im_sep|><|im_end|><|im_start|>assistant<|im_sep|>`
+17. Content **4** + role names **3** + special **8** = **15**.
+18. Same token → **eppudu same ID** — fixed dictionary.
+19. Vocabulary **chivara** add chesina extra tokens — normal words kaadu.
+20. Space kuda token lo bhaagam — `" How"` veru token.
+21. **Avunu**.
+22. **Avunu**.
+23. Model ki signal — "ippudu nee turn, assistant ga answer rayi".
+24. `<|im_end|>` token generate chesi aagipotundi.
+25. **Numbers (token IDs)** matrame.
+26. **173781**.
+27. Format fixed — prathi message ki wrapper vastundi, content lekapoyina.
+28. Perugutundi — `OK` token(s) user message lopala add (~1 token).
+29. Model ki **nijamga** em velthundo, hidden tokens cost ela add avutundo telustundi.
+30. Chat message → roles + special tokens tho wrap → prathi piece ki ID → model ki numbers matrame.
+
+</details>
+
+### 1.3 Model Maarithe Token Count Maarutundi — 30 Questions
+
+1. Same message gave 15 tokens in gpt-4o. How many in gpt-3.5-turbo?
+2. Why does the token count change between models?
+3. What is a vocabulary?
+4. What is vocabulary size?
+5. Which tokenizer does gpt-3.5-turbo / gpt-4 use?
+6. Which tokenizer does gpt-4o use?
+7. Vocabulary size of `cl100k_base`?
+8. Vocabulary size of `o200k_base`?
+9. What is `\n` and what is its token ID in `cl100k_base`?
+10. In gpt-3.5-turbo, what separates the role name from content?
+11. In gpt-4o, what separates the role name from content?
+12. Where exactly do the extra 2 tokens in gpt-3.5-turbo come from?
+13. Compare the ID of `<|im_start|>` in both models.
+14. Compare the ID of `Hi` in both models.
+15. Can you copy token IDs from one model to another?
+16. Does a bigger vocabulary usually mean fewer tokens? Why?
+17. Which languages benefit most from a bigger vocabulary?
+18. Why do fewer tokens mean lower cost?
+19. Why do fewer tokens help the context window?
+20. Someone says "this text is 500 tokens". What should you ask?
+21. What is the ID of `assistant` in gpt-3.5-turbo vs gpt-4o?
+22. Is the content-word count (Hi, How, are, you) different between the two models?
+23. Why would a company care about switching to a newer tokenizer?
+24. Do Claude or Llama use `o200k_base`?
+25. If you estimate cost with the wrong tokenizer, what goes wrong?
+26. Why is the separator count the same but the total different?
+27. What is a "dictionary" in tokenizer terms?
+28. Is the tokenizer part of the model's brain?
+29. What would happen if you decode gpt-4o IDs with the gpt-3.5 tokenizer?
+30. One-line summary of 1.3?
+
+<details>
+<summary>✅ Answers — 1.3</summary>
+
+1. **17**.
+2. Prathi model ki **sontha tokenizer** — sontha vocabulary + rules.
+3. Tokenizer ki telisina anni tokens list — prathi token ki ID (dictionary).
+4. Aa list lo enni tokens.
+5. **`cl100k_base`**.
+6. **`o200k_base`**.
+7. **~1,00,000**.
+8. **~2,00,000**.
+9. Newline character — ID **198**.
+10. `\n` newline.
+11. `<|im_sep|>` special token.
+12. Messages madhya **2 extra `\n`** (`<|im_end|>` tarvata).
+13. gpt-4o **200264**, gpt-3.5 **100264**.
+14. gpt-4o **12194**, gpt-3.5 **13347**.
+15. **Ledu** — veru dictionaries.
+16. Avunu sadharanam ga — ekkuva words / pieces **oke token** ga untayi.
+17. English kaani languages — Telugu, Hindi.
+18. Billing tokens meeda.
+19. Context window tokens lo — ekkuva text pattutundi.
+20. **"Ye model / tokenizer lo?"**
+21. gpt-3.5 **78191**, gpt-4o **173781**.
+22. Kaadu — rendu lo **4 tokens**; IDs matrame veru.
+23. Same text ki takkuva tokens → takkuva cost, ekkuva context.
+24. **Ledu** — prathi company ki own tokenizer.
+25. Cost / context lekka thappu avutundi.
+26. Separator rendu lo count avutundi (`\n` vs `<|im_sep|>`) — extra 2 messages madhya newlines valla.
+27. Token text ↔ ID mapping file.
+28. Kaadu — model kanna mundu jarige separate step (brain = weights).
+29. Thappu / garbage text vastundi.
+30. Prathi model ki sontha tokenizer — same text ki **count & IDs maarutayi**.
+
+</details>
+
+### 1.4 tiktoken Library — 30 Questions
+
+1. What is tiktoken?
+2. Who created tiktoken?
+3. How do you install tiktoken?
+4. Is tiktoken the same tokenizer OpenAI models use internally?
+5. Name 5 uses of tiktoken.
+6. How does tiktoken help with cost estimation?
+7. How does it help with context window limits?
+8. How is tiktoken used in RAG?
+9. What does `tiktoken.encoding_for_model("gpt-4o")` return?
+10. What does `enc.encode(text)` return?
+11. How do you get the token count?
+12. What does `enc.decode(ids)` do?
+13. What is the output of `enc.encode("Hi How are you")` in gpt-4o?
+14. Why is that 4 tokens here but 15 in Tiktokenizer?
+15. What is the difference between `encoding_for_model` and `get_encoding`?
+16. Which encoding name would you pass to `get_encoding` for gpt-4?
+17. Does tiktoken need an API key?
+18. Does tiktoken call the GPT model?
+19. Can tiktoken work offline?
+20. Can you use tiktoken to count tokens for Claude exactly?
+21. Why check token count before calling the API?
+22. How would you split a document into 500-token chunks?
+23. Is tiktoken a model or a dictionary-based tool?
+24. What happens if you pass an unknown model name to `encoding_for_model`?
+25. Why is `len(ids)` a better length measure than `len(text)` for LLMs?
+26. How does tiktoken help in debugging prompts?
+27. Website vs library — when do you use which?
+28. Write 3 lines of code to count tokens of a string for gpt-4o.
+29. If a prompt is 120K tokens and the model limit is 128K, what should you check?
+30. One-line summary of 1.4?
+
+<details>
+<summary>✅ Answers — 1.4</summary>
+
+1. OpenAI free **Python tokenizer library** — text ↔ token IDs.
+2. **OpenAI**.
+3. `pip install tiktoken`.
+4. **Avunu** — same tokenizer.
+5. Token count, cost estimate, context limit check, chunking, debugging / learning.
+6. Pampe mundu tokens lekka → price × tokens.
+7. Text limit dati pothundha mundhe check.
+8. Pedda docs ni **token-based chunks** (eg 500 tokens) ga correct ga kosadaniki.
+9. Aa model ki sontha **encoder** object (`o200k_base`).
+10. **Token IDs list**.
+11. `len(enc.encode(text))`.
+12. IDs → malli text.
+13. `[12194, 3253, 553, 481]`.
+14. Ikkada **plain text** matrame; Tiktokenizer chat format (roles + special tokens) add chesindi.
+15. `encoding_for_model` model peru tho; `get_encoding` encoding peru tho (`"cl100k_base"`).
+16. `"cl100k_base"`.
+17. **Ledu**.
+18. **Ledu**.
+19. Avunu — modati saari dictionary file download ayyaka.
+20. **Ledu** — Claude ki own tokenizer; tiktoken approximate matrame.
+21. Cost, limit errors avoid cheyyadaniki.
+22. `encode` → IDs list ni 500 size slices ga → prathi slice `decode`.
+23. **Dictionary-based tool** — model kaadu.
+24. Error (KeyError) — encoding name directly `get_encoding` tho ivvali.
+25. Model limits / billing **tokens** lo; characters kaadu.
+26. Model ki nijamga ye tokens velthunnayo chupistundi.
+27. Website = quick visual check; library = code lo automation.
+28. `import tiktoken` · `enc = tiktoken.encoding_for_model("gpt-4o")` · `print(len(enc.encode(text)))`.
+29. Output tokens kuda limit lo — answer ki space saripothunda? Trim / summarize.
+30. tiktoken = OpenAI tokenizer library — count, cost, limit, chunking kosam.
+
+</details>
+
+### 1.5 Class Example — tiktoken Encode (Durga Sir) — 30 Questions
+
+1. What does `import tiktoken as tt` do?
+2. Why use an alias like `tt`?
+3. What does `tt.encoding_for_model('gpt-4o')` return?
+4. What is `itext` in the class code?
+5. What does `encoder.encode(itext)` do?
+6. What was the output for `'Hello Chatgpt how are you'`?
+7. How many words and how many tokens?
+8. Why did `Chatgpt` become 3 tokens?
+9. What are the 3 pieces of `Chatgpt`?
+10. Which ID is the single letter `g`?
+11. What is the ID of `Hello`?
+12. Why is ` how` (1495) different from ` How` (3253)?
+13. Which IDs matched the 1.2 demo, and why?
+14. Why are there no special tokens in this output?
+15. What is an encoder (in tokenizer terms)?
+16. What is encode vs decode?
+17. Does tiktoken access the GPT-4o model?
+18. Does it need an API key?
+19. When does it need internet?
+20. Does it cost money?
+21. Explain the 4 internal steps of `encoding_for_model` + `encode`.
+22. Which encoding does `gpt-4o` map to?
+23. What is a dictionary (vocabulary) file?
+24. What is a cache?
+25. What does "runs locally" mean?
+26. Give the dictionary-book analogy.
+27. How do you actually get an answer from GPT-4o?
+28. Even with the API, where does tokenization happen?
+29. Is running tiktoken first required before calling the API?
+30. One-line summary of 1.5?
+
+<details>
+<summary>✅ Answers — 1.5</summary>
+
+1. tiktoken load chesi `tt` ane short name ivvadam.
+2. Prathi saari full peru rayakunda — chinna code.
+3. gpt-4o tokenizer **encoder** object.
+4. **Input text**.
+5. Text → **token IDs**.
+6. `[13225, 17554, 70, 555, 1495, 553, 481]`.
+7. **5 words, 7 tokens**.
+8. Small-letter `Chatgpt` vocabulary lo oke token ga ledu.
+9. ` Chat` + `g` + `pt`.
+10. **70**.
+11. **13225**.
+12. Tokenizer **case-sensitive** — `How`, `how` veru tokens.
+13. ` are` = 553, ` you` = 481 — same model, same dictionary.
+14. Plain text encode — chat format wrap cheyyaledu.
+15. Text ni IDs ga marche object (tokenizer).
+16. Encode = text → IDs; decode = IDs → text.
+17. **Ledu**.
+18. **Ledu**.
+19. **Modati saari matrame** — dictionary file download ki.
+20. **Ledu** — local ga.
+21. Model → encoding name lookup → dictionary file load (cache / download) → text ni pieces ga kosi IDs → list.
+22. **`o200k_base`**.
+23. Token → ID mapping file (~2 lakh entries for o200k).
+24. Download chesina file ni computer lo save — malli download cheyyakunda.
+25. Mee computer lone — server ki emi pampadu.
+26. tiktoken = dictionary book; number cheppadaniki writer (model) ni call cheyyakkarledu.
+27. **OpenAI API** — `openai` library + API key + internet + cost.
+28. **OpenAI server lopala** — malli tokenize chestaru.
+29. **Ledu** — tiktoken mana side check kosam matrame.
+30. tiktoken model ni call cheyyadu — dictionary tho local ga text ni IDs ga marchutundi.
+
+</details>
+
+### 1.6 Doubt — tiktoken Embeddings Create Chestunda? — 30 Questions
+
+1. Does tiktoken create embeddings?
+2. Where does tiktoken's work stop?
+3. What is the difference between a token ID and an embedding?
+4. Give an example of each for `Hello`.
+5. Who creates token IDs and who creates embeddings?
+6. Do you need model access for token IDs? For embeddings?
+7. What is a vector?
+8. What is an embedding?
+9. What is the embedding layer?
+10. What are weights / parameters?
+11. Give the roll number vs full profile analogy.
+12. Why is the dictionary file public but the embedding table secret?
+13. What is the embedding table?
+14. Where are embedding values learned?
+15. When you call the API, do you send token IDs or text?
+16. Does running tiktoken first make the API faster?
+17. How do you get embeddings from OpenAI?
+18. Name an OpenAI embedding model.
+19. Are OpenAI API embeddings the same as GPT-4o's internal embedding layer?
+20. Which task needs no API: text → IDs, text → vector, or text → answer?
+21. Why do embeddings need model access?
+22. What does the server do after receiving your text?
+23. In the "Edi ekkada jarugutundi" diagram, what runs on your computer?
+24. What runs on the OpenAI server?
+25. What is "ID → vector lookup"?
+26. Why is a token ID meaningless on its own?
+27. Are embeddings used in RAG? How?
+28. Do embedding API calls cost money?
+29. Can you compute GPT-4o embeddings offline?
+30. One-line summary of 1.6?
+
+<details>
+<summary>✅ Answers — 1.6</summary>
+
+1. **Ledu**.
+2. **Token IDs** daggara.
+3. ID = oke plain number (position); embedding = meaning unna vector.
+4. `Hello` → `13225`; `Hello` → `[0.21, -0.83, …]`.
+5. IDs — **tiktoken** (local); embeddings — **model** (server).
+6. IDs ki ❌; embeddings ki ✅.
+7. Order lo unna numbers list.
+8. Token meaning ni capture chese vector.
+9. Model modati step — ID teesukoni vector ichhe part.
+10. Training lo nerchukunna billions of numbers — model "brain".
+11. ID = roll number (evaro telusu, details kaadu); embedding = full profile.
+12. Dictionary public ga release chesaru; embedding table model weights lo bhaagam — secret.
+13. Prathi token ki oka row, prathi row lo thousands of numbers.
+14. **Model training** lo.
+15. **Plain text**.
+16. **Ledu** — server malli tokenize chestundi.
+17. **Embeddings API** — text pampisthe vector.
+18. `text-embedding-3-small`.
+19. **Kaadu** — separate embedding model nundi.
+20. **Text → IDs** (tiktoken).
+21. Values model weights lo untayi.
+22. Tokenize → embedding layer → transformer → next token prediction.
+23. Text → tokenizer → token IDs.
+24. Malli tokenize, embedding layer, transformer blocks, prediction.
+25. ID ni row number ga vaadi table nundi vector theeskovadam.
+26. Dictionary lo position matrame — meaning info ledu.
+27. Avunu — docs, query vectors chesi **search** (semantic search).
+28. **Avunu**.
+29. **Ledu** — weights secret.
+30. tiktoken IDs daggara aagutundi; embeddings model lopala secret weights tho — model / API access kavali.
+
+</details>
+
+### 1.7 Encoding → Transformer → Decoding — 30 Questions
+
+1. What is encoding?
+2. What is decoding?
+3. What is the embedding step?
+4. What is the transformer's role?
+5. What are logits?
+6. What is softmax?
+7. What is the autoregressive loop?
+8. List the 7 steps of the full journey.
+9. What is added to the embedding besides meaning?
+10. What does self-attention do?
+11. What does the feed-forward network do?
+12. How many times does the transformer block repeat?
+13. What does the model output at step 5 — text or ID?
+14. Who converts the output ID back to text?
+15. When does the loop stop?
+16. Why does ChatGPT's answer appear word by word?
+17. Show the loop for "I'm fine, thanks".
+18. Which steps can tiktoken do on your computer?
+19. Which steps need the model?
+20. Write code to encode and decode text with tiktoken.
+21. How do you see each token piece separately?
+22. What is `repr()` used for in that loop?
+23. What are the two meanings of "encoder / decoder" in AI?
+24. Is GPT encoder-only, decoder-only or both?
+25. Does a decoder-only GPT still need tokenizer encode and decode?
+26. Where does position info come from?
+27. Are the example IDs like 15390 real?
+28. Why is the tokenizer called "first and last step"?
+29. What is the "brain" part of the pipeline?
+30. One-line summary of 1.7?
+
+<details>
+<summary>✅ Answers — 1.7</summary>
+
+1. **Text → token IDs** (tokenizer).
+2. **Token IDs → text** (reverse).
+3. Token ID → meaning vector.
+4. Attention tho context ardham chesukoni next token predict — model brain.
+5. Vocabulary lo prathi token ki raw score.
+6. Logits ni probabilities (motham 1.0) ga marchadam.
+7. Okko token generate → input ki add → malli predict → repeat.
+8. Encoding → Embedding (+position) → Transformer blocks → Output + Softmax → Pick ID → Decoding → Loop.
+9. **Position info**.
+10. Prathi token migatha tokens ni chusi context share.
+11. Training lo nerchukunna knowledge apply.
+12. **N layers** — chala saarlu.
+13. **Token ID** (number).
+14. **Tokenizer** (reverse lookup).
+15. `<|im_end|>` (stop token) vachinappudu.
+16. Prathi round lo oka token decode ayi screen meeda vastundi.
+17. `I'm` → ` fine` → `,` → ` thanks` → `<|im_end|>` STOP.
+18. **[1] Encoding** and **[6] Decoding**.
+19. Embedding, transformer, predict ([2]–[5]).
+20. `ids = encoder.encode(text)` · `encoder.decode(ids)`.
+21. `for i in ids: print(i, repr(encoder.decode([i])))`.
+22. Spaces kanipinchela string ni quotes tho chupistundi (`' Chat'`).
+23. **Tokenizer** encode/decode (lookup) vs **transformer** encoder/decoder (neural network parts).
+24. **Decoder-only**.
+25. **Avunu**.
+26. Positional encoding / embeddings (embedding step lo add).
+27. **Kaadu** — ardham kosam example numbers.
+28. Text → IDs (first), IDs → text (last) matrame tokenizer pani.
+29. **Embedding + transformer** — model lopala.
+30. Encode → Embedding → Transformer → Decode → loop; tiktoken first & last matrame.
+
+</details>
+
+### 1.8 Class Example — Encode + Decode (Durga Sir) — 30 Questions
+
+1. In the class code, why were `itext1` and `itext2` the same text?
+2. Did they produce the same token IDs?
+3. What does "deterministic" mean?
+4. Is the tokenizer deterministic? Is the model answer deterministic?
+5. Where does randomness in ChatGPT answers come from?
+6. What did `encoder.decode([13225, 11707, 395, 16054, 13, 1412, 382, 1078, 481])` print?
+7. How many token IDs and pieces were in that decode?
+8. Which ID is the full stop?
+9. Are punctuation marks tokens?
+10. Which IDs appear in both the encode and the decode example?
+11. Why does the decoded text look like a model answer?
+12. In real ChatGPT, where does the answer's ID list come from?
+13. In the class example, how were the answer IDs produced?
+14. Does decode need AI / API access?
+15. Draw the real ChatGPT encode → model → decode flow.
+16. Is "same text → same tokens" always true?
+17. What changes when you switch from gpt-4o to gpt-3.5-turbo?
+18. Give the IDs of ` are` and ` you` in both models.
+19. Which models use `o200k_base`?
+20. Which models use `cl100k_base`?
+21. What happens if you decode gpt-4o IDs with gpt-3.5's tokenizer?
+22. What rule must you follow for encode and decode?
+23. Why must you pass the exact model name to `encoding_for_model`?
+24. Would the class decode IDs give the same sentence in gpt-3.5?
+25. Write code comparing gpt-4o and gpt-3.5 tokens for one text.
+26. Why is the tokenizer described as a "fixed dictionary lookup"?
+27. If two users on different computers encode the same text with gpt-4o, do they get the same IDs?
+28. Name the 4 learning points from this example.
+29. What does "7 IDs" refer to in this section?
+30. One-line summary of 1.8?
+
+<details>
+<summary>✅ Answers — 1.8</summary>
+
+1. Same text → same tokens ani prove cheyyadaniki.
+2. **Avunu** — exact same.
+3. Same input → eppudu same output.
+4. Tokenizer **deterministic**; model answer **kaadu**.
+5. **Model** sampling (temperature) — tokenizer lo kaadu.
+6. **"Hello thanks for asking. what is about you"**.
+7. **9 IDs → 9 pieces**.
+8. **13**.
+9. **Avunu** — count kuda avutayi.
+10. **13225** (`Hello`), **481** (` you`).
+11. "How are you" ki reply laaga undi — model kuda IDs generate chesi decode chestundi.
+12. **GPT model** generate chestundi.
+13. **Chethitho** ichharu — model call ledu.
+14. **Ledu** — dictionary lookup.
+15. Text → encode → IDs → GPT model → answer IDs → decode → text.
+16. **Same model lo matrame**.
+17. Tokenizer → IDs, token count maarutayi.
+18. ` are` 553 vs 527; ` you` 481 vs 499.
+19. **gpt-4o, gpt-4o-mini**.
+20. **gpt-4, gpt-3.5-turbo**.
+21. **Thappu / garbage text**.
+22. Encode, decode rendu **same model tokenizer** tho.
+23. Correct dictionary load avvadaniki — count, cost correct.
+24. **Ledu**.
+25. `enc_4o = tt.encoding_for_model('gpt-4o')` · `enc_35 = tt.encoding_for_model('gpt-3.5-turbo')` · rendu `encode(text)` print.
+26. Training ledu, randomness ledu — table lo chusi ID ivvadam.
+27. **Avunu**.
+28. Encode/decode reverse · punctuation tokens · model kuda IDs generate → decode · decode ki AI access akkarledu.
+29. `'Hello Chatgpt how are you'` ki gpt-4o lo 7 token IDs.
+30. Same text → same IDs (same model lo matrame); decode IDs ni text ga marchutundi — model answer chupinche step ide.
+
+</details>
+
+### 1.9 Tokens, Types, Vocabulary, Embeddings & Semantic Search — 30 Questions
+
+1. Class definition: what is a token?
+2. Why is tokenization needed in NLP?
+3. What are the 3 types of tokens and where is each used?
+4. Tokenize "ChatGPT is powerful" as word, subword and character tokens — counts?
+5. Why do LLMs use subword tokens?
+6. Name 6 problems of word-based tokens.
+7. What is OOV / `[UNK]`?
+8. What is BPE and how does it build a vocabulary?
+9. Who creates the vocabulary — and what do engineers vs the algorithm decide?
+10. Does the transformer split words into subwords?
+11. How does the transformer understand `Chat` + `G` + `PT` as one product?
+12. What happens when you give a word with a spelling mistake?
+13. Does BPE search full word → subword → characters?
+14. What is the final fallback in byte-level BPE, and why is there no `[UNK]`?
+15. Why are character tokens a bad choice for LLMs?
+16. Class definition of vocabulary — 5 properties.
+17. What does a vocabulary contain and NOT contain?
+18. "ID is something like index" — explain.
+19. Token ID vs token value (embedding) — 4 differences.
+20. Starting embedding vs context embedding — "bank" example.
+21. Explain the Apple / Orange / Car / Bike features example.
+22. Class example vs real model embeddings — 3 differences.
+23. Embedding dimension vs total parameters?
+24. Has OpenAI published GPT-5's parameter count?
+25. Why do similar-category words get close embeddings? Who sets them?
+26. Keyword search vs semantic search — with an example.
+27. Steps of semantic search (indexing + query).
+28. What is cosine similarity and why is it preferred over Euclidean / dot product?
+29. Internal vs external embeddings — and do RAG vectors go to the LLM?
+30. Is the tokenizer case-sensitive? Why keep case?
+
+<details>
+<summary>✅ Answers — 1.9</summary>
+
+1. **Smallest unit of text that AI understands** — word = 1 token leda chala tokens.
+2. Computers raw text ardham chesukolevu — small units → numbers.
+3. **Word** (simple NLP), **Subword** (GPTs / LLMs), **Character** (special research).
+4. Word **3**, subword **5** (`Chat|G|PT| is| powerful`), character **19**.
+5. **Best balance** — medium vocab, kotha words handle, medium sequence.
+6. Huge vocabulary · unknown words `[UNK]` · related words connection ledu · Telugu laanti languages explode · word boundary confusion · rare words weak training.
+7. **Out Of Vocabulary** — vocabulary lo leni word → `[UNK]`, meaning pothundi.
+8. **Byte Pair Encoding** — characters / bytes nundi start → ekkuva pakka pakkana vache pair merge → target size varaku repeat.
+9. **Model company** (training mundu); engineers = size, data, special tokens; BPE = ye pieces, merge order, IDs.
+10. **Ledu** — **tokenizer** split chestundi (transformer kanna mundu).
+11. Prathi piece ki embedding + position; **attention** training lo pieces ni kalipi meaning nerchukuntundi.
+12. **Chinna pieces** ga split; training lo typos chusindi + context + attention tho ardham.
+13. **Ledu** — bottom-up: bytes nundi merge rules apply (WordPiece / BERT matram greedy longest-match).
+14. **Bytes** (0–255) — prathi byte vocabulary lo undi, kabatti `[UNK]` raadu.
+15. ~4× ekkuva tokens → context nindutundi, ekkuva cost, slow (~16× attention), pieces ki meaning ledu.
+16. Fixed list · model release mundu create · andariki same · usage lo maaradu · tokenizer + embedding layer share.
+17. **Token text + ID** matrame; meanings, grammar, intelligence **levu**.
+18. ID = embedding table lo **row number** — `embedding = table[id]`.
+19. ID = 1 integer, meaning ledu, vocabulary (public), fixed · Embedding = vector, meaning undi, model weights (secret), training lo nerchukundi.
+20. Starting = table nundi, context teliyadu (river/money "bank" same); context = attention tarvata, sentence batti maarutundi.
+21. 5 questions (food, machine, round, wheels, grow) ki 0–10 marks → Apple ≈ Orange (0.99), Car ≈ Bike (0.98), Apple ↔ Car dooram.
+22. Real: velalla features (class lo 5), **labels levu**, values **training lo tane** nerchukuntundi.
+23. Dimension = prathi token ki enni numbers (GPT-3 12,288); parameters = model motham weights (GPT-3 175B).
+24. **Ledu** — internet numbers guesses matrame.
+25. Evaru set cheyyaru — random start; similar contexts lo vache words ki training lo similar corrections (distributional hypothesis).
+26. Keyword = exact words; semantic = meaning — "forgot my login PIN" → "reset your password" keyword miss, semantic find.
+27. Indexing (okka saari): chunk → embed → vector DB · Query (prathi saari): **same model** tho embed → cosine search → top-k → user / LLM.
+28. Vectors madhya **angle** (direction) measure — length ignore; Euclidean / dot product long docs ki mosapotayi.
+29. Internal = LLM lopala, prathi token, generate kosam · External = separate model, prathi chunk, search kosam (vector DB) · **Ledu** — LLM ki chunk **text** matrame velthundi.
+30. **Avunu** (GPT, Claude, Llama) — case lo meaning undi (`Apple` vs `apple`, `US` vs `us`, code variables).
 
 </details>
 
